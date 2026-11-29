@@ -25,6 +25,13 @@ def collect(fetch_html=sevjobs._fetch_html):
             items.extend(src["parse"](fetch_html(src["url"])))
         except Exception as e:
             errors.append("%s: %s" % (src["key"], type(e).__name__))
+    # Second pass: copy documents/eligibility verbatim from each item's own detail
+    # page where the page carries them (capped; failures skip the item silently).
+    try:
+        sevjobs.enrich_documents(items, fetch_html,
+                                 max_items=int(os.environ.get("JOBS_DETAILS_MAX", "60")))
+    except Exception as e:
+        errors.append("details: %s" % type(e).__name__)
     return items, errors
 
 

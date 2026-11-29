@@ -236,3 +236,25 @@ html.dark .mscard{background:var(--card);border-color:var(--line)}
 html.dark #langSel{background:var(--card);color:var(--ink);border-color:var(--line)}
 html.dark .search .mic{background:var(--bg2);color:var(--ink)}
 html.dark .mic{background:var(--bg2);color:var(--ink)}
+
+/* ---- v5.6: jobs depth + myScheme browser ---- */
+.badge-lv{font-size:.68rem;font-weight:700;color:var(--navy);background:#eef2ff;border-radius:999px;padding:2px 8px;margin-left:4px}
+.jdocs{color:var(--mut);margin-top:6px;line-height:1.45}
+.jsum{margin-top:4px}
+.msbrowse{margin-top:18px}
+.mssearch input{width:100%;box-sizing:border-box;font:inherit;font-size:.95rem;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.mssearch input:focus{outline:2px solid var(--navy);outline-offset:1px}
+.msgrid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+.msc{text-align:left}
+.msmore{display:block;margin:14px auto 0}
+#msCount{margin:10px 0 0;text-align:center}
+#msSrc{text-align:center}
+.msmd p{margin:3px 0;line-height:1.5}
+#mDocs li{margin-bottom:10px;list-style:none}
+#mDocs{padding-left:0}
+.msbrowse .msmore{min-width:160px}
+@media (min-width:640px){.msgrid{grid-template-columns:1fr 1fr}}
+html.dark .badge-lv{color:#b9c8ff;background:#1c2a52}
+html.dark .mssearch input{background:#172038;border-color:#263257;color:#e8ecf8}
+html.dark .mssearch input::placeholder{color:#8b96b8}
+html.dark .jdocs{color:#9aa5c4}

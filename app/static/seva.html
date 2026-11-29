@@ -103,11 +103,23 @@
   </div>
   <a class="btn btn-ghost msgo" id="myschemeBtn" href="https://myscheme.gov.in" target="_blank" rel="noopener" data-i18n="sch.myschemeGo">Open MyScheme ↗</a>
  </div>
+ <div class="msbrowse reveal" id="msBrowse">
+  <div class="mssearch">
+   <input type="search" id="msQ" data-i18n-ph="ms.ph" placeholder="Search 4,700+ myScheme schemes - name, ministry, tag" autocomplete="off">
+  </div>
+  <p class="sm mut" id="msCount"></p>
+  <div class="msgrid" id="msGrid"></div>
+  <button type="button" class="btn btn-ghost msmore" id="msMore" hidden data-i18n="ms.more">Show more</button>
+  <p class="note sm mut" id="msSrc"></p>
+ </div>
 </section>
 <section class="sec" id="jobs">
  <h2 class="reveal" data-i18n="jobs.title">Government jobs</h2>
  <p class="ssub reveal" id="jobsNote"></p>
+ <div class="chips reveal" id="jobTabs"></div>
+ <div class="chips reveal" id="jobEdu"></div>
  <div class="jgrid" id="jobGrid"></div>
+ <button type="button" class="btn btn-ghost" id="jobMore" hidden data-i18n="jobs.more">Show more</button>
  <p class="note sm mut" id="jobsAuto" data-i18n="jobs.auto">State tags are set automatically from the listing text and can miss some jobs.</p>
 </section>
 <section class="sec" id="how">

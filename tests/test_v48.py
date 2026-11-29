@@ -157,7 +157,7 @@ class TestJobsParsing(unittest.TestCase):
             self.assertEqual(len(p["items"]), 2)          # UPSC items served
             self.assertFalse(p["meta"]["stale"])           # one source worked: not stale
             self.assertIn("employment-news", p["meta"]["last_error"])  # but the failure is shown
-            self.assertEqual(len(p["meta"]["sources"]), 4)
+            self.assertEqual(len(p["meta"]["sources"]), len(sevjobs.SOURCES))
         finally:
             sevjobs._fetch_html = orig
             sevjobs._load_prebuilt = orig_pre
@@ -192,9 +192,12 @@ class TestJobsStore(unittest.TestCase):
         m = p["meta"]
         self.assertIn("Employment News", m["source"])
         self.assertIn("UPSC", m["source"])
-        self.assertEqual(len(m["sources"]), 4)
+        self.assertEqual(len(m["sources"]), len(sevjobs.SOURCES))
+        by_key = {s["url"]: s for s in m["sources"]}
         self.assertEqual(m["sources"][0]["cadence"], "many times daily")  # Sarkari Result first
-        self.assertEqual(m["sources"][2]["cadence"], "weekly")            # Employment News third
+        self.assertEqual(by_key[sevjobs.SOURCE_URL]["cadence"], "weekly")  # Employment News
+        self.assertEqual(by_key[sevjobs.SR_RESULT_URL]["cadence"], "many times daily")
+        self.assertEqual(by_key[sevjobs.SR_ADMIT_URL]["cadence"], "many times daily")
         self.assertTrue(m["fetched_at"])
         self.assertFalse(m["stale"])
         self.assertEqual(m["last_error"], "")

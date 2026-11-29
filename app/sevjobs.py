@@ -30,6 +30,8 @@ SOURCE_SITE = "https://employmentnews.gov.in"
 UPSC_NAME = "UPSC What's New (upsc.gov.in), Govt of India"
 SR_NAME = "Sarkari Result (sarkariresult.com)"
 SR_URL = "https://www.sarkariresult.com/latestjob/"
+SR_RESULT_URL = "https://www.sarkariresult.com/result/"
+SR_ADMIT_URL = "https://www.sarkariresult.com/admitcard/"
 FJA_NAME = "FreeJobAlert (freejobalert.com)"
 FJA_URL = "https://www.freejobalert.com/latest-notifications/"
 UPSC_URL = os.environ.get("SEVA_JOBS_UPSC_URL", "https://upsc.gov.in/whats-new")
@@ -55,6 +57,51 @@ _STATE_KEYS = sorted(((s.lower(), s) for s in STATE_NAMES), key=lambda x: -len(x
 _STATE_KEYS += [("andaman and nicobar", "Andaman and Nicobar Islands"), ("jammu & kashmir", "Jammu and Kashmir")]
 
 _DATE_RE = re.compile(r"^\s*(\d{1,2})/(\d{1,2})/(\d{4})\s*$")
+
+# Education levels, derived ONLY from the listing text (title + organisation). A job is
+# tagged with a level only when that level's words actually appear; untagged jobs stay
+# visible under "All levels" and the UI says where the tag came from. Nothing is invented.
+EDU_LEVELS = ["10th", "12th", "ITI", "Diploma", "Graduate", "Postgraduate"]
+_EDU_RULES = [
+    ("10th", re.compile(r"\b(10th|matric|class\s*10|high\s*school|sslc)\b", re.I)),
+    ("12th", re.compile(r"\b(12th|10\+2|intermediate|class\s*12|hsc|sr\.?\s*secondary)\b", re.I)),
+    ("ITI", re.compile(r"\biti\b", re.I)),
+    ("Diploma", re.compile(r"\b(diploma|polytechnic)\b", re.I)),
+    ("Graduate", re.compile(r"\b(graduate|bachelor|b\.?tech|b\.?e\b|b\.?sc|b\.?com|b\.?a\b|degree)\b", re.I)),
+    ("Postgraduate", re.compile(r"\b(post\s*graduate|postgraduate|pg\b|master|m\.?tech|m\.?sc|m\.?com|m\.?a\b|ph\.?d|doctorate|md\b|ms\b)\b", re.I)),
+]
+
+
+def _tag_levels(text):
+    t = text or ""
+    return ",".join(level for level, rx in _EDU_RULES if rx.search(t))
+
+
+def _make_summary(item):
+    """Short factual description composed only from listing facts we already hold."""
+    parts = []
+    if item.get("org"):
+        parts.append(item["org"])
+    if item.get("kind"):
+        parts.append(item["kind"])
+    if item.get("state"):
+        parts.append(item["state"])
+    else:
+        parts.append("All India")
+    if item.get("last_date"):
+        parts.append("last date " + item["last_date"])
+    return " \u00b7 ".join(parts)[:220]
+
+
+def _finalize(item):
+    item.setdefault("levels", "")
+    if not item["levels"]:
+        item["levels"] = _tag_levels((item.get("title") or "") + " " + (item.get("org") or ""))
+    item.setdefault("summary", "")
+    if not item["summary"]:
+        item["summary"] = _make_summary(item)
+    item.setdefault("docs", "")
+    return item
 
 
 def _iso(text):
@@ -137,7 +184,7 @@ def parse_alljobs(html_text):
         if not org or not post:
             continue
         uid = hashlib.sha1((org + "|" + post + "|" + last_date).lower().encode("utf-8")).hexdigest()[:16]
-        items.append({
+        items.append(_finalize({
             "uid": uid,
             "title": post[:200],
             "org": org[:200],
@@ -148,7 +195,7 @@ def parse_alljobs(html_text):
             "link": _abs(href),
             "source": SOURCE_NAME,
             "source_url": SOURCE_URL,
-        })
+        }))
     return items
 
 
@@ -204,7 +251,7 @@ def parse_upsc_whatsnew(html_text):
         if link in seen:
             continue
         seen.add(link)
-        items.append({
+        items.append(_finalize({
             "uid": hashlib.sha1(("upsc|" + link).encode("utf-8")).hexdigest()[:16],
             "title": text[:200],
             "org": "Union Public Service Commission (UPSC)",
@@ -215,18 +262,22 @@ def parse_upsc_whatsnew(html_text):
             "link": link,
             "source": UPSC_NAME,
             "source_url": UPSC_URL,
-        })
+        }))
     return items[:25]
 
 
-def parse_sarkariresult(html_text):
-    """Sarkari Result latest-jobs list: <ul class="sarkari-quick-list"> right after the
-    'All Latest Jobs' heading; each item is '<a>Title | Last Date : DD/MM/YYYY</a>'.
-    Facts-only: title, last date, link-out to their detail page. Dates are as printed."""
+def parse_sarkariresult_list(html_text, anchors, kind, page_url):
+    """Shared Sarkari Result quick-list parser (latest jobs / results / admit cards).
+    Finds the first matching heading, then the <ul class="sarkari-quick-list"> after it.
+    Facts-only: title, optional 'Last Date : DD/MM/YYYY' suffix, link-out. Nothing invented."""
     h = html_text or ""
-    i = h.find("All Latest Jobs")
+    i = -1
+    for a in anchors:
+        i = h.find(a)
+        if i >= 0:
+            break
     if i < 0:
-        return []
+        i = 0
     j = h.find('<ul class="sarkari-quick-list">', i)
     if j < 0:
         return []
@@ -246,23 +297,38 @@ def parse_sarkariresult(html_text):
         m = re.match(r"^(.*?)\s*[|]\s*Last Date\s*:\s*(\d{2}/\d{2}/\d{4})\s*$", text)
         if m:
             title, last = m.group(1).strip(), _iso(m.group(2))
-        uid = hashlib.sha1(("sr|" + href).encode("utf-8")).hexdigest()[:16]
+        uid = hashlib.sha1(("sr|" + kind + "|" + href).encode("utf-8")).hexdigest()[:16]
         if uid in seen:
             continue
         seen.add(uid)
-        items.append({
+        items.append(_finalize({
             "uid": uid,
             "title": title[:200],
             "org": "Sarkari Result listing",
             "state": _tag_state(title),
-            "kind": "Recruitment",
+            "kind": kind,
             "last_date": last,
             "issued": "",
             "link": href,
             "source": SR_NAME,
-            "source_url": SR_URL,
-        })
+            "source_url": page_url,
+        }))
     return items[:60]
+
+
+def parse_sarkariresult(html_text):
+    """Sarkari Result latest jobs."""
+    return parse_sarkariresult_list(html_text, ["All Latest Jobs"], "Recruitment", SR_URL)
+
+
+def parse_sarkariresult_results(html_text):
+    """Sarkari Result results page: results that have come out."""
+    return parse_sarkariresult_list(html_text, ["All Results", "Sarkari Result", "Result"], "Result", SR_RESULT_URL)
+
+
+def parse_sarkariresult_admit(html_text):
+    """Sarkari Result admit-card page."""
+    return parse_sarkariresult_list(html_text, ["All Admit Card", "Admit Card"], "Admit Card", SR_ADMIT_URL)
 
 
 class _FJARowParser(html.parser.HTMLParser):
@@ -327,7 +393,7 @@ def parse_freejobalert(html_text):
         if uid in seen:
             continue
         seen.add(uid)
-        items.append({
+        items.append(_finalize({
             "uid": uid,
             "title": post[:200],
             "org": (board or "FreeJobAlert listing")[:200],
@@ -338,12 +404,80 @@ def parse_freejobalert(html_text):
             "link": r.get("link", FJA_URL),
             "source": FJA_NAME,
             "source_url": FJA_URL,
-        })
+        }))
     return items[:60]
+
+
+_TAG_RE = re.compile(r"<[^>]+>")
+_SCRIPT_STYLE_RE = re.compile(r"(?is)<(script|style)[^>]*>.*?</\1>")
+
+
+def _page_text(html_text):
+    import html as _html
+    t = _SCRIPT_STYLE_RE.sub(" ", html_text or "")
+    t = _TAG_RE.sub("\n", t)
+    t = _html.unescape(t)
+    return re.sub(r"\n\s*\n+", "\n", t)
+
+
+def _section_after(text, headings, cap=420):
+    """Verbatim text right after a heading like 'Documents Required' / 'Eligibility'.
+    Returns '' when the source page does not carry that section - never invented."""
+    low = text.lower()
+    for h in headings:
+        i = low.find(h)
+        if i < 0:
+            continue
+        seg = text[i + len(h):i + len(h) + cap * 2]
+        lines = [l.strip(" \t:-") for l in seg.split("\n")]
+        lines = [l for l in lines if l and len(l) > 2 and "adsbygoogle" not in l
+                 and not l.startswith((".", "#", "@", "/", "function"))][:8]
+        seg_out = "; ".join(lines)[:cap]
+        junk = ("telegram", "join us", "instagram", "how to apply and all other", "adsbygoogle", "whatsapp")
+        if seg_out and not any(j in seg_out.lower() for j in junk):
+            return seg_out
+    return ""
+
+
+_DETAIL_DOMAINS = ("sarkariresult.com", "freejobalert.com")
+
+
+def enrich_documents(items, fetch_html, max_items=60):
+    """Second pass for the CI pipeline: open each recruitment item's own detail page and
+    copy the documents/eligibility sections VERBATIM when the page carries them. One
+    failure never blocks the rest; fields stay '' when absent (UI shows 'see official notice')."""
+    done = 0
+    for it in items:
+        if done >= max_items:
+            break
+        if it.get("kind") != "Recruitment" or it.get("docs"):
+            continue
+        link = it.get("link") or ""
+        if not any(d in link for d in _DETAIL_DOMAINS):
+            continue
+        try:
+            text = _page_text(fetch_html(link))
+        except Exception:
+            continue
+        done += 1
+        docs = _section_after(text, ["documents required", "document required", "list of documents", "required documents", "scan document related to"])
+        if docs:
+            it["docs"] = docs.split("; ")[0][:300]
+        elig = _section_after(text, ["educational qualification", "eligibility criteria", "eligibility", "qualification"], cap=300)
+        if elig and it.get("summary", "").find("Eligibility") < 0:
+            it["summary"] = (it.get("summary") or "") + " | Eligibility: " + elig
+            it["summary"] = it["summary"][:400]
+        lv = _tag_levels(it.get("title", "") + " " + it.get("org", "") + " " + elig)
+        if lv:
+            have = set((it.get("levels") or "").split(","))
+            it["levels"] = ",".join(x for x in EDU_LEVELS if x in have or x in lv.split(","))
+    return items
 
 
 SOURCES = [
     {"key": "sarkariresult", "name": SR_NAME, "url": SR_URL, "cadence": "many times daily", "parse": parse_sarkariresult},
+    {"key": "sarkariresult-results", "name": SR_NAME, "url": SR_RESULT_URL, "cadence": "many times daily", "parse": parse_sarkariresult_results},
+    {"key": "sarkariresult-admit", "name": SR_NAME, "url": SR_ADMIT_URL, "cadence": "many times daily", "parse": parse_sarkariresult_admit},
     {"key": "freejobalert", "name": FJA_NAME, "url": FJA_URL, "cadence": "many times daily", "parse": parse_freejobalert},
     {"key": "employment-news", "name": SOURCE_NAME, "url": SOURCE_URL, "cadence": "weekly", "parse": parse_alljobs},
     {"key": "upsc", "name": UPSC_NAME, "url": UPSC_URL, "cadence": "most weekdays", "parse": parse_upsc_whatsnew},
@@ -364,7 +498,7 @@ def _fetch_html(url):
 PREBUILT_URL = os.environ.get("JANSEVA_JOBS_URL",
     "https://raw.githubusercontent.com/nayankamal305-hub/janseva-ai/main/data/jobs.json")
 PREBUILT_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "jobs.json")
-_ITEM_KEYS = ("uid", "title", "org", "state", "kind", "last_date", "issued", "link", "source", "source_url")
+_ITEM_KEYS = ("uid", "title", "org", "state", "kind", "last_date", "issued", "link", "source", "source_url", "levels", "summary", "docs")
 
 
 def _read_prebuilt_text(text):
@@ -376,7 +510,7 @@ def _read_prebuilt_text(text):
     for j in items:
         if not isinstance(j, dict) or not j.get("uid") or not j.get("title"):
             continue
-        out.append({k: (j.get(k) or "") for k in _ITEM_KEYS})
+        out.append(_finalize({k: (j.get(k) or "") for k in _ITEM_KEYS}))
     if not out:
         raise ValueError("jobs.json: no usable items")
     return out
@@ -444,12 +578,18 @@ def kick_refresh(db):
 def _upsert_items(db, items):
     added = 0
     for j in items:
+        j = _finalize(dict(j))
         exists = db.one("SELECT id FROM gov_jobs WHERE uid=?", (j["uid"],))
-        db.run("INSERT OR IGNORE INTO gov_jobs(uid,title,org,state,kind,last_date,issued,link,source,source_url,fetched_at)"
-               " VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+        db.run("INSERT OR IGNORE INTO gov_jobs(uid,title,org,state,kind,last_date,issued,link,source,source_url,levels,summary,docs,fetched_at)"
+               " VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                (j["uid"], j["title"], j["org"], j["state"], j["kind"], j["last_date"], j["issued"],
-                j["link"], j["source"], j["source_url"], now()))
-        if not exists:
+                j["link"], j["source"], j["source_url"], j["levels"], j["summary"], j["docs"], now()))
+        if exists:
+            db.run("UPDATE gov_jobs SET title=?, org=?, state=?, kind=?, last_date=?, link=?, levels=?, summary=?,"
+                   " docs=CASE WHEN ? <> '' THEN ? ELSE docs END WHERE uid=?",
+                   (j["title"], j["org"], j["state"], j["kind"], j["last_date"], j["link"],
+                    j["levels"], j["summary"], j["docs"], j["docs"], j["uid"]))
+        else:
             added += 1
     return added
 
@@ -489,10 +629,17 @@ def refresh(db, force=False):
     return out
 
 
-def jobs_payload(db, limit="30", include_expired="", background=False):
+def jobs_payload(db, limit="30", include_expired="", background=False, kind="", level=""):
     """Public payload. background=True (the live endpoint) never blocks on the network:
     it kicks a background refresh when stale and immediately serves what is saved, flagged."""
     stale_flag, err = False, ""
+    if background and not db.one("SELECT id FROM gov_jobs LIMIT 1"):
+        try:  # empty table: seed instantly from the bundled copy (local file, no network)
+            with open(PREBUILT_FILE, encoding="utf-8") as f:
+                _upsert_items(db, _read_prebuilt_text(f.read()))
+            _set_setting(db, "jobs_last_ok", now())
+        except Exception:
+            pass
     if _stale(db):
         if background:
             kick_refresh(db)
@@ -505,18 +652,35 @@ def jobs_payload(db, limit="30", include_expired="", background=False):
             except Exception as e:
                 stale_flag, err = True, "refresh failed"
     try:
-        n = max(1, min(100, int(limit)))
+        n = max(1, min(300, int(limit)))
     except (TypeError, ValueError):
         n = 30
     today = now()[:10]
-    open_where = "(last_date >= ? OR last_date IS NULL OR last_date = '')"
-    cols = "uid,title,org,state,kind,last_date,issued,link,source,source_url"
+    kind = (kind or "").strip().lower()
+    kind_where = ""
+    args_extra = ()
+    if kind in ("result", "admit"):
+        kind_where = " AND kind = ?"
+        args_extra = ("Result" if kind == "result" else "Admit Card",)
+    elif kind in ("job", "recruitment", ""):
+        kind_where = " AND kind NOT IN ('Result','Admit Card')" if kind else ""
+    open_where = "(last_date >= ? OR last_date IS NULL OR last_date = '')" + kind_where
+    level = (level or "").strip().lower()
+    level = next((e for e in EDU_LEVELS if e.lower() == level), "")
+    level_where = ""
+    if level:
+        level_where = " AND (',' || levels || ',') LIKE ?"
+    cols = "uid,title,org,state,kind,last_date,issued,link,source,source_url,levels,summary,docs"
+    lvl_args = ("%," + level + ",%",) if level_where else ()
     if str(include_expired) in ("1", "true", "yes"):
-        rows = db.all("SELECT " + cols + " FROM gov_jobs ORDER BY CASE WHEN last_date >= ? OR last_date IS NULL OR last_date='' THEN 0 ELSE 1 END, issued DESC, id DESC LIMIT ?", (today, n))
-        total = db.one("SELECT COUNT(*) c FROM gov_jobs")["c"]
+        rows = db.all("SELECT " + cols + " FROM gov_jobs WHERE 1=1" + kind_where + level_where
+                      + " ORDER BY CASE WHEN last_date >= ? OR last_date IS NULL OR last_date='' THEN 0 ELSE 1 END, issued DESC, id DESC LIMIT ?",
+                      args_extra + lvl_args + (today, n))
+        total = db.one("SELECT COUNT(*) c FROM gov_jobs WHERE 1=1" + kind_where + level_where, args_extra + lvl_args)["c"]
     else:
-        rows = db.all("SELECT " + cols + " FROM gov_jobs WHERE " + open_where + " ORDER BY issued DESC, id DESC LIMIT ?", (today, n))
-        total = db.one("SELECT COUNT(*) c FROM gov_jobs WHERE " + open_where, (today,))["c"]
+        rows = db.all("SELECT " + cols + " FROM gov_jobs WHERE " + open_where + level_where + " ORDER BY issued DESC, id DESC LIMIT ?",
+                      (today,) + args_extra + lvl_args + (n,))
+        total = db.one("SELECT COUNT(*) c FROM gov_jobs WHERE " + open_where + level_where, (today,) + args_extra + lvl_args)["c"]
     hidden = db.one("SELECT COUNT(*) c FROM gov_jobs WHERE last_date <> '' AND last_date IS NOT NULL AND last_date < ?", (today,))["c"]
     return {
         "ok": True,

@@ -22,6 +22,8 @@ from app.db import DB
 BANNED = [
     ("not a government site", True),
     ("not a government website", True),
+    ("not government data", True),
+    ("sandbox build", True),
     ("notGov", False),
     ("chip.notgov", False),
     ("सरकारी साइट नहीं", False),

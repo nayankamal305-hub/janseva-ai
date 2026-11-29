@@ -238,7 +238,7 @@ window.landing=landing;
 // ---------- boot ----------
 $('ulang').value=LS.jl||'en';setLang($('ulang').value);
 const FIRST=!location.hash&&LS.intro!=='1';go((location.hash||'#home').slice(1)||'home');if(FIRST)introOpen();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+if('serviceWorker' in navigator){const _sw=navigator.serviceWorker;let _reloaded=false;if(_sw.addEventListener)_sw.addEventListener('controllerchange',()=>{if(_reloaded)return;_reloaded=true;location.reload()});_sw.register('/sw.js').then(reg=>{reg.update();setInterval(()=>reg.update(),30*60*1000)}).catch(()=>{});}
 if(T)api('GET','/api/complaints').catch(()=>{});
 flushDrafts();
 var LGM='login';

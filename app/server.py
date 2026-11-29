@@ -73,15 +73,15 @@ def make_handler(svc, admin_token, rate=120):
             if path in ("/", "/index.html", "/app", "/app/", "/app/index.html"):
                 base = os.environ.get("PUBLIC_URL", "").rstrip("/") or ("%s://%s" % ((self.headers.get("X-Forwarded-Proto") or "http").split(",")[0].strip(), self.headers.get("Host") or "localhost"))
                 fn = "seva.html" if path in ("/", "/index.html") else "index.html"
-                return self._send(200, open(os.path.join(STATIC, fn), "rb").read().replace(b"__BASE__", base.encode()), "text/html; charset=utf-8")
+                return self._send(200, open(os.path.join(STATIC, fn), "rb").read().replace(b"__BASE__", base.encode()), "text/html; charset=utf-8", {"Cache-Control": "no-store"})
             if path in ("/dashboard", "/dashboard/"):
-                return self._send(200, open(os.path.join(STATIC, "seva-dash.html"), "rb").read(), "text/html; charset=utf-8")
+                return self._send(200, open(os.path.join(STATIC, "seva-dash.html"), "rb").read(), "text/html; charset=utf-8", {"Cache-Control": "no-store"})
             if path in ("/op", "/op/"):
-                return self._send(200, open(os.path.join(STATIC, "seva-op.html"), "rb").read(), "text/html; charset=utf-8")
+                return self._send(200, open(os.path.join(STATIC, "seva-op.html"), "rb").read(), "text/html; charset=utf-8", {"Cache-Control": "no-store"})
             if path in ("/admin", "/admin/"):
-                return self._send(200, open(os.path.join(STATIC, "seva-admin.html"), "rb").read(), "text/html; charset=utf-8")
+                return self._send(200, open(os.path.join(STATIC, "seva-admin.html"), "rb").read(), "text/html; charset=utf-8", {"Cache-Control": "no-store"})
             if path in ("/p/privacy", "/p/contact", "/p/grievance", "/p/disclaimer", "/p/help", "/p/", "/p"):
-                return self._send(200, open(os.path.join(STATIC, "seva-info.html"), "rb").read(), "text/html; charset=utf-8")
+                return self._send(200, open(os.path.join(STATIC, "seva-info.html"), "rb").read(), "text/html; charset=utf-8", {"Cache-Control": "no-store"})
             if path in ("/favicon.ico", "/apple-touch-icon.png", "/apple-touch-icon-precomposed.png"):
                 fn = "favicon.ico" if path == "/favicon.ico" else "apple-touch-icon.png"
                 return self._send(200, open(os.path.join(STATIC, "brand", fn), "rb").read(), "image/x-icon" if fn.endswith("ico") else "image/png", {"Cache-Control": "public, max-age=86400"})
@@ -89,14 +89,16 @@ def make_handler(svc, admin_token, rate=120):
                 from . import sevadmin
                 _cfg = sevadmin.public_config(svc.db, {})
                 return self._send(200, json.dumps({"name": _cfg["brand_name"], "short_name": _cfg["brand_short"], "start_url": "/", "display": "standalone", "background_color": "#f6f8fc", "theme_color": "#0b2a6b", "icons": [{"src": "/static/brand/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "/static/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "/static/brand/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}).encode(), "application/manifest+json")
-            if path == "/sw.js": return self._send(200, "const C='jansevaai-v54';\nself.addEventListener('install',e=>{self.skipWaiting()});\nself.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim())));\nself.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/')||u.pathname==='/sw.js')return;\ne.respondWith(fetch(e.request).then(r=>{if(r&&r.ok&&r.status===200){const k=r.clone();caches.open(C).then(c=>c.put(e.request,k)).catch(()=>{});return r}\nreturn caches.match(e.request).then(m=>m||r)}).catch(()=>caches.match(e.request).then(m=>m||caches.match('/'))))});".encode(), "application/javascript")
+            if path == "/sw.js": return self._send(200, "const C='jansevaai-v55';\nself.addEventListener('install',e=>{self.skipWaiting()});\nself.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim())));\nself.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/')||u.pathname==='/sw.js')return;\ne.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{if(r&&r.ok&&r.status===200){const k=r.clone();caches.open(C).then(c=>c.put(e.request,k)).catch(()=>{});return r}\nreturn caches.match(e.request).then(m=>m||r)}).catch(()=>caches.match(e.request).then(m=>m||caches.match('/'))))});".encode(), "application/javascript", {"Cache-Control": "no-store"})
             if path == "/api/health": return self._json(200, {"ok": True, "version": "0.3", "time": now(), "db": "postgres" if getattr(svc.db, "pg", False) else "sqlite", "photo_storage": storage.from_env(os.environ, UPLOADS).kind})
             if path.startswith("/static/"):
                 rel = os.path.normpath(path[len("/static/"):]).lstrip("/")
                 f = os.path.join(STATIC, rel)
                 if ".." not in rel and os.path.isfile(f):
                     ct = {"css": "text/css", "js": "application/javascript", "woff2": "font/woff2", "geojson": "application/geo+json", "json": "application/json", "png": "image/png", "svg": "image/svg+xml", "ico": "image/x-icon"}.get(f.rsplit(".", 1)[-1], "application/octet-stream")
-                    raw = open(f, "rb").read(); hd = {"Cache-Control": "public, max-age=86400"}
+                    raw = open(f, "rb").read()
+                    ext = f.rsplit(".", 1)[-1]
+                    hd = {"Cache-Control": "no-store" if ext in ("js", "css") or f.endswith("manifest.json") else "public, max-age=86400"}
                     if f.endswith(".geojson") and "gzip" in (self.headers.get("Accept-Encoding") or ""):
                         import gzip; raw = _GZ.get(f) or _GZ.setdefault(f, gzip.compress(raw, 6)); hd["Content-Encoding"] = "gzip"
                     return self._send(200, raw, ct, hd)

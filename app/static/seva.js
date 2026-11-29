@@ -207,6 +207,7 @@ function bindToggle(id,key,cls,def){
 bindToggle("#tFont","seva-bigtext","bigtext",false);
 bindToggle("#tContrast","seva-contrast","hc",false);
 (function(){var def=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;bindToggle("#tMotion","seva-motion","lomotion",def)})();
+(function(){var def=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;var b=$("#tDark");bindToggle("#tDark","seva-dark","dark",def);if(b)b.textContent=document.documentElement.classList.contains("dark")?"☀":"☾";if(b)b.addEventListener("click",function(){b.textContent=document.documentElement.classList.contains("dark")?"☀":"☾"})})();
 /* header shadow */
 var sh=$("#sh");
 window.addEventListener("scroll",function(){if(sh)sh.classList.toggle("scrolled",window.scrollY>8)},{passive:true});
@@ -215,7 +216,12 @@ if("IntersectionObserver" in window && !document.documentElement.classList.conta
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
  $$(".reveal").forEach(function(el){io.observe(el)});
 }else{$$(".reveal").forEach(function(el){el.classList.add("in")})}
-/* service worker */
-if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(function(){})}
+/* service worker: register, force an update check, and reload once when a new worker
+   takes control so a returning user never runs mixed old/new assets. */
+if("serviceWorker" in navigator){
+ var _sw=navigator.serviceWorker, _reloaded=false;
+ if(_sw.addEventListener)_sw.addEventListener("controllerchange",function(){if(_reloaded)return;_reloaded=true;location.reload()});
+ _sw.register("/sw.js").then(function(reg){reg.update();setInterval(function(){reg.update()},30*60*1000)}).catch(function(){});
+}
 applyI18n();
 })();

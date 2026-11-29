@@ -201,3 +201,38 @@ button.chip{cursor:pointer;font:inherit}
 .cta-row .btn{flex:1;min-width:120px;text-align:center;font-size:.85rem;padding:9px 10px}
 .srcline{font-size:.74rem;color:var(--mut)}
 html.hc .schc,html.hc .jobc{border-width:2px}
+
+/* dark mode (v5.5): header toggle + follows system; same html.dark convention as the app */
+html.dark{color-scheme:dark;--bg:#0d1324;--bg2:#0a0f1e;--card:#172038;--ink:#e8ecf8;--ink2:#c4cdea;--mut:#9aa6c6;--line:#27324f;--grad:linear-gradient(135deg,#131c33 0%,#0d1324 55%,#0e1a20 100%);--shadow:0 6px 24px rgba(0,0,0,.35);--shadow2:0 12px 40px rgba(0,0,0,.45)}
+html.dark body{background:var(--bg);color:var(--ink)}
+html.dark .sh{background:rgba(13,19,36,.92)}
+html.dark .kicker{background:#241a08;border-color:#4a3512;color:#f5c15d}
+html.dark .search,html.dark .sres,html.dark .a11yb,html.dark .btn-ghost,html.dark .btn-ghost2,html.dark .chip,html.dark .stbar select,html.dark .sch-tools input,html.dark .schc,html.dark .jobc,html.dark .mbox,html.dark .mx,html.dark .foot{background:var(--card);color:var(--ink);border-color:var(--line)}
+html.dark .a11yb[aria-pressed="true"]{background:#3b5bd6;border-color:#3b5bd6;color:#fff}
+html.dark .btn-navy{background:#3b5bd6;color:#fff}
+html.dark .search input{color:var(--ink)}
+html.dark .search .sic{color:var(--mut)}
+html.dark .sres button{color:var(--ink)}
+html.dark .sres button:hover,html.dark .sres button.sel{background:#0f1830}
+html.dark .badge-ct{background:#1e2a4a;color:#b9c8f5}
+html.dark .badge-st{background:#2a1a08;color:#f0b45c}
+html.dark .jlast{color:#f87171}
+html.dark .notgov{background:#241a08;color:#e8c47a}
+html.dark .vtag{color:#4ade80}
+html.dark .lnote{color:#e8c47a}
+html.dark .mback{background:rgba(2,6,18,.65)}
+html.dark .faq summary::after{color:var(--mut)}
+html.dark select option{background:var(--card);color:var(--ink)}
+
+/* MyScheme discovery card (v5.5): clean, compact */
+.mscard{display:flex;align-items:center;gap:14px;max-width:720px;margin:18px auto 0;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow);text-align:left}
+.msic{font-size:1.6rem;flex:none}
+.mstx{flex:1;min-width:0}
+.mstx h3{font-size:.98rem;margin:0 0 2px}
+.mstx p{margin:0}
+.msgo{flex:none;white-space:nowrap}
+html.dark .mscard{background:var(--card);border-color:var(--line)}
+@media (max-width:480px){.mscard{flex-wrap:wrap}.msgo{width:100%;text-align:center}}
+html.dark #langSel{background:var(--card);color:var(--ink);border-color:var(--line)}
+html.dark .search .mic{background:var(--bg2);color:var(--ink)}
+html.dark .mic{background:var(--bg2);color:var(--ink)}

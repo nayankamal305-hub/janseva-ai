@@ -5,6 +5,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Seva Setu India"><meta property="og:description" content="सरकारी सेवाएं, अब आपके अपने हाथ में।"><meta property="og:image" content="__BASE__/static/brand/og.png">
 <meta name="theme-color" content="#0b2a6b"><link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="/static/fonts/fonts.css"><link rel="stylesheet" href="/static/seva.css?v=1">
+<script>(function(){try{var v=localStorage.getItem("seva-dark");if(v==="1"||(v===null&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}})()</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="sh" id="sh">
@@ -24,6 +25,7 @@
    <button id="tFont" class="a11yb" aria-pressed="false" title="Larger text">A+</button>
    <button id="tContrast" class="a11yb" aria-pressed="false" title="High contrast">◐</button>
    <button id="tMotion" class="a11yb" aria-pressed="false" title="Reduce motion">▶</button>
+   <button id="tDark" class="a11yb" aria-pressed="false" title="Dark mode">☾</button>
   </div>
   <a class="btn btn-ghost" href="/dashboard" data-i18n="nav.login">Login</a>
  </div>
@@ -93,7 +95,14 @@
  </div>
  <p class="sm mut reveal" id="schFor"></p>
  <div class="sgrid" id="schGrid"></div>
- <p class="note sm mut reveal"><a id="myschemeBtn" href="https://myscheme.gov.in" target="_blank" rel="noopener" data-i18n="sch.myscheme">More schemes on MyScheme (Govt of India)</a></p>
+ <div class="mscard reveal">
+  <span class="msic" aria-hidden="true">🏛️</span>
+  <div class="mstx">
+   <h3 data-i18n="sch.myschemeT">Want more schemes?</h3>
+   <p class="sm mut" data-i18n="sch.myschemeD">MyScheme (Govt of India) lists thousands of schemes with an eligibility checker.</p>
+  </div>
+  <a class="btn btn-ghost msgo" id="myschemeBtn" href="https://myscheme.gov.in" target="_blank" rel="noopener" data-i18n="sch.myschemeGo">Open MyScheme ↗</a>
+ </div>
 </section>
 <section class="sec" id="jobs">
  <h2 class="reveal" data-i18n="jobs.title">Government jobs</h2>

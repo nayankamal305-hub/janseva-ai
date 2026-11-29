@@ -74,6 +74,9 @@ h3.sec{margin:18px 0 6px}
    <div id="opMsg" class="msg"></div>
    <div id="opOpen" class="note"></div>
    <div id="opTbl" class="opgrid"></div>
+   <h3 class="sec">Assign an application</h3>
+   <div class="frm" style="grid-template-columns:1fr"><input id="asRef" placeholder="application ref, e.g. SSI-ABC123" autocapitalize="characters"><select id="asOp"></select><button class="btn btn-navy" id="asGo">Assign to operator</button><button class="btn btn-ghost" id="asNo">Unassign</button></div>
+   <div id="asMsg" class="msg"></div>
    <div class="note">Create new operator tokens in the Staff tab. Reissue replaces the old token at once; the new one is shown once.</div>
   </div>
 
@@ -130,5 +133,5 @@ h3.sec{margin:18px 0 6px}
   </div>
  </section>
 </main>
-<script src="/static/seva-admin.js?v=3"></script>
+<script src="/static/seva-admin.js?v=4"></script>
 </body></html>

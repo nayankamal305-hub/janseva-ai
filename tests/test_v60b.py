@@ -59,4 +59,21 @@ class Q(unittest.TestCase):
         st = self.call("/api/admin/operators", tok="SUPER")[1]["items"]
         self.assertGreaterEqual([x for x in st if x["id"] == self.id1][0]["handled"], 2)
         self.assertEqual(self.call(base + "claim", "POST", {}, None)[0], 403)
+
+class Citizen(unittest.TestCase):
+    def test_citizen_sees_helper_name_not_ids(self):
+        db = Service(DB(os.path.join(tempfile.mkdtemp(), "c.db")), env={}).db
+        accounts.create_admin(db, "Ravi Cafe", "seva_operator")
+        oid = db.one("SELECT id FROM admin_users")["id"]
+        db.run("INSERT INTO users(phone,name,token,created_at) VALUES('9555555555','C','t','2026-01-01')")
+        u = db.one("SELECT * FROM users")
+        r = seva.create_application(db, u, "income-certificate", "x")
+        from app import sevop
+        sevop.claim(db, r["ref_no"], {"id": oid, "name": "Ravi Cafe"})
+        a = seva.get_application(db, r["ref_no"], u["id"])
+        self.assertEqual(a["handled_by"], "Ravi Cafe")
+        self.assertNotIn("assigned_to", a)
+        self.assertTrue(all("actor" not in h for h in a["history"]))
+        b = seva.get_application(db, r["ref_no"])   # operator view keeps ids
+        self.assertEqual(b["assigned_to"], oid)
 if __name__ == "__main__": unittest.main()

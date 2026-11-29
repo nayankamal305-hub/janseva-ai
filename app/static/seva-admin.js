@@ -181,6 +181,7 @@ async function loadOperators(){
    "<div class='ops'>Last activity: "+esc((s.last_activity||"none yet").slice(0,16))+"</div>"+
    "<div class='cta'><button class='btn btn-ghost sm' data-re='"+s.id+"'>Reissue token</button> "+(s.active?"<button class='btn btn-ghost sm' data-rv='"+s.id+"'>Revoke</button>":"")+"</div></div>";
  }).join("")||"<p>No operators yet. Create one in the Staff tab.</p>";
+ $("asOp").innerHTML=r.items.filter(function(s){return s.active&&s.role!=="super_admin"}).map(function(s){return "<option value='"+s.id+"'>"+esc(s.name)+"</option>"}).join("");
  $$("#opTbl [data-rv]").forEach(function(b){b.onclick=async function(){
   if(!window.confirm("Revoke this token? The person loses access immediately."))return;
   var x=await api("POST","/api/admin/staff/"+b.getAttribute("data-rv")+"/disable",{}).catch(function(e){return {error:e.message}});
@@ -195,4 +196,6 @@ async function loadOperators(){
   }catch(e){$("opMsg").textContent=e.message;$("opMsg").className="msg err"}
  }});
 }
+$("asGo").onclick=async function(){var m=$("asMsg");try{var x=await api("POST","/api/op/applications/"+encodeURIComponent($("asRef").value.trim())+"/assign",{operator_id:parseInt($("asOp").value)});m.className="msg ok";m.textContent="Assigned to "+x.name;loadOperators()}catch(e){m.className="msg err";m.textContent=e.message}};
+$("asNo").onclick=async function(){var m=$("asMsg");try{await api("POST","/api/op/applications/"+encodeURIComponent($("asRef").value.trim())+"/assign",{operator_id:null});m.className="msg ok";m.textContent="Unassigned"}catch(e){m.className="msg err";m.textContent=e.message}};
 })();

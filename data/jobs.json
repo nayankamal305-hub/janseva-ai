@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-29T12:15:05+00:00",
+ "fetched_at": "2026-11-29T21:14:45+00:00",
  "pipeline": "github-actions",
  "items": [
   {
@@ -678,21 +678,6 @@
    "docs": "Filled application form, as a PDF copy, with the applicant's photograph and signature."
   },
   {
-   "uid": "0f72ec1db2195341",
-   "title": "Associate Executive, Junior Executive – 49 Posts",
-   "org": "BPCL",
-   "state": "",
-   "kind": "Recruitment",
-   "last_date": "2026-11-29",
-   "issued": "2026-11-24",
-   "link": "https://www.freejobalert.com/articles/bpcl-executive-recruitment-2026-3084161",
-   "source": "FreeJobAlert (freejobalert.com)",
-   "source_url": "https://www.freejobalert.com/latest-notifications/",
-   "levels": "",
-   "summary": "BPCL · Recruitment · All India · last date 2026-11-29 | Eligibility: s, minimum work experience, age limits, disability eligibility, remuneration, selection process and application instructions. Candidates must possess a qualifying permanent benchmark disability of at least 40% in a category identified as suitable for their selected post. Applicants should carefully ",
-   "docs": "Candidates applying for BPCL Recruitment 2026 must upload legible scanned documents supporting their qualifications, work experience, disability status and other eligibility claims. The official notification specifies the following important documents."
-  },
-  {
    "uid": "7ce7f3adc1cbf8f1",
    "title": "Field Operation Engineer, Project Engineer and More – 23 Posts",
    "org": "BEL",
@@ -736,21 +721,6 @@
    "levels": "",
    "summary": "BHEL · Recruitment · All India · last date 2026-12-28 | Eligibility: s differ between Engineer/Executive Trainee and Supervisor Trainee recruitment. Candidates must possess the prescribed full-time qualifications in the respective disciplines.; BHEL Engineer Trainee Educational Qualification 2026; Discipline; Required Qualification; Mechanical; Full-Time Engineering/",
    "docs": "for BHEL Recruitment 2026"
-  },
-  {
-   "uid": "65c86731b5e8755c",
-   "title": "PGT, TGT, PRT and More – 254 Posts",
-   "org": "AEES",
-   "state": "",
-   "kind": "Recruitment",
-   "last_date": "2026-11-29",
-   "issued": "2026-11-24",
-   "link": "https://www.freejobalert.com/articles/aees-teaching-recruitment-2026-3075950",
-   "source": "FreeJobAlert (freejobalert.com)",
-   "source_url": "https://www.freejobalert.com/latest-notifications/",
-   "levels": "Graduate,Postgraduate",
-   "summary": "AEES · Recruitment · All India · last date 2026-11-29 | Eligibility: s vary by post. Candidates applying for AEES Teacher Recruitment 2026 should check the required academic qualifications, teaching degrees, CTET eligibility and experience specified in Recruitment Notification 01/2026.; Post; Essential Qualification Summary; Principal; Master's Degree, prescribed B.E",
-   "docs": ""
   },
   {
    "uid": "a7de2be2db367ef1",
@@ -858,21 +828,6 @@
    "docs": "for NLC India Executive Application"
   },
   {
-   "uid": "61177e95c5de9ea1",
-   "title": "Apprentice – 3047 Posts",
-   "org": "ONGC",
-   "state": "",
-   "kind": "Recruitment",
-   "last_date": "2026-11-29",
-   "issued": "2026-11-20",
-   "link": "https://www.freejobalert.com/articles/ongc-apprentice-recruitment-2026-3077536",
-   "source": "FreeJobAlert (freejobalert.com)",
-   "source_url": "https://www.freejobalert.com/latest-notifications/",
-   "levels": "10th,ITI",
-   "summary": "ONGC · Recruitment · All India · last date 2026-11-29 | Eligibility: prescribed for their chosen apprenticeship trade. The available disciplines cover ITI trades, commerce, science, business administration, engineering and other qualifications.; Educational Qualification; Trade / Discipline; Required Qualification; Library Assistant; 10th Pass; Computer Operator and ",
-   "docs": ""
-  },
-  {
    "uid": "45edb369868df28e",
    "title": "Technical Assistant and Senior Technical Assistant – 1393 Posts",
    "org": "ASRB",
@@ -900,6 +855,51 @@
    "source_url": "https://www.freejobalert.com/latest-notifications/",
    "levels": "Graduate",
    "summary": "Quess Corp · Recruitment · All India · last date 2026-11-30 | Eligibility: , and application processes in a clear and straightforward manner to help students and job seekers take informed action. I hold a Bachelor’s degree in Journalism and Mass Communication, which strengthens my research-driven and reader-focused writing approach.; Tags; Quess Corp Ltd, Quess Corp, Quess",
+   "docs": ""
+  },
+  {
+   "uid": "d86fd8d287d39cd9",
+   "title": "Manager (Finance), Deputy Manager (Finance) – 40 Posts",
+   "org": "NTPC",
+   "state": "",
+   "kind": "Recruitment",
+   "last_date": "2026-12-03",
+   "issued": "2026-11-19",
+   "link": "https://www.freejobalert.com/articles/ntpc-recruitment-2026-manager-finance-deputy-manager-finance-3082518",
+   "source": "FreeJobAlert (freejobalert.com)",
+   "source_url": "https://www.freejobalert.com/latest-notifications/",
+   "levels": "",
+   "summary": "NTPC · Recruitment · All India · last date 2026-12-03 | Eligibility: , dates and the steps to apply are given below.; Key Points; Last date; 3 December 2026; Vacancies; 40, in 2 roles; How to apply; Online",
+   "docs": ""
+  },
+  {
+   "uid": "e9b59e8d37bd6686",
+   "title": "Act Apprentice – 2861 Posts",
+   "org": "RRC Central Railway",
+   "state": "",
+   "kind": "Recruitment",
+   "last_date": "2026-12-02",
+   "issued": "2026-11-17",
+   "link": "https://www.freejobalert.com/articles/rrc-central-railway-act-apprentice-recruitment-2026-3078343",
+   "source": "FreeJobAlert (freejobalert.com)",
+   "source_url": "https://www.freejobalert.com/latest-notifications/",
+   "levels": "",
+   "summary": "RRC Central Railway · Recruitment · All India · last date 2026-12-02 | Eligibility: s, reservation provisions, stipend, merit calculation, application instructions, document-upload specifications and prescribed medical fitness forms.; Official Notification PDF; Download Central Railway Apprentice 2026 Notification PDF; Central Railway Act Apprentice Vacancy 2026 - 2861 Training Slo",
+   "docs": "for Central Railway Apprentice 2026"
+  },
+  {
+   "uid": "2690d1f0fa1c7b0e",
+   "title": "Clerk, Junior DEO and More – 514 Posts",
+   "org": "WCL",
+   "state": "",
+   "kind": "Recruitment",
+   "last_date": "2026-12-01",
+   "issued": "2026-11-17",
+   "link": "https://www.freejobalert.com/articles/wcl-recruitment-2026-clerk-jr-data-entry-operator-t-s-3081692",
+   "source": "FreeJobAlert (freejobalert.com)",
+   "source_url": "https://www.freejobalert.com/latest-notifications/",
+   "levels": "",
+   "summary": "WCL · Recruitment · All India · last date 2026-12-01 | Eligibility: , dates and the steps to apply are given below.; Key Points; Last date; 1 December 2026; Vacancies; 514, in 3 roles; How to apply; Online",
    "docs": ""
   }
  ],

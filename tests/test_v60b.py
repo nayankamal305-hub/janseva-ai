@@ -76,4 +76,11 @@ class Citizen(unittest.TestCase):
         self.assertTrue(all("actor" not in h for h in a["history"]))
         b = seva.get_application(db, r["ref_no"])   # operator view keeps ids
         self.assertEqual(b["assigned_to"], oid)
+
+class WaButtons(unittest.TestCase):
+    def test_wa_buttons_present_no_phone_unmask(self):
+        import pathlib
+        d = pathlib.Path("app/static/seva-dash.js").read_text(); o = pathlib.Path("app/static/seva-op.js").read_text()
+        self.assertIn("wa.me/?text=", d); self.assertIn("cpMsg", o)
+        self.assertNotIn("wa.me", o)   # operators never get a click-to-chat on a citizen number
 if __name__ == "__main__": unittest.main()

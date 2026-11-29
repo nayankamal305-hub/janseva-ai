@@ -237,6 +237,8 @@ async function openApp(ref){
   '<div class="honest" style="margin:6px 0">'+(a.handled_by?(LANG=='hi'?'सहायक: ':'Being handled by: ')+'<b>'+esc(a.handled_by)+'</b>':(LANG=='hi'?'अभी कोई सहायक नहीं चुना गया':'Not picked up by a helper yet'))+'</div>'+
   '<div class="ref" style="font-family:ui-monospace,monospace;color:var(--mut);font-size:13px">'+esc(a.ref_no)+' · '+esc(catName(a.category_id))+'</div>'+
   '<div style="margin:10px 0">'+sbadge(a.status)+'</div><div class="honest">'+honestNote(a)+'</div>'+subs+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><a class="btn btn-green" target="_blank" rel="noopener" href="https://wa.me/917033167496?text='+encodeURIComponent((LANG=='hi'?'नमस्ते, मेरे आवेदन ':'Hello, about my application ')+a.ref_no+' ('+slbl(a.status)+')')+'">'+(LANG=='hi'?'इस आवेदन पर WhatsApp से पूछें':'Ask about this on WhatsApp')+'</a>'+
+  '<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Seva Setu: '+(a.title||catName(a.category_id))+' - '+a.ref_no+' - '+slbl(a.status))+'">'+(LANG=='hi'?'स्थिति शेयर करें':'Share status')+'</a></div>'+
   '<h3 style="margin-top:16px">'+t('docs.title')+'</h3>'+(adocs||'<div class="mut" style="font-size:13px">'+t('docs.none')+'</div>')+
   (DOCS.length?'<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><select id="attSel" class="fld" style="flex:1;min-width:160px;padding:9px;border:1.5px solid var(--line);border-radius:10px">'+vaultOpts+'</select>'+
   '<button class="btn btn-navy" id="attB">'+t('docs.attach')+'</button></div>':'')+

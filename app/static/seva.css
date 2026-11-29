@@ -238,12 +238,12 @@ html.dark .search .mic{background:var(--bg2);color:var(--ink)}
 html.dark .mic{background:var(--bg2);color:var(--ink)}
 
 /* ---- v5.6: jobs depth + myScheme browser ---- */
-.badge-lv{font-size:.68rem;font-weight:700;color:var(--navy);background:#eef2ff;border-radius:999px;padding:2px 8px;margin-left:4px}
+.badge-lv{font-size:.68rem;font-weight:700;color:#0b2a6b;background:#eef2ff;border-radius:999px;padding:2px 8px;margin-left:4px}
 .jdocs{color:var(--mut);margin-top:6px;line-height:1.45}
 .jsum{margin-top:4px}
 .msbrowse{margin-top:18px}
 .mssearch input{width:100%;box-sizing:border-box;font:inherit;font-size:.95rem;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
-.mssearch input:focus{outline:2px solid var(--navy);outline-offset:1px}
+.mssearch input:focus{outline:2px solid #0b2a6b;outline-offset:1px}
 .msgrid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
 .msc{text-align:left}
 .msmore{display:block;margin:14px auto 0}
@@ -283,3 +283,10 @@ html.dark .stwrap select{background:#141b33;color:#e8ecf8;border-color:#2a3358}
 .flogo{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .flogo-i{width:40px;height:40px}
 .msmic{border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center}.msmic svg{width:20px;height:20px}html.dark .msmic{background:#172038;border-color:#263257}
+
+/* v5.9: SVG category icons */
+.cic{width:26px;height:26px;fill:none;stroke:#0b2a6b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.tsc-ic{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:#eef2ff}
+.mic2 .cic{width:34px;height:34px}
+html.dark .cic{stroke:#c9d4ff}html.dark .tsc-ic{background:#1d2850}
+.feat .cic{width:28px;height:28px}.sc-ic .cic,.msic .cic{width:34px;height:34px}.sc-ic,.msic{display:flex;align-items:center}h4#mDocsH:empty{display:none}

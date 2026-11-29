@@ -49,7 +49,7 @@ function openModal(c){
  $("#mBlurb").textContent=c.b[lang]||c.b.en;
  var on=c.on==="yes"?t("online.yes"):c.on==="no"?t("online.no"):t("online.varies");
  $("#mOn").textContent="● "+on;
- $("#mDocsH").textContent="📋 "+t("sec.docs");
+ $("#mDocsH").textContent=""+t("sec.docs");
  var ul=$("#mDocs");ul.innerHTML="";(c.docs[lang]||c.docs.en).forEach(function(d){var li=document.createElement("li");li.textContent=d;ul.appendChild(li)});
  var ml=$("#mLinks");ml.innerHTML="";
  c.links.forEach(function(L){var a=document.createElement("a");a.className="btn btn-navy";a.href=L.u;a.target="_blank";a.rel="noopener";a.textContent=(L.l[lang]||L.l.en);ml.appendChild(a)});
@@ -206,11 +206,11 @@ function jHinted(j){return !j.levels&&!!j.lvl_hint}
 function applyWa(title){var a=document.createElement("a");a.className="btn btn-green";a.href=waUrl(t("apply.msg").replace("{x}",title));a.target="_blank";a.rel="noopener";a.textContent=t("apply.wa");return a}
 function jobOpen(j){
  lastFocus=document.activeElement;
- $("#mIc").textContent="🏛️";
+ (function(){var m=$("#mIc");m.textContent="";m.appendChild(svgIcon(CATIC["Banking,Financial Services and Insurance"]))})();
  $("#mTitle").textContent=j.title;
  $("#mBlurb").textContent="";
  $("#mOn").textContent=[j.org,j.state||t("jobs.allIndia"),j.kind,(j.last_date?t("jobs.last")+j.last_date:"")].filter(Boolean).join(" · ");
- $("#mDocsH").textContent="📋 "+t("jobs.detail");
+ $("#mDocsH").textContent=""+t("jobs.detail");
  var ul=$("#mDocs");ul.innerHTML="";
  function li(h,txt){var e=document.createElement("li");var b=document.createElement("b");b.textContent=h;e.appendChild(b);var p=document.createElement("p");p.className="sm";p.textContent=txt;e.appendChild(p);ul.appendChild(e)}
  var lv=jLv(j);
@@ -266,14 +266,16 @@ function renderJobs(){
  if(mb){mb.hidden=(list.length+rest.length)<=JOBSHOWN;mb.onclick=function(){JOBSHOWN+=24;renderJobs()}}
 }
 /* ---- important schemes for the chosen state (v5.8) ---- */
-var CATIC={"Agriculture,Rural & Environment":"🌾","Education & Learning":"🎓","Health & Wellness":"🏥","Women and Child":"👩","Housing & Shelter":"🏠","Business & Entrepreneurship":"💼","Skills & Employment":"🛠️","Social welfare & Empowerment":"🤝","Banking,Financial Services and Insurance":"🏦","Sports & Culture":"🏅","Science, IT & Communications":"💻","Transport & Infrastructure":"🚌","Travel & Tourism":"✈️","Utility & Sanitation":"🚰","Public Safety,Law & Justice":"⚖️"};
+var CATIC={"Agriculture,Rural & Environment": "M12 21v-8M12 13c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2-5-6-5 0 3 2 5 6 5z", "Education & Learning": "M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5", "Health & Wellness": "M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z", "Women and Child": "M12 3a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM9 21l3-10 3 10M8 21h8", "Housing & Shelter": "M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6", "Business & Entrepreneurship": "M3 8h18v12H3zM9 8V5h6v3M3 13h18", "Skills & Employment": "M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z", "Social welfare & Empowerment": "M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 3-5 6-5s6 2 6 5M17 11a2.5 2.5 0 1 0 0-5M21 19c0-2-1.5-3.5-4-4", "Banking,Financial Services and Insurance": "M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18", "Sports & Culture": "M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M12 17v4", "Science, IT & Communications": "M3 5h18v11H3zM8 21h8M12 16v5", "Transport & Infrastructure": "M5 4h14v13H5zM5 11h14M8 20v-3M16 20v-3", "Travel & Tourism": "M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z", "Utility & Sanitation": "M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z", "Public Safety,Law & Justice": "M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"};
+var ICDEF="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6";
+function svgIcon(d){var n="http://www.w3.org/2000/svg",sv=document.createElementNS(n,"svg");sv.setAttribute("viewBox","0 0 24 24");sv.setAttribute("class","cic");sv.setAttribute("aria-hidden","true");var p=document.createElementNS(n,"path");p.setAttribute("d",d);sv.appendChild(p);return sv}
 function topCard(sc){
  var card=document.createElement("div");card.className="schc msc tsc";
- var ic=(sc.cats&&sc.cats.length&&CATIC[sc.cats[0]])||"📄";
+ var ic=(sc.cats&&sc.cats.length&&CATIC[sc.cats[0]])||ICDEF;
  var nm=(lang==="hi"&&sc.name_hi)?sc.name_hi:sc.name;
  var br=(lang==="hi"&&sc.brief_hi)?sc.brief_hi:(sc.brief||"");
  card.innerHTML='<div class="tsc-h"><span class="tsc-ic" aria-hidden="true"></span><h3></h3></div><p class="jmeta ben"></p><div class="cta-row"></div>';
- card.querySelector(".tsc-ic").textContent=ic;
+ card.querySelector(".tsc-ic").appendChild(svgIcon(ic));
  card.querySelector("h3").textContent=(nm||"").trim();
  card.querySelector(".ben").textContent=br.slice(0,120);
  var row=card.querySelector(".cta-row");
@@ -360,11 +362,11 @@ function msOpen(slug){
   if(!c||!c.ok||!c.scheme)return;
   var s=c.scheme;
   lastFocus=document.activeElement;
-  $("#mIc").textContent="🏛️";
+  (function(){var m=$("#mIc");m.textContent="";m.appendChild(svgIcon(CATIC["Banking,Financial Services and Insurance"]))})();
   $("#mTitle").textContent=(lang==="hi"&&s.name_hi)?s.name_hi:s.name;
   $("#mBlurb").textContent=(lang==="hi"&&s.brief_hi)?s.brief_hi:(s.brief||"");
   $("#mOn").textContent=(s.ministry||"")+(s.level?" · "+s.level:"")+(s.close?" · "+t("jobs.last")+s.close:"");
-  $("#mDocsH").textContent="📋 "+t("ms.details");
+  $("#mDocsH").textContent=""+t("ms.details");
   var ul=$("#mDocs");ul.innerHTML="";
   [["ms.benefits",s.benefits],["ms.elig",s.elig],["ms.docs",s.docs]].forEach(function(p){
    if(!p[1])return;

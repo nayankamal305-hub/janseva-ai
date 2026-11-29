@@ -129,3 +129,65 @@ def detail(slug):
         "docs": s.get("docs", ""),
     })
     return {"ok": True, "scheme": d}
+
+
+# ---- v5.8: important schemes per state (from the same MyScheme data; nothing invented) ----
+# "Important" is OUR ranking, not an official one: data completeness (benefits, eligibility,
+# documents, application steps, Hindi name) plus a small boost for everyday-benefit words.
+# Central list = well-known national schemes, kept only when they exist in the harvested data.
+CENTRAL_SLUGS = ["pm-kisan", "pmay-u", "pmuy", "pmmy", "pmjdy", "pmsby", "pmjjby", "apy",
+                 "pmegp", "mgnrega", "pmfby", "pm-svanidhi", "pmmvy"]
+_BOOST = ("scholarship", "pension", "kisan", "farmer", "ladli", "ladki", "women", "girl", "health",
+          "insurance", "housing", "awas", "student", "free", "loan", "widow", "old age", "disab")
+
+
+def _score(s):
+    sc = 0
+    for k, w in (("benefits", 3), ("elig", 3), ("docs", 2), ("name_hi", 1), ("brief", 1)):
+        if s.get(k):
+            sc += w
+    if len(s.get("apps") or []) > 0:
+        sc += 2
+    txt = (s.get("name", "") + " " + " ".join(s.get("tags") or [])).lower()
+    sc += min(3, sum(1 for b in _BOOST if b in txt))
+    return sc
+
+
+def _open_now(s, today):
+    c = s.get("close") or ""
+    return (not c) or c >= today
+
+
+def top(state="", n=8, today=""):
+    _load()
+    import datetime
+    today = today or datetime.date.today().isoformat()
+    state = (state or "").strip()
+    items = _cache["items"]
+    mine = []
+    if state:
+        for s in items:
+            if state in (s.get("state") or []) and _open_now(s, today):
+                mine.append(s)
+        mine.sort(key=lambda s: (-_score(s), s.get("name", "")))
+        picked, per, rest = [], {}, []
+        for s_ in mine:  # variety: at most 2 per category in the first picks
+            c0 = (s_.get("cats") or [""])[0]
+            if per.get(c0, 0) < 2:
+                per[c0] = per.get(c0, 0) + 1
+                picked.append(s_)
+            else:
+                rest.append(s_)
+        mine = picked + rest
+    by = _cache["by_slug"] or {}
+    central = [by[k] for k in CENTRAL_SLUGS if k in by]
+    return {
+        "ok": True,
+        "state": state,
+        "state_total": len(mine) if state else 0,
+        "state_items": [_card(s) for s in mine[:max(1, min(20, int(n)))]],
+        "central_items": [_card(s) for s in central],
+        "meta": {"source": "myScheme (myscheme.gov.in), Govt of India",
+                 "ranking": "Our ranking by completeness of official data, not an official ranking",
+                 "fetched_at": _cache["fetched_at"]},
+    }

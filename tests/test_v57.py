@@ -25,9 +25,9 @@ class TestV57(unittest.TestCase):
             self.assertNotIn('id="%s"' % gone, h)
         self.assertIn('id="tDark"', h)
         self.assertIn('id="langSel"', h)
-        foot = h[h.index("<footer"):]
-        self.assertIn('id="stateSel"', foot)
-        self.assertNotIn('<section class="sec" id="state">', h)
+        hero = h[:h.index('id="topSchemes"')]
+        self.assertIn('id="stateSel"', hero)
+        self.assertNotIn('id="stateSel"', h[h.index("<footer"):])
 
     def test_no_reveal_on_tall_sections(self):
         h = _read("seva.html")

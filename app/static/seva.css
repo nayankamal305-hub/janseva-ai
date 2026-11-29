@@ -266,3 +266,20 @@ html.dark .jdocs{color:#9aa5c4}
 .fstate .stchips{gap:6px}
 .fstate .chip{padding:4px 10px;font-size:.78rem;min-height:0}
 html.dark .fstate select{background:#141b33;color:#e8ecf8;border-color:#2a3358}
+
+/* v5.8: state picker in hero, top schemes, footer logo */
+.stwrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:16px 0 4px}
+.stwrap .fst-l{font-weight:700;font-size:.9rem;color:var(--ink2);width:100%;text-align:center}
+.stwrap select{font:inherit;font-size:.9rem;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-width:200px}
+.stwrap .stchips{gap:6px;justify-content:center}
+.stwrap .chip{padding:5px 11px;font-size:.8rem;min-height:0}
+html.dark .stwrap select{background:#141b33;color:#e8ecf8;border-color:#2a3358}
+.tsh{margin:22px 0 0;font-size:1.05rem}
+.tsc-h{display:flex;gap:10px;align-items:flex-start}
+.tsc-ic{font-size:1.7rem;line-height:1.1;flex:none}
+.tsc h3{margin:0}
+.msmic{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px}
+.mssearch{position:relative}.mssearch input{padding-right:52px}
+.flogo{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.flogo-i{width:40px;height:40px}
+.msmic{border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center}.msmic svg{width:20px;height:20px}html.dark .msmic{background:#172038;border-color:#263257}

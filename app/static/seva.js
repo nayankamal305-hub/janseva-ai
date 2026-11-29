@@ -16,7 +16,7 @@ function applyI18n(){
  buildCards(); closeSuggest();
  renderSchCats(); renderSchemes(); renderJobsNote(); renderJobs(); buildStatePicker();
 }
-function setLang(l){lang=l;store.set("seva-lang",l);var s=$("#langSel");if(s)s.value=l;applyI18n()}
+function setLang(l){lang=l;store.set("seva-lang",l);var s=$("#langSel");if(s)s.value=l;applyI18n();if(typeof renderTop==="function"&&typeof TOPSEQ!=="undefined")renderTop()}
 /* language selector */
 (function(){var s=$("#langSel");if(!s)return;LANGS.forEach(function(L){var o=document.createElement("option");o.value=L.c;o.textContent=L.n;s.appendChild(o)});s.value=lang;s.addEventListener("change",function(){setLang(s.value)})})();
 /* config */
@@ -126,7 +126,7 @@ function buildStatePicker(){
  var c=$("#stateChips");
  if(c){c.innerHTML="";POP_STATES.forEach(function(x){var b=document.createElement("button");b.type="button";b.className="chip"+(STATE===x?" on":"");b.textContent=x;b.addEventListener("click",function(){setState(STATE===x?"":x)});c.appendChild(b)})}
 }
-function setState(x){SCHFULL=0;STATE=x;store.set("seva-state",x);var s=$("#stateSel");if(s)s.value=x;buildStatePicker();renderSchemes();renderJobs()}
+function setState(x){SCHFULL=0;STATE=x;renderTop();store.set("seva-state",x);var s=$("#stateSel");if(s)s.value=x;buildStatePicker();renderSchemes();renderJobs()}
 function schName(s){var n=s.names||{};return n[lang]||n.en||s.name}
 function renderSchCats(){
  var c=$("#schCats");if(!c)return;c.innerHTML="";
@@ -265,6 +265,48 @@ function renderJobs(){
  var mb=$("#jobMore");
  if(mb){mb.hidden=(list.length+rest.length)<=JOBSHOWN;mb.onclick=function(){JOBSHOWN+=24;renderJobs()}}
 }
+/* ---- important schemes for the chosen state (v5.8) ---- */
+var CATIC={"Agriculture,Rural & Environment":"🌾","Education & Learning":"🎓","Health & Wellness":"🏥","Women and Child":"👩","Housing & Shelter":"🏠","Business & Entrepreneurship":"💼","Skills & Employment":"🛠️","Social welfare & Empowerment":"🤝","Banking,Financial Services and Insurance":"🏦","Sports & Culture":"🏅","Science, IT & Communications":"💻","Transport & Infrastructure":"🚌","Travel & Tourism":"✈️","Utility & Sanitation":"🚰","Public Safety,Law & Justice":"⚖️"};
+function topCard(sc){
+ var card=document.createElement("div");card.className="schc msc tsc";
+ var ic=(sc.cats&&sc.cats.length&&CATIC[sc.cats[0]])||"📄";
+ var nm=(lang==="hi"&&sc.name_hi)?sc.name_hi:sc.name;
+ var br=(lang==="hi"&&sc.brief_hi)?sc.brief_hi:(sc.brief||"");
+ card.innerHTML='<div class="tsc-h"><span class="tsc-ic" aria-hidden="true"></span><h3></h3></div><p class="jmeta ben"></p><div class="cta-row"></div>';
+ card.querySelector(".tsc-ic").textContent=ic;
+ card.querySelector("h3").textContent=(nm||"").trim();
+ card.querySelector(".ben").textContent=br.slice(0,120);
+ var row=card.querySelector(".cta-row");
+ var b=document.createElement("button");b.type="button";b.className="btn btn-navy";b.textContent=t("ms.details");b.addEventListener("click",function(){msOpen(sc.slug)});row.appendChild(b);
+ row.appendChild(applyWa((nm||"").trim()));
+ return card;
+}
+var TOPSEQ=0;
+function renderTop(){
+ var sec=$("#topSchemes");if(!sec)return;
+ var seq=++TOPSEQ;
+ $("#tsTitle").textContent=STATE?t("ts.title").replace("{s}",STATE):"";
+ $("#tsSub").textContent=STATE?"":t("ts.pick");
+ var gs=$("#tsState"),gc=$("#tsCentral");
+ fetch("/api/seva/myscheme-top?n=6&state="+encodeURIComponent(STATE)).then(function(r){return r.json()}).then(function(c){
+  if(seq!==TOPSEQ||!c||!c.ok)return;
+  gs.innerHTML="";gc.innerHTML="";
+  (c.state_items||[]).forEach(function(x){gs.appendChild(topCard(x))});
+  (c.central_items||[]).slice(0,6).forEach(function(x){gc.appendChild(topCard(x))});
+  $("#tsCH").textContent=(c.central_items||[]).length?t("ts.central"):"";
+  var note=t("ts.note");
+  if(STATE&&c.state_total<=8)note=t("ts.few").replace("{n}",c.state_total)+" "+note;
+  $("#tsNote").textContent=note;
+  var al=$("#tsAll");al.hidden=!STATE||!c.state_total;al.textContent=t("ts.all").replace("{s}",STATE);
+  al.onclick=function(){var e=$("#msBrowse");if(e)e.scrollIntoView({behavior:"smooth"})};
+ }).catch(function(){});
+}
+/* voice for the myScheme search */
+(function(){var b=$("#msMic"),SR2=window.SpeechRecognition||window.webkitSpeechRecognition;if(!b)return;if(!SR2){b.style.display="none";return}
+ b.addEventListener("click",function(){var code=(LANGS.filter(function(L){return L.c===lang})[0]||{}).s||"hi-IN";var r=new SR2();r.lang=code;r.interimResults=false;r.maxAlternatives=1;b.classList.add("listening");
+  r.onresult=function(ev){var q2=$("#msQ");q2.value=ev.results[0][0].transcript;q2.dispatchEvent(new Event("input",{bubbles:true}))};
+  r.onend=function(){b.classList.remove("listening")};r.onerror=function(){b.classList.remove("listening")};
+  try{r.start()}catch(e){b.classList.remove("listening")}})})();
 /* ---- myScheme full-depth browser (v5.6) ---- */
 var MSQ="",MSOFF=0,MSTOT=0,MSITEMS=[];
 function msRenderMeta(){
@@ -354,7 +396,7 @@ var schQEl=$("#schQ");if(schQEl)schQEl.addEventListener("input",renderSchemes);
 /* setState must also refresh the myScheme browser */
 var _setState0=setState;
 setState=function(x){_setState0(x);msFetch(true)};
-buildStatePicker();
+buildStatePicker();renderTop();
 /* a11y toggles */
 function bindToggle(id,key,cls,def){
  var b=$(id);if(!b)return;

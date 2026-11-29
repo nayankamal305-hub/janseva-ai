@@ -42,6 +42,11 @@
    <button type="submit" class="btn btn-saffron" data-i18n="hero.searchBtn">Search</button>
   </form>
   <div id="sres" class="sres" role="listbox" aria-label="Search results" hidden></div>
+  <div class="stwrap" id="state">
+   <label class="fst-l" for="stateSel" data-i18n="st.title">Choose your state</label>
+   <select id="stateSel" aria-label="State"></select>
+   <div class="stchips" id="stateChips"></div>
+  </div>
   <div class="ctas reveal">
    <a class="btn btn-green" id="waHero" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="wic" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5-2-1.5-1 .5c-.8-.5-1.5-1.2-2-2l.5-1L9.5 7.5 9 9.5z" fill="currentColor"/></svg><span data-i18n="hero.wa">Get help on WhatsApp</span></a>
    <a class="btn btn-navy" href="#schemes" data-i18n="hero.scheme">Find a government scheme</a>
@@ -52,6 +57,15 @@
    <span class="chip" data-i18n="chip.consent">Consent first</span>
   </div>
  </div>
+</section>
+<section class="sec" id="topSchemes">
+ <h2 id="tsTitle"></h2>
+ <p class="ssub" id="tsSub"></p>
+ <div class="sgrid" id="tsState"></div>
+ <h3 class="tsh" id="tsCH"></h3>
+ <div class="sgrid" id="tsCentral"></div>
+ <p class="xs mut" id="tsNote"></p>
+ <button type="button" class="btn btn-ghost" id="tsAll" hidden></button>
 </section>
 <section class="sec" id="janseva">
  <div class="card scheme-card reveal">
@@ -94,7 +108,7 @@
  </div>
  <div class="msbrowse" id="msBrowse">
   <div class="mssearch">
-   <input type="search" id="msQ" data-i18n-ph="ms.ph" placeholder="Search 4,700+ myScheme schemes - name, ministry, tag" autocomplete="off">
+   <input type="search" id="msQ" data-i18n-ph="ms.ph" placeholder="Search 4,700+ myScheme schemes - name, ministry, tag" autocomplete="off"><button type="button" class="mic msmic" id="msMic" aria-label="Search by voice" title="Voice search"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
   <p class="sm mut" id="msCount"></p>
   <div class="msgrid" id="msGrid"></div>
@@ -150,6 +164,7 @@
 </section>
 </main>
 <footer class="foot">
+ <div class="flogo"><svg class="blogo flogo-i" viewBox="0 0 48 48" role="img" aria-label="Seva Setu logo"><rect x="2" y="2" width="44" height="44" rx="12" fill="#0b2a6b"/><path d="M10 30c4-8 10-12 14-12s10 4 14 12" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/><path d="M12 34h24" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="14" r="3.4" fill="#fff"/></svg><span class="bname">Seva Setu India</span></div>
  <div class="fgrid">
   <div><h4 data-i18n="foot.about">Seva Setu India</h4><p class="sm mut" data-i18n="foot.aboutText">A free, independent citizen assistance platform.</p>
    <p class="sm mut" data-i18n="foot.verify">Information verified with source and date.</p></div>
@@ -162,10 +177,6 @@
    <a href="/op">CSC operator console (staff login)</a>
    <a href="https://janseva-india.onrender.com" rel="noopener">JanSeva AI - report a civic problem</a></div>
  </div>
- <div class="fstate" id="state">
-  <label class="fst-l" for="stateSel" data-i18n="st.title">Choose your state</label>
-  <select id="stateSel" aria-label="State"></select>
-  <div class="stchips" id="stateChips"></div>
  </div>
  <p class="fmade sm mut" data-i18n="foot.made">Made for the citizens of India</p>
  <p class="fmade xs mut" data-i18n="foot.indie">Independent service, not run by the government.</p>

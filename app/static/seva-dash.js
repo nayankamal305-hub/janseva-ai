@@ -6,7 +6,7 @@ const $=id=>document.getElementById(id);
 let T=LS.getItem('jt')||'', LANG=LS.getItem('sdlang')||'hi', CATALOG=null, APPS=[], PROFILE={}, DOCS=[], DOCKINDS=[], NOTIFS=[], CONS=[];
 
 const I18N={
-hi:{"notGov":"Seva Setu India ek private sahayata seva hai, sarkari website nahi.","nav.home":"होम","nav.complaints":"शिकायतें","nav.help":"मदद","logout":"लॉग आउट",
+hi:{"nav.home":"होम","nav.complaints":"शिकायतें","nav.help":"मदद","logout":"लॉग आउट",
 "login.title":"लॉगिन / साइन अप","login.help":"मोबाइल नंबर या ईमेल डालें। हम एक बार का कोड (OTP) भेजते हैं।","login.id":"मोबाइल नंबर या ईमेल","login.code":"OTP कोड","login.name":"आपका नाम (पहली बार)","login.send":"OTP भेजें","login.verify":"OTP से लॉगिन",
 "tab.over":"सारांश","tab.apps":"आवेदन","tab.docs":"दस्तावेज़","tab.schemes":"योजना खोजें","tab.prof":"प्रोफ़ाइल",
 "over.next":"आप क्या करना चाहेंगे?","over.newApp":"नया आवेदन शुरू करें","over.findScheme":"मेरे लिए योजनाएं खोजें","over.complaint":"शिकायत दर्ज करें","over.recent":"हाल के आवेदन",
@@ -15,7 +15,7 @@ hi:{"notGov":"Seva Setu India ek private sahayata seva hai, sarkari website nahi
 "new.title":"नया आवेदन","new.help":"सेवा चुनें। आपका अनुरोध पहले Seva Setu में सेव होता है - आपकी मंज़ूरी के बिना कुछ भी किसी सरकारी portal पर नहीं जाता।","new.desc":"छोटा विवरण (optional)","new.create":"अनुरोध सेव करें",
 "docs.title":"आपके दस्तावेज़","docs.help":"दस्तावेज़ आपके Seva Setu vault में private रहते हैं। केवल आप ही खोल सकते हैं - operator किसी application पर आपकी सहमति के बाद ही देख सकता है।","docs.kind":"दस्तावेज़ प्रकार","docs.pick":"फ़ाइल चुनें (JPG, PNG या PDF, अधिकतम 5 MB)","docs.upload":"दस्तावेज़ अपलोड करें","docs.open":"खोलें","docs.del":"हटाएं","docs.attach":"Application से जोड़ें","docs.none":"अभी कोई दस्तावेज़ नहीं।",
 "foot.privacy":"Privacy","foot.contact":"Contact","foot.disclaimer":"Disclaimer"},
-en:{"notGov":"Seva Setu India is a private assistance service, not a government website.","nav.home":"Home","nav.complaints":"Complaints","nav.help":"Help","logout":"Logout",
+en:{"nav.home":"Home","nav.complaints":"Complaints","nav.help":"Help","logout":"Logout",
 "login.title":"Login / Sign up","login.help":"Enter your mobile number or email. We send a one-time code (OTP) to verify it is you.","login.id":"Mobile number or email","login.code":"OTP code","login.name":"Your name (first time)","login.send":"Send OTP","login.verify":"Verify & login",
 "tab.over":"Overview","tab.apps":"Applications","tab.docs":"Documents","tab.schemes":"Scheme finder","tab.prof":"Profile",
 "over.next":"What would you like to do?","over.newApp":"Start a new application","over.findScheme":"Find schemes for me","over.complaint":"File a complaint","over.recent":"Recent applications",
@@ -264,6 +264,7 @@ function renderSchemes(list){
   return '<div class="schcard"><h4>'+esc(n[LANG]||n.en||s.name)+'</h4><div class="ben">'+esc(s.benefit||'')+'</div>'+note+
    (docs?'<div class="docs">'+(LANG=='hi'?'दस्तावेज़':'Documents')+': '+docs+'</div>':'')+
    '<a class="btn btn-navy" style="margin-top:10px" href="'+esc(s.link)+'" target="_blank" rel="noopener">'+(LANG=='hi'?'Official portal खोलें':'Open official portal')+'</a>'+
+   '<a class="btn btn-green" style="margin-top:10px;margin-left:8px" href="https://wa.me/917033167496?text='+encodeURIComponent((LANG=='hi'?('नमस्ते! मुझे '+(n[LANG]||n.en||s.name)+' के आवेदन में मदद चाहिए।'):('Namaste! I want help applying for '+(n[LANG]||n.en||s.name)+'.')))+'" target="_blank" rel="noopener">'+(LANG=='hi'?'WhatsApp पर मुफ़्त मदद':'Free help on WhatsApp')+'</a>'+
    '<div class="src">'+(LANG=='hi'?'स्रोत':'Source')+': '+esc(s.source||s.link)+' · '+(LANG=='hi'?'जाँचा गया':'verified')+' '+esc(s.last_verified||'')+'</div></div>';
  }).join(''):'<div class="empty">'+(LANG=='hi'?'कोई योजना नहीं मिली - फ़िल्टर बदलकर देखें':'No schemes matched - try changing your answers')+'</div>';
 }

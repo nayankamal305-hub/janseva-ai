@@ -1,13 +1,12 @@
 <!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Seva Setu India</title>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/static/brand/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/static/brand/favicon-16.png"><link rel="icon" type="image/svg+xml" href="/static/brand/seva-logo.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Seva Setu India - free multilingual citizen assistance: government schemes, certificates, applications and complaints in 8 languages. Not a government site.">
+<meta name="description" content="Seva Setu India - free multilingual citizen assistance: government schemes, certificates, applications and complaints in 8 languages.">
 <meta property="og:type" content="website"><meta property="og:title" content="Seva Setu India"><meta property="og:description" content="सरकारी सेवाएं, अब आपके अपने हाथ में।"><meta property="og:image" content="__BASE__/static/brand/og.png">
 <meta name="theme-color" content="#0b2a6b"><link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="/static/fonts/fonts.css"><link rel="stylesheet" href="/static/seva.css?v=1">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="notgov" data-i18n="notGov">Seva Setu India is a private assistance service, not a government website.</div>
 <header class="sh" id="sh">
  <a class="brand" href="/" aria-label="Seva Setu India home">
   <svg class="blogo" viewBox="0 0 48 48" role="img" aria-label="Seva Setu logo"><rect x="2" y="2" width="44" height="44" rx="12" fill="#0b2a6b"/><path d="M10 30c4-8 10-12 14-12s10 4 14 12" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/><path d="M12 34h24" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="14" r="3.4" fill="#fff"/></svg>
@@ -15,6 +14,7 @@
  <nav class="hnav" aria-label="Main">
   <a href="#services" data-i18n="nav.services">Services</a>
   <a href="#schemes" data-i18n="nav.schemes">Schemes</a>
+  <a href="#jobs" data-i18n="nav.jobs">Jobs</a>
   <a href="/app" data-i18n="nav.track">Track</a>
   <a href="/p/help" data-i18n="nav.help">Help</a>
  </nav>
@@ -51,8 +51,15 @@
   <div class="chips reveal">
    <span class="chip" data-i18n="chip.free">100% free</span>
    <span class="chip" data-i18n="chip.consent">Consent first</span>
-   <span class="chip" data-i18n="chip.notgov">Not a government site</span>
   </div>
+ </div>
+</section>
+<section class="sec" id="state">
+ <h2 class="reveal" data-i18n="st.title">Choose your state</h2>
+ <p class="ssub reveal" data-i18n="st.sub">Schemes and jobs for your state, plus central government ones.</p>
+ <div class="stbar reveal">
+  <select id="stateSel" aria-label="State"></select>
+  <div class="stchips" id="stateChips"></div>
  </div>
 </section>
 <section class="sec" id="janseva">
@@ -79,16 +86,19 @@
 </section>
 <section class="sec alt" id="schemes">
  <h2 class="reveal" data-i18n="nav.schemes">Schemes</h2>
- <div class="card scheme-card reveal">
-  <div class="sc-ic" aria-hidden="true">🎯</div>
-  <div>
-   <h3 data-i18n="hero.scheme">Find a government scheme</h3>
-   <p class="mut" data-i18n="sec.categoriesSub"></p>
-   <p class="sm mut">AI scheme finder (eligibility questions in your language) arrives in Phase 3. Until then, search the official MyScheme portal:</p>
-   <a class="btn btn-saffron" id="myschemeBtn" href="https://myscheme.gov.in" target="_blank" rel="noopener" data-i18n="schemesCta">Open on MyScheme</a>
-   <span class="vtag">myscheme.gov.in · <span data-i18n="verifiedOn">Verified</span> 2026-11-28</span>
-  </div>
+ <p class="ssub reveal" data-i18n="sch.sub">Verified schemes for your state and the centre. Apply yourself on the official portal, or take free help on WhatsApp.</p>
+ <div class="sch-tools reveal">
+  <input id="schQ" type="search" autocomplete="off" data-i18n-ph="sch.searchPh" placeholder="योजना खोजें…" aria-label="Search schemes">
+  <div class="chips2" id="schCats"></div>
  </div>
+ <div class="sgrid" id="schGrid"></div>
+ <p class="note sm mut reveal"><a id="myschemeBtn" href="https://myscheme.gov.in" target="_blank" rel="noopener" data-i18n="sch.myscheme">More schemes on MyScheme (Govt of India)</a></p>
+</section>
+<section class="sec" id="jobs">
+ <h2 class="reveal" data-i18n="jobs.title">Government jobs</h2>
+ <p class="ssub reveal" id="jobsNote"></p>
+ <div class="jgrid" id="jobGrid"></div>
+ <p class="note sm mut" id="jobsAuto" data-i18n="jobs.auto">State tags are set automatically from the listing text and can miss some jobs.</p>
 </section>
 <section class="sec" id="how">
  <h2 class="reveal" data-i18n="sec.how">How it works in three simple steps</h2>
@@ -130,7 +140,7 @@
 </main>
 <footer class="foot">
  <div class="fgrid">
-  <div><h4 data-i18n="foot.about">Seva Setu India</h4><p class="sm mut" data-i18n="foot.aboutText">A free, independent citizen assistance platform. Not a government department.</p>
+  <div><h4 data-i18n="foot.about">Seva Setu India</h4><p class="sm mut" data-i18n="foot.aboutText">A free, independent citizen assistance platform.</p>
    <p class="sm mut" data-i18n="foot.verify">Information verified with source and date.</p></div>
   <div><h4 data-i18n="foot.links">Important links</h4>
    <a href="/p/privacy" data-i18n="foot.privacy">Privacy policy</a>
@@ -141,6 +151,7 @@
    <a href="https://janseva-india.onrender.com" rel="noopener">JanSeva AI - report a civic problem</a></div>
  </div>
  <p class="fmade sm mut" data-i18n="foot.made">Made for the citizens of India</p>
+ <p class="fmade xs mut" data-i18n="foot.indie">Independent service, not run by the government.</p>
  <p class="lnote xs mut" id="langNote" data-i18n="langNote" hidden></p>
 </footer>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">

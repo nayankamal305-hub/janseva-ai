@@ -83,7 +83,7 @@ class T(unittest.TestCase):
         b = self.body("/")
         for bad in ("guaranteed approval", "100% approval", "instant approval"):
             self.assertNotIn(bad, b.lower())
-        self.assertIn("not a government", self.body("/").lower())
+        self.assertIn("not run by the government", self.body("/").lower())
 
 if __name__ == "__main__":
     unittest.main()

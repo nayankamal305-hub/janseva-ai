@@ -19,32 +19,32 @@ SCHEMES_SEED = [
   "benefit": "Eligible farmer families get Rs 6,000 per year in three instalments.",
   "eligibility": {"occupation": ["farmer"], "note": "Landholding farmer families; some categories excluded (e.g. income tax payers)."},
   "docs": ["Aadhaar", "Bank account", "Land records"], "link": "https://pmkisan.gov.in",
-  "source": "pmkisan.gov.in", "last_verified": "2026-11-28", "state": "all"},
+  "source": "pmkisan.gov.in", "last_verified": "2026-11-28", "category": "agriculture", "priority": 10, "state": "all"},
  {"slug": "pmjay", "name": "Ayushman Bharat PM-JAY", "names": {"hi": "आयुष्मान भारत पीएम-जे"},
   "benefit": "Health cover up to Rs 5 lakh per family per year for hospitalisation.",
   "eligibility": {"note": "Families in the SECC/entitled beneficiary list; check on the portal."},
   "docs": ["Aadhaar", "Ration card", "Mobile number"], "link": "https://pmjay.gov.in",
-  "source": "pmjay.gov.in", "last_verified": "2026-11-28", "state": "all"},
+  "source": "pmjay.gov.in", "last_verified": "2026-11-28", "category": "health", "priority": 10, "state": "all"},
  {"slug": "nsap-ignoaps", "name": "Indira Gandhi Old Age Pension (NSAP)", "names": {"hi": "इंदिरा गांधी वृद्धावस्था पेंशन"},
   "benefit": "Monthly pension for eligible elderly citizens (BPL).",
   "eligibility": {"age_min": 60, "note": "BPL household, age 60+ (amount varies by age band and state)."},
   "docs": ["Aadhaar", "Age proof", "Bank/post office account"], "link": "https://nsap.nic.in",
-  "source": "nsap.nic.in", "last_verified": "2026-11-28", "state": "all"},
+  "source": "nsap.nic.in", "last_verified": "2026-11-28", "category": "pension", "priority": 10, "state": "all"},
  {"slug": "nsp-scholarships", "name": "National Scholarship Portal schemes", "names": {"hi": "राष्ट्रीय छात्रवृत्ति योजनाएं"},
   "benefit": "Central scholarship schemes for students (pre/post matric and more).",
   "eligibility": {"occupation": ["student"], "note": "Varies by scheme: income ceiling and category rules apply."},
   "docs": ["Aadhaar", "Income certificate", "Marksheet", "Bank account"], "link": "https://scholarships.gov.in",
-  "source": "scholarships.gov.in", "last_verified": "2026-11-28", "state": "all"},
+  "source": "scholarships.gov.in", "last_verified": "2026-11-28", "category": "education", "priority": 10, "state": "all"},
  {"slug": "eshram", "name": "e-Shram (unorganised workers)", "names": {"hi": "ई-श्रम कार्ड"},
   "benefit": "National database of unorganised workers; gateway to social-security schemes.",
   "eligibility": {"age_min": 16, "age_max": 59, "note": "Unorganised/informal workers."},
   "docs": ["Aadhaar", "Bank account", "Mobile linked to Aadhaar"], "link": "https://eshram.gov.in",
-  "source": "eshram.gov.in", "last_verified": "2026-11-28", "state": "all"},
+  "source": "eshram.gov.in", "last_verified": "2026-11-28", "category": "employment", "priority": 10, "state": "all"},
  {"slug": "udyam", "name": "Udyam Registration (MSME)", "names": {"hi": "उद्यम पंजीकरण"},
   "benefit": "Free official MSME registration; access to MSME schemes.",
   "eligibility": {"occupation": ["business"], "note": "Micro, small and medium enterprises."},
   "docs": ["Aadhaar", "PAN", "Business details"], "link": "https://udyamregistration.gov.in",
-  "source": "udyamregistration.gov.in", "last_verified": "2026-11-28", "state": "all"}]
+  "source": "udyamregistration.gov.in", "last_verified": "2026-11-28", "category": "business", "priority": 10, "state": "all"}]
 
 STATES_SEED = [("AP","Andhra Pradesh"),("AR","Arunachal Pradesh"),("AS","Assam"),("BR","Bihar"),("CG","Chhattisgarh"),
  ("GA","Goa"),("GJ","Gujarat"),("HR","Haryana"),("HP","Himachal Pradesh"),("JH","Jharkhand"),("KA","Karnataka"),
@@ -64,9 +64,10 @@ def seed(db):
                     1 if c.get("complaint") else 0, c["verified"], c["sort"]))
     if not db.one("SELECT id FROM schemes LIMIT 1"):
         for s in SCHEMES_SEED:
-            sid = db.run("INSERT INTO schemes(slug,name,names,benefit,eligibility,docs,link,source,last_verified,state) VALUES(?,?,?,?,?,?,?,?,?,?)",
+            sid = db.run("INSERT INTO schemes(slug,name,names,benefit,eligibility,docs,link,source,last_verified,state,category,priority) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
                          (s["slug"], s["name"], json.dumps(s["names"], ensure_ascii=False), s["benefit"],
-                          json.dumps(s["eligibility"]), json.dumps(s["docs"]), s["link"], s["source"], s["last_verified"], s["state"]))
+                          json.dumps(s["eligibility"]), json.dumps(s["docs"]), s["link"], s["source"], s["last_verified"], s["state"],
+                          s.get("category", ""), s.get("priority", 0)))
             for f, rule in s["eligibility"].items():
                 db.run("INSERT INTO scheme_eligibility(scheme_id,field,rule) VALUES(?,?,?)", (sid, f, json.dumps(rule)))
     if not db.one("SELECT code FROM seva_states LIMIT 1"):

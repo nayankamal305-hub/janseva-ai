@@ -31,6 +31,9 @@ def overview(db):
         "staff": db.one("SELECT COUNT(*) c FROM admin_users WHERE token IS NOT NULL")["c"],
         "verified_submissions": db.one("SELECT COUNT(*) c FROM government_submissions WHERE verified=1 AND ack_no IS NOT NULL AND ack_no<>''")["c"],
         "schemes": db.one("SELECT COUNT(*) c FROM schemes WHERE active=1")["c"],
+        "jobs": db.one("SELECT COUNT(*) c FROM gov_jobs")["c"],
+        "jobs_last_fetch": get_settings(db).get("jobs_last_ok", ""),
+        "jobs_last_error": get_settings(db).get("jobs_last_error", ""),
     }
 
 
@@ -163,15 +166,18 @@ def upsert_scheme(db, d, admin):
     link = (d.get("link") or "").strip()[:300]
     source = (d.get("source") or "").strip()[:300]
     state = (d.get("state") or "").strip()[:60]
+    category = (d.get("category") or "").strip()[:60]
+    try: priority = max(0, min(999, int(d.get("priority") or 0)))
+    except (TypeError, ValueError): priority = 0
     active = 1 if d.get("active", True) else 0
     existing = db.one("SELECT id FROM schemes WHERE slug=?", (slug,))
     if existing:
-        db.run("UPDATE schemes SET name=?, benefit=?, link=?, source=?, state=?, active=?, last_verified=? WHERE slug=?",
-               (name, benefit, link, source, state, active, now()[:10], slug))
+        db.run("UPDATE schemes SET name=?, benefit=?, link=?, source=?, state=?, category=?, priority=?, active=?, last_verified=? WHERE slug=?",
+               (name, benefit, link, source, state, category, priority, active, now()[:10], slug))
         db.audit(_actor(admin), "scheme_updated", slug)
         return {"id": existing["id"], "created": False}
-    cur = db.run("INSERT INTO schemes(slug,name,names,benefit,eligibility,docs,link,source,last_verified,state,active) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
-                 (slug, name, json.dumps({"en": name}), benefit, "[]", "[]", link, source, now()[:10], state, active))
+    cur = db.run("INSERT INTO schemes(slug,name,names,benefit,eligibility,docs,link,source,last_verified,state,category,priority,active) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                 (slug, name, json.dumps({"en": name}), benefit, "[]", "[]", link, source, now()[:10], state, category, priority, active))
     db.audit(_actor(admin), "scheme_created", slug)
     return {"id": cur, "created": True}
 

@@ -14,6 +14,7 @@ function applyI18n(){
  var ln=$("#langNote"); if(ln){ln.hidden=(lang==="en"||lang==="hi"?false:false); ln.hidden=false;}
  document.title=CFG.name;
  buildCards(); closeSuggest();
+ renderSchCats(); renderSchemes(); renderJobsNote(); renderJobs(); buildStatePicker();
 }
 function setLang(l){lang=l;store.set("seva-lang",l);var s=$("#langSel");if(s)s.value=l;applyI18n()}
 /* language selector */
@@ -108,6 +109,91 @@ if(mic){
   });
  }
 }
+/* ---- state picker + schemes + jobs (v4.8) ---- */
+var STATES=["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"];
+var POP_STATES=["Maharashtra","Uttar Pradesh","Bihar","Delhi","Karnataka","Tamil Nadu","West Bengal","Gujarat","Rajasthan","Madhya Pradesh"];
+var STATE=store.get("seva-state")||"";
+var SCHEMES=[],SCHCAT="",JOBS=[],JMETA=null;
+function escH(s){return (""+(s==null?"":s)).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function buildStatePicker(){
+ var s=$("#stateSel");if(!s)return;
+ if(!s.options.length){
+  var o=document.createElement("option");o.value="";o.textContent=t("st.all");s.appendChild(o);
+  STATES.forEach(function(x){var o2=document.createElement("option");o2.value=x;o2.textContent=x;s.appendChild(o2)});
+  s.addEventListener("change",function(){setState(s.value)});
+ }
+ s.value=STATE;
+ var c=$("#stateChips");
+ if(c){c.innerHTML="";POP_STATES.forEach(function(x){var b=document.createElement("button");b.type="button";b.className="chip"+(STATE===x?" on":"");b.textContent=x;b.addEventListener("click",function(){setState(STATE===x?"":x)});c.appendChild(b)})}
+}
+function setState(x){STATE=x;store.set("seva-state",x);var s=$("#stateSel");if(s)s.value=x;buildStatePicker();renderSchemes();renderJobs()}
+function schName(s){var n=s.names||{};return n[lang]||n.en||s.name}
+function renderSchCats(){
+ var c=$("#schCats");if(!c)return;c.innerHTML="";
+ function chip(v,label){var b=document.createElement("button");b.type="button";b.className="chip"+(SCHCAT===v?" on":"");b.textContent=label;b.addEventListener("click",function(){SCHCAT=v;renderSchCats();renderSchemes()});c.appendChild(b)}
+ chip("",t("sch.catAll"));
+ var seen={};
+ SCHEMES.forEach(function(s){if(s.category&&!seen[s.category]){seen[s.category]=1}});
+ Object.keys(seen).sort().forEach(function(k){chip(k,t("schcat."+k))});
+}
+function schMatchQ(s,q){var hay=[s.name,s.benefit,s.category,s.state];var n=s.names||{};for(var k in n)hay.push(n[k]);return hay.join(" ").toLowerCase().indexOf(q)>-1}
+function renderSchemes(){
+ var g=$("#schGrid");if(!g)return;
+ var qEl=$("#schQ"),q=(qEl&&qEl.value||"").trim().toLowerCase();
+ var list=SCHEMES.filter(function(s){
+  if(STATE&&s.state&&s.state!=="all"&&s.state!==STATE)return false;
+  if(SCHCAT&&s.category!==SCHCAT)return false;
+  if(q&&!schMatchQ(s,q))return false;
+  return true;
+ }).sort(function(a,b){return ((b.priority||0)-(a.priority||0))||(""+a.name).localeCompare(""+b.name)});
+ g.innerHTML="";
+ if(!list.length){var d=document.createElement("div");d.className="sm mut";d.textContent=t("sch.none");g.appendChild(d);return}
+ list.forEach(function(s){
+  var card=document.createElement("div");card.className="schc";
+  var tag=(s.state&&s.state!=="all")?escH(s.state):escH(t("sch.central"));
+  card.innerHTML='<div class="schc-top"><span class="badge-ct">'+tag+'</span>'+(s.category?'<span class="badge-st">'+escH(t("schcat."+s.category))+'</span>':"")+'</div><h3></h3><p class="jmeta ben"></p>';
+  card.querySelector("h3").textContent=schName(s);
+  card.querySelector(".ben").textContent=s.benefit||"";
+  var row=document.createElement("div");row.className="cta-row";
+  if(s.link){var a=document.createElement("a");a.className="btn btn-navy";a.href=s.link;a.target="_blank";a.rel="noopener";a.textContent=t("sch.apply");row.appendChild(a)}
+  var w=document.createElement("a");w.className="btn btn-green";w.href=waUrl(t("sch.waMsg").replace("{x}",schName(s)));w.target="_blank";w.rel="noopener";w.textContent=t("sch.wa");row.appendChild(w);
+  card.appendChild(row);
+  var src=document.createElement("div");src.className="srcline";src.textContent=(s.source||"")+(s.last_verified?" · "+t("verifiedOn")+" "+s.last_verified:"");
+  card.appendChild(src);
+  g.appendChild(card);
+ });
+}
+function renderJobsNote(){
+ var n=$("#jobsNote");if(!n)return;
+ if(!JMETA){n.textContent="";return}
+ var d=JMETA.fetched_at?(""+JMETA.fetched_at).slice(0,10):"-";
+ n.textContent=t("jobs.note").replace("{src}",JMETA.source).replace("{h}",JMETA.checked_every_hours).replace("{d}",d)+(JMETA.stale?" "+t("jobs.stale"):"");
+}
+function renderJobs(){
+ var g=$("#jobGrid");if(!g)return;g.innerHTML="";
+ var list=JOBS.filter(function(j){return !STATE||!j.state||j.state===STATE});
+ if(!list.length){var d=document.createElement("div");d.className="sm mut";d.textContent=t("jobs.empty");g.appendChild(d);return}
+ list.forEach(function(j){
+  var card=document.createElement("div");card.className="jobc";
+  var st=j.state?escH(j.state):escH(t("jobs.allIndia"));
+  card.innerHTML='<div class="schc-top"><span class="badge-ct">'+st+'</span>'+(j.kind?'<span class="badge-st">'+escH(j.kind)+'</span>':"")+'</div><h3></h3><div class="jmeta org"></div><div class="jmeta"><span class="jlast"></span>'+(j.issued?' · <span class="jiss"></span>':"")+'</div>';
+  card.querySelector("h3").textContent=j.title;
+  card.querySelector(".org").textContent=j.org;
+  card.querySelector(".jlast").textContent=t("jobs.last")+(j.last_date||"-");
+  var iss=card.querySelector(".jiss");if(iss)iss.textContent=t("jobs.posted")+j.issued;
+  var row=document.createElement("div");row.className="cta-row";
+  var a=document.createElement("a");a.className="btn btn-navy";a.href=j.link||(JMETA&&JMETA.source_url)||"#";a.target="_blank";a.rel="noopener";a.textContent=t("jobs.notice");row.appendChild(a);
+  var w=document.createElement("a");w.className="btn btn-green";w.href=waUrl(t("jobs.waMsg").replace("{x}",j.title).replace("{o}",j.org));w.target="_blank";w.rel="noopener";w.textContent=t("sch.wa");row.appendChild(w);
+  card.appendChild(row);
+  var src=document.createElement("div");src.className="srcline";src.textContent=j.source||"";
+  card.appendChild(src);
+  g.appendChild(card);
+ });
+}
+fetch("/api/seva/catalog").then(function(r){return r.json()}).then(function(c){SCHEMES=(c&&c.schemes)||[];renderSchCats();renderSchemes()}).catch(function(){});
+fetch("/api/seva/jobs?limit=40").then(function(r){return r.json()}).then(function(c){JOBS=(c&&c.items)||[];JMETA=(c&&c.meta)||null;renderJobsNote();renderJobs()}).catch(function(){});
+var schQEl=$("#schQ");if(schQEl)schQEl.addEventListener("input",renderSchemes);
+buildStatePicker();
 /* a11y toggles */
 function bindToggle(id,key,cls,def){
  var b=$(id);if(!b)return;

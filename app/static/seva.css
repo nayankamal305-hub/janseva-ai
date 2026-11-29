@@ -179,3 +179,25 @@ html.lowdata body{font-family:system-ui,sans-serif}
  #langSel{max-width:96px;font-size:.82rem;padding:6px}
 }
 .modal[hidden]{display:none}
+
+/* v4.8: state picker, scheme browser, government jobs */
+.stbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stbar select{font:inherit;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-width:210px}
+.stchips{display:flex;flex-wrap:wrap;gap:8px}
+button.chip{cursor:pointer;font:inherit}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sch-tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.sch-tools input{flex:1;min-width:200px;font:inherit;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.sgrid,.jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:16px}
+.schc,.jobc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.schc h3,.jobc h3{margin:0;font-size:1.02rem;line-height:1.35}
+.schc-top{display:flex;gap:6px;flex-wrap:wrap}
+.badge-ct{font-size:.72rem;font-weight:700;background:#eef2ff;color:var(--ink);border-radius:999px;padding:3px 9px}
+.badge-st{font-size:.72rem;font-weight:700;background:#fff7ed;color:#9a3412;border-radius:999px;padding:3px 9px}
+.jmeta{font-size:.86rem;color:var(--mut);margin:0}
+.jlast{font-weight:700;color:#b91c1c}
+.cta-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.cta-row .btn{flex:1;min-width:120px;text-align:center;font-size:.85rem;padding:9px 10px}
+.srcline{font-size:.74rem;color:var(--mut)}
+html.hc .schc,html.hc .jobc{border-width:2px}

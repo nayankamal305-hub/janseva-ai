@@ -14,6 +14,11 @@ def fresh_db():
     return DB(os.path.join(tempfile.mkdtemp(), "v48.db"))
 
 
+
+def _no_prebuilt():
+    raise OSError("prebuilt pipeline disabled in this test")
+
+
 class TestSchemeBrowsing(unittest.TestCase):
     def setUp(self):
         self.db = fresh_db()
@@ -136,6 +141,8 @@ class TestJobsParsing(unittest.TestCase):
     def test_partial_source_failure_stays_honest(self):
         db = fresh_db()
         orig = sevjobs._fetch_html
+        orig_pre = sevjobs._load_prebuilt
+        sevjobs._load_prebuilt = _no_prebuilt
         def fake(url):
             if "employmentnews" in url:
                 raise IOError("down")
@@ -153,16 +160,20 @@ class TestJobsParsing(unittest.TestCase):
             self.assertEqual(len(p["meta"]["sources"]), 4)
         finally:
             sevjobs._fetch_html = orig
+            sevjobs._load_prebuilt = orig_pre
 
 
 class TestJobsStore(unittest.TestCase):
     def setUp(self):
         self.db = fresh_db()
         self._orig_fetch = sevjobs._fetch_html
+        self._orig_pre = sevjobs._load_prebuilt
         sevjobs._fetch_html = lambda url: FIX
+        sevjobs._load_prebuilt = _no_prebuilt
 
     def tearDown(self):
         sevjobs._fetch_html = self._orig_fetch
+        sevjobs._load_prebuilt = self._orig_pre
 
     def test_refresh_upserts_and_dedupes(self):
         r1 = sevjobs.refresh(self.db, force=True)
@@ -290,7 +301,9 @@ class TestJobsRefreshRoute(unittest.TestCase):
         st, _ = self._post(tok=self.cit["token"])
         self.assertEqual(st, 403)           # citizen token is not staff
         orig = sevjobs._fetch_html
+        orig_pre = sevjobs._load_prebuilt
         sevjobs._fetch_html = lambda url: FIX
+        sevjobs._load_prebuilt = _no_prebuilt
         try:
             st, r = self._post(tok=self.admin)
             self.assertEqual(st, 200)
@@ -298,6 +311,7 @@ class TestJobsRefreshRoute(unittest.TestCase):
             self.assertEqual(r.get("added"), 4)
         finally:
             sevjobs._fetch_html = orig
+            sevjobs._load_prebuilt = orig_pre
 
 
 if __name__ == "__main__":

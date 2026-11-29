@@ -1,0 +1,32 @@
+name: Refresh jobs data
+
+# The four job sources block Render's datacenter IPs, so this workflow fetches
+# them from GitHub's runners every 3 hours and commits the parsed listings to
+# data/jobs.json. The app reads that file (raw URL, then bundled copy) and only
+# falls back to live fetching when neither is available. Facts only + link-outs.
+
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch and parse job sources
+        run: python scripts/fetch_jobs.py
+      - name: Commit jobs.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/jobs.json
+          git diff --cached --quiet || git commit -m "chore: refresh jobs.json [skip ci]"
+          git push

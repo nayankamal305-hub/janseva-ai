@@ -83,7 +83,10 @@ class T(unittest.TestCase):
         b = self.body("/")
         for bad in ("guaranteed approval", "100% approval", "instant approval"):
             self.assertNotIn(bad, b.lower())
-        self.assertIn("not run by the government", self.body("/").lower())
+        # policy (main, v5.3): the standalone "not a government site" claim stays OUT of
+        # served pages; the honest independent-service framing (faq + footer) stays in.
+        self.assertNotIn("not a government site", b.lower())
+        self.assertIn("independent", b.lower())
 
 if __name__ == "__main__":
     unittest.main()

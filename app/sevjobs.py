@@ -16,6 +16,7 @@ Honesty rules enforced here:
 import datetime as dt
 import hashlib
 import html.parser
+import json
 import os
 import re
 import threading
@@ -356,6 +357,41 @@ def _fetch_html(url):
     return raw.decode("utf-8", "replace")
 
 
+# Prebuilt pipeline: the four sources block Render's datacenter IPs, so a scheduled
+# GitHub Action (outside Render) runs the same parsers and commits data/jobs.json.
+# The app reads the fresh copy from the repo's raw URL, then the copy bundled with
+# the deploy, and only falls back to fetching the sources live when neither works.
+PREBUILT_URL = os.environ.get("JANSEVA_JOBS_URL",
+    "https://raw.githubusercontent.com/nayankamal305-hub/janseva-ai/main/data/jobs.json")
+PREBUILT_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "jobs.json")
+_ITEM_KEYS = ("uid", "title", "org", "state", "kind", "last_date", "issued", "link", "source", "source_url")
+
+
+def _read_prebuilt_text(text):
+    data = json.loads(text)
+    items = data.get("items") if isinstance(data, dict) else None
+    if not isinstance(items, list):
+        raise ValueError("jobs.json: items missing")
+    out = []
+    for j in items:
+        if not isinstance(j, dict) or not j.get("uid") or not j.get("title"):
+            continue
+        out.append({k: (j.get(k) or "") for k in _ITEM_KEYS})
+    if not out:
+        raise ValueError("jobs.json: no usable items")
+    return out
+
+
+def _load_prebuilt():
+    """Return (items, origin): fresh copy from the published raw URL, else the bundled file."""
+    try:
+        return _read_prebuilt_text(_fetch_html(PREBUILT_URL)), "github-actions"
+    except Exception:
+        pass
+    with open(PREBUILT_FILE, encoding="utf-8") as f:
+        return _read_prebuilt_text(f.read()), "bundled"
+
+
 def _get_setting(db, key):
     row = db.one("SELECT value FROM settings WHERE key=?", (key,))
     return row["value"] if row else ""
@@ -405,28 +441,43 @@ def kick_refresh(db):
     threading.Thread(target=_bg_refresh, args=(db,), daemon=True).start()
 
 
+def _upsert_items(db, items):
+    added = 0
+    for j in items:
+        exists = db.one("SELECT id FROM gov_jobs WHERE uid=?", (j["uid"],))
+        db.run("INSERT OR IGNORE INTO gov_jobs(uid,title,org,state,kind,last_date,issued,link,source,source_url,fetched_at)"
+               " VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+               (j["uid"], j["title"], j["org"], j["state"], j["kind"], j["last_date"], j["issued"],
+                j["link"], j["source"], j["source_url"], now()))
+        if not exists:
+            added += 1
+    return added
+
+
 def refresh(db, force=False):
-    """Fetch every official source and upsert. Per-source failures are recorded, never hidden;
-    one dead source does not block the others."""
+    """Fill gov_jobs from the prebuilt pipeline first (GitHub Action publishes data/jobs.json);
+    fall back to fetching every official source live. Failures are recorded, never hidden."""
     if not force and not _stale(db):
         return {"refreshed": False, "reason": "fresh"}
     _set_setting(db, "jobs_last_attempt", now())
+    try:
+        items, origin = _load_prebuilt()
+    except Exception:
+        items, origin = [], ""
+    if items:
+        added = _upsert_items(db, items)
+        _set_setting(db, "jobs_last_ok", now())
+        _set_setting(db, "jobs_last_error", "")
+        return {"refreshed": True, "fetched": len(items), "added": added, "fetched_at": now(), "origin": origin}
     fetched, added, errors = 0, 0, []
     for src in SOURCES:
         try:
-            items = src["parse"](_fetch_html(src["url"]))
+            src_items = src["parse"](_fetch_html(src["url"]))
         except Exception as e:
             errors.append("%s: %s" % (src["key"], type(e).__name__))
             continue
-        fetched += len(items)
-        for j in items:
-            exists = db.one("SELECT id FROM gov_jobs WHERE uid=?", (j["uid"],))
-            db.run("INSERT OR IGNORE INTO gov_jobs(uid,title,org,state,kind,last_date,issued,link,source,source_url,fetched_at)"
-                   " VALUES(?,?,?,?,?,?,?,?,?,?,?)",
-                   (j["uid"], j["title"], j["org"], j["state"], j["kind"], j["last_date"], j["issued"],
-                    j["link"], j["source"], j["source_url"], now()))
-            if not exists:
-                added += 1
+        fetched += len(src_items)
+        added += _upsert_items(db, src_items)
     if fetched or len(errors) < len(SOURCES):
         _set_setting(db, "jobs_last_ok", now())
     _set_setting(db, "jobs_last_error", "; ".join(errors)[:200])

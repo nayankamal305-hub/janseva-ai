@@ -159,7 +159,7 @@ function renderSchemes(){
   card.querySelector(".ben").textContent=s.benefit||"";
   var row=document.createElement("div");row.className="cta-row";
   if(s.apply_mode!=="offline"&&s.link){var a=document.createElement("a");a.className="btn btn-navy";a.href=s.link;a.target="_blank";a.rel="noopener";a.textContent=t("sch.apply");row.appendChild(a)}
-  var w=document.createElement("a");w.className="btn btn-green";w.href=waUrl(t("sch.waMsg").replace("{x}",schName(s)));w.target="_blank";w.rel="noopener";w.textContent=t("sch.wa");row.appendChild(w);
+  var w=document.createElement("a");w.className="btn btn-green";w.href=waUrl(t("apply.msg").replace("{x}",schName(s)));w.target="_blank";w.rel="noopener";w.textContent=t("apply.wa");row.appendChild(w);
   card.appendChild(row);
   if(s.apply_mode==="offline"&&s.apply_process){var op=document.createElement("div");op.className="srcline";op.textContent=t("sch.offlineApply")+" "+s.apply_process;card.appendChild(op);}
   var src=document.createElement("div");src.className="srcline";src.textContent=(s.source||"")+(s.last_verified?" · "+t("verifiedOn")+" "+s.last_verified:"");
@@ -201,19 +201,50 @@ function jobMatchesTab(j){
  if(JOBTAB==="admit")return j.kind==="Admit Card";
  return j.kind!=="Result"&&j.kind!=="Admit Card";
 }
+function jLv(j){return (j.levels||"")||(j.lvl_hint||"")}
+function jHinted(j){return !j.levels&&!!j.lvl_hint}
+function applyWa(title){var a=document.createElement("a");a.className="btn btn-green";a.href=waUrl(t("apply.msg").replace("{x}",title));a.target="_blank";a.rel="noopener";a.textContent=t("apply.wa");return a}
+function jobOpen(j){
+ lastFocus=document.activeElement;
+ $("#mIc").textContent="🏛️";
+ $("#mTitle").textContent=j.title;
+ $("#mBlurb").textContent="";
+ $("#mOn").textContent=[j.org,j.state||t("jobs.allIndia"),j.kind,(j.last_date?t("jobs.last")+j.last_date:"")].filter(Boolean).join(" · ");
+ $("#mDocsH").textContent="📋 "+t("jobs.detail");
+ var ul=$("#mDocs");ul.innerHTML="";
+ function li(h,txt){var e=document.createElement("li");var b=document.createElement("b");b.textContent=h;e.appendChild(b);var p=document.createElement("p");p.className="sm";p.textContent=txt;e.appendChild(p);ul.appendChild(e)}
+ var lv=jLv(j);
+ li(t("jobs.lvl"),lv?(lv.split(",").join(", ")+(jHinted(j)?" ("+t("jobs.lvlHint")+")":"")):t("jobs.lvlNone"));
+ li(t("jobs.docs").replace(/:\s*$/,""),j.docs||t("jobs.docsSee").replace(/^[^:]*:\s*/,""));
+ li(lang==="hi"?"स्रोत":"Source",(j.source||"")+(j.issued?" · "+t("jobs.posted")+j.issued:""));
+ var ml=$("#mLinks");ml.innerHTML="";
+ var a=document.createElement("a");a.className="btn btn-navy";a.href=j.link||(JMETA&&JMETA.source_url)||"#";a.target="_blank";a.rel="noopener";a.textContent=t("jobs.notice");ml.appendChild(a);
+ ml.appendChild(applyWa(j.title));
+ var n=document.createElement("p");n.className="xs mut";n.textContent=t("apply.note");ml.appendChild(n);
+ $("#mVer").textContent=j.source||"";
+ modal.hidden=false;$(".mx",modal).focus();document.body.style.overflow="hidden";
+}
 function renderJobs(){
  var g=$("#jobGrid");if(!g)return;g.innerHTML="";
  var list=JOBS.filter(function(j){
   if(STATE&&j.state&&j.state!==STATE)return false;
   if(!jobMatchesTab(j))return false;
-  if(JOBEDU&&(","+(j.levels||"")+",").indexOf(","+JOBEDU+",")<0)return false;
   return true;
  });
- if(!list.length){var d=document.createElement("div");d.className="sm mut";d.textContent=t("jobs.empty");g.appendChild(d);var m0=$("#jobMore");if(m0)m0.hidden=true;return}
- list.slice(0,JOBSHOWN).forEach(function(j){
+ var rest=[];
+ if(JOBEDU){
+  rest=list.filter(function(j){return !jLv(j)});
+  list=list.filter(function(j){return (","+jLv(j)+",").indexOf(","+JOBEDU+",")>-1});
+ }
+ if(!list.length&&!rest.length){var d=document.createElement("div");d.className="sm mut";d.textContent=t("jobs.empty");g.appendChild(d);var m0=$("#jobMore");if(m0)m0.hidden=true;return}
+ var ordered=list.slice(0,JOBSHOWN);
+ if(rest.length&&ordered.length<JOBSHOWN)ordered=ordered.concat(rest.slice(0,JOBSHOWN-ordered.length));
+ var grp=false;
+ ordered.forEach(function(j){
+  if(JOBEDU&&!grp&&rest.indexOf(j)>-1){grp=true;var gh=document.createElement("div");gh.className="sm mut grph";gh.textContent=t("jobs.noLvlGroup")+" ("+rest.length+")";g.appendChild(gh)}
   var card=document.createElement("div");card.className="jobc";
   var st=j.state?escH(j.state):escH(t("jobs.allIndia"));
-  var lv=(j.levels||"").split(",").filter(Boolean).map(function(x){return '<span class="badge-lv">'+escH(x)+'</span>'}).join("");
+  var lv=jLv(j).split(",").filter(Boolean).map(function(x){return '<span class="badge-lv">'+(jHinted(j)?"~":"")+escH(x)+'</span>'}).join("");
   card.innerHTML='<div class="schc-top"><span class="badge-ct">'+st+'</span>'+(j.kind?'<span class="badge-st">'+escH(j.kind)+'</span>':"")+lv+'</div><h3></h3><div class="jmeta org"></div><p class="jmeta jsum"></p><div class="jmeta"><span class="jlast"></span>'+(j.issued?' · <span class="jiss"></span>':"")+'</div><div class="jdocs sm"></div>';
   card.querySelector("h3").textContent=j.title;
   card.querySelector(".org").textContent=j.org;
@@ -223,14 +254,16 @@ function renderJobs(){
   card.querySelector(".jdocs").textContent=j.docs?(t("jobs.docs")+" "+j.docs):t("jobs.docsSee");
   var row=document.createElement("div");row.className="cta-row";
   var a=document.createElement("a");a.className="btn btn-navy";a.href=j.link||(JMETA&&JMETA.source_url)||"#";a.target="_blank";a.rel="noopener";a.textContent=t("jobs.notice");row.appendChild(a);
-  var w=document.createElement("a");w.className="btn btn-green";w.href=waUrl(t("jobs.waMsg").replace("{x}",j.title).replace("{o}",j.org));w.target="_blank";w.rel="noopener";w.textContent=t("sch.wa");row.appendChild(w);
+  var dt=document.createElement("button");dt.type="button";dt.className="btn btn-ghost jdet";dt.textContent=t("jobs.detail");dt.addEventListener("click",function(){jobOpen(j)});row.insertBefore(dt,row.firstChild);
+  row.appendChild(applyWa(j.title));
   card.appendChild(row);
+  card.querySelector("h3").style.cursor="pointer";card.querySelector("h3").addEventListener("click",function(){jobOpen(j)});
   var src=document.createElement("div");src.className="srcline";src.textContent=j.source||"";
   card.appendChild(src);
   g.appendChild(card);
  });
  var mb=$("#jobMore");
- if(mb){mb.hidden=list.length<=JOBSHOWN;mb.onclick=function(){JOBSHOWN+=24;renderJobs()}}
+ if(mb){mb.hidden=(list.length+rest.length)<=JOBSHOWN;mb.onclick=function(){JOBSHOWN+=24;renderJobs()}}
 }
 /* ---- myScheme full-depth browser (v5.6) ---- */
 var MSQ="",MSOFF=0,MSTOT=0,MSITEMS=[];
@@ -253,7 +286,7 @@ function msRender(reset){
   card.querySelector(".ben").textContent=br.slice(0,160);
   if(s.ministry)card.querySelector(".mut").textContent=s.ministry;
   var b=card.querySelector(".msd");b.textContent=t("ms.details");
-  b.addEventListener("click",function(){msOpen(s.slug)});
+  b.addEventListener("click",function(){msOpen(s.slug)});var rw=b.parentNode;if(rw)rw.appendChild(applyWa(nm));
   g.appendChild(card);
  });
  var mb=$("#msMore");if(mb){mb.hidden=MSITEMS.length>=MSTOT;mb.onclick=function(){msFetch(false)}}
@@ -306,6 +339,7 @@ function msOpen(slug){
   if(!ul.children.length){var li=document.createElement("li");li.textContent=t("ms.seeOfficial");ul.appendChild(li)}
   var ml=$("#mLinks");ml.innerHTML="";
   var a=document.createElement("a");a.className="btn btn-navy";a.href=s.url;a.target="_blank";a.rel="noopener";a.textContent=t("ms.official");ml.appendChild(a);
+  ml.appendChild(applyWa(s.name));
   (s.refs||[]).slice(0,3).forEach(function(r2){if(!r2.u)return;var x=document.createElement("a");x.className="btn btn-ghost";x.href=r2.u;x.target="_blank";x.rel="noopener";x.textContent=(r2.t||r2.u).slice(0,40);ml.appendChild(x)});
   $("#mVer").textContent=t("ms.src");
   modal.hidden=false;$(".mx",modal).focus();document.body.style.overflow="hidden";
@@ -337,7 +371,7 @@ var sh=$("#sh");
 window.addEventListener("scroll",function(){if(sh)sh.classList.toggle("scrolled",window.scrollY>8)},{passive:true});
 /* reveal on scroll */
 if("IntersectionObserver" in window && !document.documentElement.classList.contains("lomotion")){
- var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:0,rootMargin:"0px 0px -40px 0px"});
  $$(".reveal").forEach(function(el){io.observe(el)});
 }else{$$(".reveal").forEach(function(el){el.classList.add("in")})}
 /* service worker: register, force an update check, and reload once when a new worker

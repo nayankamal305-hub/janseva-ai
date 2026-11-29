@@ -67,7 +67,7 @@ class ServiceWorkerTest(unittest.TestCase):
         self.assertIn("skipWaiting", sw)
         self.assertIn("clients.claim", sw)
         self.assertIn("cache:'no-cache'", sw)
-        self.assertIn("jansevaai-v56", sw)
+        self.assertIn("jansevaai-v57", sw)
 
     def test_pages_reload_once_on_controllerchange(self):
         for fn in ("seva.js", "app.js"):

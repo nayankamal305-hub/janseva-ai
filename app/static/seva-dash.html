@@ -26,9 +26,15 @@
  <section id="loginView" class="lview hide">
   <div class="card lcard">
    <h1 data-t="login.title">Login / Sign up</h1>
-   <p class="mut" data-t="login.help">Enter your mobile number or email. We send a one-time code (OTP) to verify it is you.</p>
-   <label class="fld"><span data-t="login.id">Mobile number or email</span>
-    <input id="lid" inputmode="text" autocomplete="username" placeholder="98765 43210 / you@email.com"></label>
+   <div class="lmode" role="tablist">
+    <button type="button" id="lmLogin" class="chip on" role="tab">Login</button>
+    <button type="button" id="lmSignup" class="chip" role="tab">New account / forgot password</button>
+   </div>
+   <p class="mut" id="lhelp"></p>
+   <label class="fld"><span id="lidL">Email or mobile number</span>
+    <input id="lid" inputmode="email" autocomplete="username" placeholder="you@email.com"></label>
+   <label class="fld" id="pwRow"><span id="lpwL">Password</span>
+    <input id="lpw" type="password" autocomplete="current-password"></label>
    <div id="otpRow" class="hide">
     <label class="fld"><span data-t="login.code">OTP code</span>
      <input id="lcode" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code"></label>
@@ -36,10 +42,12 @@
    <label class="fld hide" id="nameRow"><span data-t="login.name">Your name (first time)</span>
     <input id="lname" autocomplete="name" placeholder="Asha Devi"></label>
    <div class="lbtns">
-    <button id="sendOtp" class="btn btn-navy" data-t="login.send">Send OTP</button>
-    <button id="verifyOtp" class="btn btn-saffron hide" data-t="login.verify">Verify & login</button>
+    <button id="doLogin" class="btn btn-saffron">Login</button>
+    <button id="sendOtp" class="btn btn-navy hide">Send code to email</button>
+    <button id="verifyOtp" class="btn btn-saffron hide">Save password &amp; login</button>
    </div>
    <p id="lmsg" class="lmsg" role="status"></p>
+   <p class="sm mut"><a href="/op">CSC operator? Open the operator console</a></p>
   </div>
  </section>
 

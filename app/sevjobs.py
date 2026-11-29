@@ -72,6 +72,21 @@ _EDU_RULES = [
 ]
 
 
+# Indicative level from the post / exam NAME when the listing text names no level.
+# Shown in the UI as approximate; the official notice always decides.
+_HINT_RULES = [
+    ("10th", re.compile(r"\b(gramin\s*dak\s*sevak|gds|multi\s*tasking|mts|group\s*d|peon|helper|attendant|driver|safai|sepoy|waterman|chowkidar)\b", re.I)),
+    ("12th", re.compile(r"\b(ldc|lower\s*division|clerk|chsl|data\s*entry|steno|stenographer|junior\s*assistant|constable|police|agniveer|nda|havildar|fireman|pharmacist|anm|gnm)\b", re.I)),
+    ("Diploma", re.compile(r"\b(junior\s*engineer|je|technician|draftsman|overseer)\b", re.I)),
+    ("Graduate", re.compile(r"\b(cgl|ntpc|officer|manager|inspector|probationary|po|teacher|tgt|executive|trainee|ssc|upsc|ias|ips|tet|ctet|net)\b", re.I)),
+]
+
+
+def level_hint(title):
+    t = title or ""
+    return ",".join(level for level, rx in _HINT_RULES if rx.search(t))
+
+
 def _tag_levels(text):
     t = text or ""
     return ",".join(level for level, rx in _EDU_RULES if rx.search(t))
@@ -681,6 +696,8 @@ def jobs_payload(db, limit="30", include_expired="", background=False, kind="", 
         rows = db.all("SELECT " + cols + " FROM gov_jobs WHERE " + open_where + level_where + " ORDER BY issued DESC, id DESC LIMIT ?",
                       (today,) + args_extra + lvl_args + (n,))
         total = db.one("SELECT COUNT(*) c FROM gov_jobs WHERE " + open_where + level_where, (today,) + args_extra + lvl_args)["c"]
+    for r in rows:
+        r["lvl_hint"] = "" if r.get("levels") else level_hint(r.get("title"))
     hidden = db.one("SELECT COUNT(*) c FROM gov_jobs WHERE last_date <> '' AND last_date IS NOT NULL AND last_date < ?", (today,))["c"]
     return {
         "ok": True,

@@ -63,7 +63,7 @@ async function api(m,p,b){const h={'Content-Type':'application/json'};if(T)h.Aut
  return d;}
 
 /* ---------- login ---------- */
-function showLogin(){$('loginView').classList.remove('hide');$('dashView').classList.add('hide');$('logoutB').classList.add('hide');}
+function showLogin(){if(typeof setLMode==='function')setLMode(typeof LMODE!=='undefined'?LMODE:'login');$('loginView').classList.remove('hide');$('dashView').classList.add('hide');$('logoutB').classList.add('hide');}
 async function boot(){
  applyI18n();fillStates();
  if(!T){showLogin();return}
@@ -74,22 +74,47 @@ async function boot(){
 }
 function showDash(){$('loginView').classList.add('hide');$('dashView').classList.remove('hide');$('logoutB').classList.remove('hide');renderAll();}
 
+const HI=()=>LANG=='hi';
+var LMODE='login';
+function setLMode(m){LMODE=m;
+ $('lmLogin').classList.toggle('on',m=='login');$('lmSignup').classList.toggle('on',m!='login');
+ $('lmLogin').textContent=HI()?'लॉगिन':'Login';$('lmSignup').textContent=HI()?'नया खाता / पासवर्ड भूले':'New account / forgot password';
+ $('lidL').textContent=m=='login'?(HI()?'ईमेल या मोबाइल नंबर':'Email or mobile number'):(HI()?'ईमेल (कोड ईमेल पर आएगा)':'Email (the code is sent to your email)');
+ $('lpwL').textContent=m=='login'?(HI()?'पासवर्ड':'Password'):(HI()?'नया पासवर्ड (कम से कम 8 अक्षर)':'New password (at least 8 characters)');
+ $('lpw').autocomplete=m=='login'?'current-password':'new-password';
+ $('lhelp').textContent=m=='login'?(HI()?'अपने ईमेल/नंबर और पासवर्ड से लॉगिन करें।':'Login with your email or number and password.'):(HI()?'पहली बार या पासवर्ड भूलने पर: ईमेल पर कोड भेजें, फिर नया पासवर्ड रखें। SMS कोड अभी उपलब्ध नहीं है।':'First time or forgot password: get a code by email, then set a password. SMS codes are not available yet.');
+ $('doLogin').classList.toggle('hide',m!='login');
+ $('sendOtp').classList.toggle('hide',m=='login');
+ $('verifyOtp').classList.add('hide');$('otpRow').classList.add('hide');$('nameRow').classList.add('hide');
+ $('doLogin').textContent=HI()?'लॉगिन':'Login';$('sendOtp').textContent=HI()?'ईमेल पर कोड भेजें':'Send code to email';$('verifyOtp').textContent=HI()?'पासवर्ड सेव करें और लॉगिन':'Save password & login';
+ $('lmsg').textContent='';$('lmsg').classList.remove('err');
+}
+$('lmLogin').onclick=()=>setLMode('login');$('lmSignup').onclick=()=>setLMode('signup');
+const lerr=(m,e)=>{$('lmsg').textContent=m;$('lmsg').classList.toggle('err',!!e)};
+$('doLogin').onclick=async()=>{
+ const id=$('lid').value.trim(),pw=$('lpw').value;
+ if(!id||!pw){lerr(HI()?'ईमेल/नंबर और पासवर्ड डालें':'Enter your email/number and password',1);return}
+ lerr(HI()?'लॉगिन हो रहा है...':'Logging in...');
+ try{const r=await api('POST','/api/auth/login',{email:id,password:pw});
+  if(r&&r.token){T=r.token;LS.setItem('jt',T);boot()}else lerr(HI()?'लॉगिन नहीं हुआ':'Login failed',1)
+ }catch(e){lerr((e&&e.error)||(e&&e.auth?(HI()?'ईमेल/नंबर या पासवर्ड गलत है':'Wrong email/number or password'):(HI()?'लॉगिन नहीं हुआ':'Login failed')),1)}};
 $('sendOtp').onclick=async()=>{
- const id=$('lid').value.trim();const m=$('lmsg');m.classList.remove('err');
- if(!id){m.textContent=LANG=='hi'?'नंबर या ईमेल डालें':'Enter your number or email';m.classList.add('err');return}
- try{const r=await api('POST','/api/otp/request',{phone:id});
+ const id=$('lid').value.trim();
+ if(!id){lerr(HI()?'ईमेल डालें':'Enter your email',1);return}
+ if(id.indexOf('@')<0){lerr(HI()?'SMS कोड अभी उपलब्ध नहीं है। ईमेल से खाता बनाएं।':'SMS codes are not available yet. Create the account with your email.',1);return}
+ lerr(HI()?'कोड भेजा जा रहा है...':'Sending code...');
+ try{const r=await api('POST','/api/otp/request',{email:id});
   $('otpRow').classList.remove('hide');$('nameRow').classList.remove('hide');$('verifyOtp').classList.remove('hide');
-  m.textContent=r.sent?(LANG=='hi'?'OTP भेज दिया गया':'OTP sent'):(r.note||'');
-  if(r.dev_code)m.textContent+=' [dev code: '+r.dev_code+']';
- }catch(e){m.textContent=(e&&e.error)||'Failed';m.classList.add('err')}};
+  lerr(r.sent?(HI()?'कोड ईमेल पर भेज दिया गया (spam भी देखें)':'Code sent to your email (check spam too)'):(r.note||(HI()?'ईमेल भेजना अभी चालू नहीं है':'Email sending is not working right now')),!r.sent);
+  if(r.dev_code)$('lmsg').textContent+=' [dev code: '+r.dev_code+']';
+ }catch(e){lerr((e&&e.error)||'Failed',1)}};
 $('verifyOtp').onclick=async()=>{
- const m=$('lmsg');m.classList.remove('err');
- try{const r=await api('POST','/api/otp/verify',{phone:$('lid').value.trim(),code:$('lcode').value.trim(),name:$('lname').value.trim()});
+ try{const r=await api('POST','/api/auth/signup',{email:$('lid').value.trim(),code:$('lcode').value.trim(),password:$('lpw').value,name:$('lname').value.trim()});
   if(r&&r.token){T=r.token;LS.setItem('jt',T);boot()}
-  else{m.textContent=LANG=='hi'?'गलत या expire हुआ कोड':'Wrong or expired code';m.classList.add('err')}
- }catch(e){m.textContent=(e&&e.error)||'Failed';m.classList.add('err')}};
+  else lerr(HI()?'गलत या expire हुआ कोड':'Wrong or expired code',1)
+ }catch(e){lerr((e&&e.error)||'Failed',1)}};
 $('logoutB').onclick=()=>{T='';LS.removeItem('jt');location.href='/'};
-$('langT').onclick=()=>{LANG=LANG=='hi'?'en':'hi';LS.setItem('sdlang',LANG);applyI18n();renderAll()};
+$('langT').onclick=()=>{LANG=LANG=='hi'?'en':'hi';LS.setItem('sdlang',LANG);applyI18n();setLMode(LMODE);renderAll()};
 
 /* ---------- tabs ---------- */
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{

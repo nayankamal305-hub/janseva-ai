@@ -22,9 +22,6 @@
  <div class="hact">
   <select id="langSel" aria-label="Language"></select>
   <div class="a11y">
-   <button id="tFont" class="a11yb" aria-pressed="false" title="Larger text">A+</button>
-   <button id="tContrast" class="a11yb" aria-pressed="false" title="High contrast">◐</button>
-   <button id="tMotion" class="a11yb" aria-pressed="false" title="Reduce motion">▶</button>
    <button id="tDark" class="a11yb" aria-pressed="false" title="Dark mode">☾</button>
   </div>
   <a class="btn btn-ghost" href="/dashboard" data-i18n="nav.login">Login</a>
@@ -56,14 +53,6 @@
   </div>
  </div>
 </section>
-<section class="sec" id="state">
- <h2 class="reveal" data-i18n="st.title">Choose your state</h2>
- <p class="ssub reveal" data-i18n="st.sub">Schemes and jobs for your state, plus central government ones.</p>
- <div class="stbar reveal">
-  <select id="stateSel" aria-label="State"></select>
-  <div class="stchips" id="stateChips"></div>
- </div>
-</section>
 <section class="sec" id="janseva">
  <div class="card scheme-card reveal">
   <span class="sc-ic" aria-hidden="true">📸</span>
@@ -87,15 +76,15 @@
  <div class="grid" id="catGrid"></div>
 </section>
 <section class="sec alt" id="schemes">
- <h2 class="reveal" data-i18n="nav.schemes">Schemes</h2>
- <p class="ssub reveal" data-i18n="sch.sub">Verified schemes for your state and the centre. Apply yourself on the official portal, or take free help on WhatsApp.</p>
- <div class="sch-tools reveal">
+ <h2 data-i18n="nav.schemes">Schemes</h2>
+ <p class="ssub" data-i18n="sch.sub">Verified schemes for your state and the centre. Apply yourself on the official portal, or take free help on WhatsApp.</p>
+ <div class="sch-tools">
   <input id="schQ" type="search" autocomplete="off" data-i18n-ph="sch.searchPh" placeholder="योजना खोजें…" aria-label="Search schemes">
   <div class="chips2" id="schCats"></div>
  </div>
- <p class="sm mut reveal" id="schFor"></p>
+ <p class="sm mut" id="schFor"></p>
  <div class="sgrid" id="schGrid"></div>
- <div class="mscard reveal">
+ <div class="mscard">
   <span class="msic" aria-hidden="true">🏛️</span>
   <div class="mstx">
    <h3 data-i18n="sch.myschemeT">Want more schemes?</h3>
@@ -103,7 +92,7 @@
   </div>
   <a class="btn btn-ghost msgo" id="myschemeBtn" href="https://myscheme.gov.in" target="_blank" rel="noopener" data-i18n="sch.myschemeGo">Open MyScheme ↗</a>
  </div>
- <div class="msbrowse reveal" id="msBrowse">
+ <div class="msbrowse" id="msBrowse">
   <div class="mssearch">
    <input type="search" id="msQ" data-i18n-ph="ms.ph" placeholder="Search 4,700+ myScheme schemes - name, ministry, tag" autocomplete="off">
   </div>
@@ -114,10 +103,10 @@
  </div>
 </section>
 <section class="sec" id="jobs">
- <h2 class="reveal" data-i18n="jobs.title">Government jobs</h2>
- <p class="ssub reveal" id="jobsNote"></p>
- <div class="chips reveal" id="jobTabs"></div>
- <div class="chips reveal" id="jobEdu"></div>
+ <h2 data-i18n="jobs.title">Government jobs</h2>
+ <p class="ssub" id="jobsNote"></p>
+ <div class="chips" id="jobTabs"></div>
+ <div class="chips" id="jobEdu"></div>
  <div class="jgrid" id="jobGrid"></div>
  <button type="button" class="btn btn-ghost" id="jobMore" hidden data-i18n="jobs.more">Show more</button>
  <p class="note sm mut" id="jobsAuto" data-i18n="jobs.auto">State tags are set automatically from the listing text and can miss some jobs.</p>
@@ -170,7 +159,13 @@
    <a href="/p/grievance" data-i18n="foot.grievance">Grievance help</a>
    <a href="/p/disclaimer" data-i18n="foot.disclaimer">Disclaimer</a>
    <a href="/p/help" data-i18n="foot.help">Help &amp; FAQ</a>
+   <a href="/op">CSC operator console (staff login)</a>
    <a href="https://janseva-india.onrender.com" rel="noopener">JanSeva AI - report a civic problem</a></div>
+ </div>
+ <div class="fstate" id="state">
+  <label class="fst-l" for="stateSel" data-i18n="st.title">Choose your state</label>
+  <select id="stateSel" aria-label="State"></select>
+  <div class="stchips" id="stateChips"></div>
  </div>
  <p class="fmade sm mut" data-i18n="foot.made">Made for the citizens of India</p>
  <p class="fmade xs mut" data-i18n="foot.indie">Independent service, not run by the government.</p>

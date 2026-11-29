@@ -286,22 +286,37 @@ function topCard(sc){
 var TOPSEQ=0;
 function renderTop(){
  var sec=$("#topSchemes");if(!sec)return;
- var seq=++TOPSEQ;
+ var seq=++TOPSEQ,st=STATE;
  $("#tsTitle").textContent=STATE?t("ts.title").replace("{s}",STATE):"";
  $("#tsSub").textContent=STATE?"":t("ts.pick");
- var gs=$("#tsState"),gc=$("#tsCentral");
- fetch("/api/seva/myscheme-top?n=6&state="+encodeURIComponent(STATE)).then(function(r){return r.json()}).then(function(c){
-  if(seq!==TOPSEQ||!c||!c.ok)return;
+ var gs=$("#tsState"),gc=$("#tsCentral"),al=$("#tsAll");
+ gs.innerHTML="";gc.innerHTML="";$("#tsCH").textContent="";al.hidden=true;
+ var note=$("#tsNote");note.textContent=t("ts.load");note.onclick=null;note.classList.remove("tsfail");
+ function fail(){
+  if(seq!==TOPSEQ)return;
   gs.innerHTML="";gc.innerHTML="";
-  (c.state_items||[]).forEach(function(x){gs.appendChild(topCard(x))});
-  (c.central_items||[]).slice(0,6).forEach(function(x){gc.appendChild(topCard(x))});
-  $("#tsCH").textContent=(c.central_items||[]).length?t("ts.central"):"";
-  var note=t("ts.note");
-  if(STATE&&c.state_total<=8)note=t("ts.few").replace("{n}",c.state_total)+" "+note;
-  $("#tsNote").textContent=note;
-  var al=$("#tsAll");al.hidden=!STATE||!c.state_total;al.textContent=t("ts.all").replace("{s}",STATE);
-  al.onclick=function(){var e=$("#msBrowse");if(e)e.scrollIntoView({behavior:"smooth"})};
- }).catch(function(){});
+  note.textContent=t("ts.fail");note.classList.add("tsfail");note.setAttribute("role","button");note.tabIndex=0;
+  note.onclick=function(){renderTop()};
+ }
+ function go(n){
+  fetch("/api/seva/myscheme-top?n=6&state="+encodeURIComponent(st)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(c){
+   if(seq!==TOPSEQ||st!==STATE)return;
+   if(!c||!c.ok)throw 0;
+   gs.innerHTML="";gc.innerHTML="";note.classList.remove("tsfail");note.onclick=null;
+   (c.state_items||[]).forEach(function(x){gs.appendChild(topCard(x))});
+   (c.central_items||[]).slice(0,6).forEach(function(x){gc.appendChild(topCard(x))});
+   $("#tsCH").textContent=(c.central_items||[]).length?t("ts.central"):"";
+   var nt=t("ts.note");
+   if(STATE&&c.state_total<=8)nt=t("ts.few").replace("{n}",c.state_total)+" "+nt;
+   note.textContent=nt;
+   al.hidden=!STATE||!c.state_total;al.textContent=t("ts.all").replace("{s}",STATE);
+   al.onclick=function(){var e=$("#msBrowse");if(e)e.scrollIntoView({behavior:"smooth"})};
+  }).catch(function(){
+   if(seq!==TOPSEQ)return;
+   if(n<3)setTimeout(function(){if(seq===TOPSEQ)go(n+1)},1500*n);else fail();
+  });
+ }
+ go(1);
 }
 /* voice for the myScheme search */
 (function(){var b=$("#msMic"),SR2=window.SpeechRecognition||window.webkitSpeechRecognition;if(!b)return;if(!SR2){b.style.display="none";return}

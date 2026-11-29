@@ -4,6 +4,7 @@
 <meta name="theme-color" content="#0b2a6b"><meta name="robots" content="noindex">
 <link rel="stylesheet" href="/static/fonts/fonts.css"><link rel="stylesheet" href="/static/seva.css?v=1"><link rel="stylesheet" href="/static/seva-dash.css?v=1">
 <style>
+.opgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}.opc{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:14px;display:grid;gap:8px}.oph{display:flex;justify-content:space-between;gap:8px;align-items:center}.ops{color:#5b6478;font-size:.85rem}.opn{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}.opn div{background:#f1f5f9;border-radius:10px;padding:8px 2px}.opn b{display:block;font-size:1.3rem;color:#0b2a6b}.opn span{font-size:.68rem;color:#5b6478}.opc .cta{display:flex;gap:8px;flex-wrap:wrap}html.dark .opc{background:#141c33;border-color:#27304d}html.dark .opn div{background:#1d2850}html.dark .opn b{color:#c9d4ff}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0 14px;-webkit-overflow-scrolling:touch}
 .tabs .tab{white-space:nowrap}
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:14px}
@@ -46,6 +47,7 @@ h3.sec{margin:18px 0 6px}
    <button class="tab btn btn-navy" data-tab="overview">Overview</button>
    <button class="tab btn btn-ghost" data-tab="citizens">Citizens</button>
    <button class="tab btn btn-ghost" data-tab="staff">Staff</button>
+   <button class="tab btn btn-ghost" data-tab="operators">Operators</button>
    <button class="tab btn btn-ghost" data-tab="catalog">Catalog</button>
    <button class="tab btn btn-ghost" data-tab="translations">Translations</button>
    <button class="tab btn btn-ghost" data-tab="settings">Brand &amp; WhatsApp</button>
@@ -64,6 +66,15 @@ h3.sec{margin:18px 0 6px}
    <div class="frm" style="grid-template-columns:1fr auto"><input id="citQ" placeholder="search phone or name"><button class="btn btn-navy" id="citGo">Search</button></div>
    <div class="tblwrap"><table class="tbl" id="citTbl"></table></div>
    <div class="note">Suspending blocks the citizen's login immediately (their token stops working). It does not delete their data. Record a reason - it goes to the audit log.</div>
+  </div>
+
+  <div id="tab-operators" class="tabpane hide">
+   <h3 class="sec">Operators and their work</h3>
+   <div class="note">Counts come from the status changes each operator made on applications. "Handled" = applications they changed at least once. "Done" = those now approved, rejected or completed. These are our own assistance records.</div>
+   <div id="opMsg" class="msg"></div>
+   <div id="opOpen" class="note"></div>
+   <div id="opTbl" class="opgrid"></div>
+   <div class="note">Create new operator tokens in the Staff tab. Reissue replaces the old token at once; the new one is shown once.</div>
   </div>
 
   <div id="tab-staff" class="tabpane hide">
@@ -119,5 +130,5 @@ h3.sec{margin:18px 0 6px}
   </div>
  </section>
 </main>
-<script src="/static/seva-admin.js?v=1"></script>
+<script src="/static/seva-admin.js?v=3"></script>
 </body></html>

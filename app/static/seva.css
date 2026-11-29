@@ -290,3 +290,5 @@ html.dark .stwrap select{background:#141b33;color:#e8ecf8;border-color:#2a3358}
 .mic2 .cic{width:34px;height:34px}
 html.dark .cic{stroke:#c9d4ff}html.dark .tsc-ic{background:#1d2850}
 .feat .cic{width:28px;height:28px}.sc-ic .cic,.msic .cic{width:34px;height:34px}.sc-ic,.msic{display:flex;align-items:center}h4#mDocsH:empty{display:none}
+.tsfail{color:#b42318;font-weight:700;text-decoration:underline;cursor:pointer;padding:12px 0;font-size:.95rem}
+#tsAll[hidden]{display:none}

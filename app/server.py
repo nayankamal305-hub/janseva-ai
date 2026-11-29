@@ -89,7 +89,7 @@ def make_handler(svc, admin_token, rate=120):
                 from . import sevadmin
                 _cfg = sevadmin.public_config(svc.db, {})
                 return self._send(200, json.dumps({"name": _cfg["brand_name"], "short_name": _cfg["brand_short"], "start_url": "/", "display": "standalone", "background_color": "#f6f8fc", "theme_color": "#0b2a6b", "icons": [{"src": "/static/brand/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "/static/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "/static/brand/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}).encode(), "application/manifest+json")
-            if path == "/sw.js": return self._send(200, "const C='jansevaai-v59';\nself.addEventListener('install',e=>{self.skipWaiting()});\nself.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim())));\nself.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/')||u.pathname==='/sw.js')return;\ne.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{if(r&&r.ok&&r.status===200){const k=r.clone();caches.open(C).then(c=>c.put(e.request,k)).catch(()=>{});return r}\nreturn caches.match(e.request).then(m=>m||r)}).catch(()=>caches.match(e.request).then(m=>m||caches.match('/'))))});".encode(), "application/javascript", {"Cache-Control": "no-store"})
+            if path == "/sw.js": return self._send(200, "const C='jansevaai-v60';\nself.addEventListener('install',e=>{self.skipWaiting()});\nself.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim())));\nself.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/')||u.pathname==='/sw.js')return;\ne.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{if(r&&r.ok&&r.status===200){const k=r.clone();caches.open(C).then(c=>c.put(e.request,k)).catch(()=>{});return r}\nreturn caches.match(e.request).then(m=>m||r)}).catch(()=>caches.match(e.request).then(m=>m||caches.match('/'))))});".encode(), "application/javascript", {"Cache-Control": "no-store"})
             if path == "/api/health": return self._json(200, {"ok": True, "version": "0.3", "time": now(), "db": "postgres" if getattr(svc.db, "pg", False) else "sqlite", "photo_storage": storage.from_env(os.environ, UPLOADS).kind})
             if path.startswith("/static/"):
                 rel = os.path.normpath(path[len("/static/"):]).lstrip("/")
@@ -126,13 +126,14 @@ def make_handler(svc, admin_token, rate=120):
                                         "brand_name": cfg["brand_name"], "brand_short": cfg["brand_short"],
                                         "wa_number": cfg["wa_number"], "whatsapp_status": cfg["whatsapp_status"]})
             if path.startswith("/api/admin/"):
-                _new = path[len("/api/admin/"):] in ("overview", "citizens", "staff", "catalog", "translations", "audit", "settings")
+                _new = path[len("/api/admin/"):] in ("overview", "citizens", "staff", "operators", "catalog", "translations", "audit", "settings")
                 if _new:
                     from . import sevadmin
                     a = self._adm()
                     if not (a and roles.can(a["role"], "seva.admin")): return self._json(403, {"error": "super admin only"})
                     if path == "/api/admin/overview": return self._json(200, sevadmin.overview(svc.db))
                     if path == "/api/admin/citizens": return self._json(200, {"items": sevadmin.list_citizens(svc.db, q.get("q", ""))})
+                    if path == "/api/admin/operators": return self._json(200, sevadmin.operator_stats(svc.db))
                     if path == "/api/admin/staff": return self._json(200, {"items": sevadmin.list_staff(svc.db), "roles": sevadmin.EDITABLE_ROLES})
                     if path == "/api/admin/catalog": return self._json(200, sevadmin.catalog_full(svc.db))
                     if path == "/api/admin/translations": return self._json(200, {"items": sevadmin.list_translations(svc.db)})
@@ -461,7 +462,7 @@ def make_handler(svc, admin_token, rate=120):
             if path == "/api/assistant": return self._json(200, assistant.answer(d.get("q", ""), d.get("lang", "en")))
             if path.startswith("/api/admin/"):
                 _sub = path[len("/api/admin/"):]
-                _new = _sub in ("staff", "catalog/category", "catalog/service", "catalog/scheme", "translations", "settings") or (_sub.startswith("staff/") and _sub.endswith("/disable")) or (_sub.startswith("citizens/") and _sub.endswith("/flag"))
+                _new = _sub in ("staff", "catalog/category", "catalog/service", "catalog/scheme", "translations", "settings") or (_sub.startswith("staff/") and (_sub.endswith("/disable") or _sub.endswith("/reissue"))) or (_sub.startswith("citizens/") and _sub.endswith("/flag"))
                 if _new:
                     from . import sevadmin
                     a = self._adm()
@@ -469,6 +470,9 @@ def make_handler(svc, admin_token, rate=120):
                     if _sub == "staff":
                         r = sevadmin.create_staff(svc.db, d.get("name"), d.get("role", ""), a, d.get("scope_state"), d.get("scope_city"), d.get("department"))
                         return self._json(200 if r else 422, r or {"error": "name and valid role required"})
+                    if _sub.startswith("staff/") and _sub.endswith("/reissue"):
+                        r = sevadmin.reissue_staff(svc.db, int(_sub.split("/")[1]), a)
+                        return self._json(200 if r else 422, r if r else {"error": "cannot reissue (unknown id or super admin)"})
                     if _sub.startswith("staff/"):
                         r = sevadmin.disable_staff(svc.db, int(_sub.split("/")[1]), a)
                         return self._json(200 if r else 422, r if r else {"error": "cannot disable (self, super admin, or unknown id)"})

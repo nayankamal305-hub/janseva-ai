@@ -88,6 +88,45 @@ def create_staff(db, name, role, admin, scope_state=None, scope_city=None, depar
     return {"name": name, "role": role, "token": tok}
 
 
+DONE_STATUSES = ("approved", "rejected", "completed")
+
+def operator_stats(db):
+    """Per-operator counts from application_status_history (actor 'operator:<id>').
+    handled = distinct applications this operator changed; done = those now in a final status.
+    Changes made before v6.0 by the same actor id are counted too; unattributed ones are not."""
+    ops = db.all("SELECT id,name,role,scope_state,scope_city,department,created_at,(token IS NOT NULL) active FROM admin_users ORDER BY id DESC")
+    hist = db.all("SELECT h.actor actor, h.application_id aid, h.ts ts, a.status st FROM application_status_history h JOIN applications a ON a.id=h.application_id WHERE h.actor LIKE 'operator:%'")
+    subs = db.all("SELECT submitted_by sb, COUNT(*) c FROM government_submissions WHERE submitted_by LIKE 'operator:%' GROUP BY submitted_by")
+    sub_by = {r["sb"]: r["c"] for r in subs}
+    agg = {}
+    for h in hist:
+        g = agg.setdefault(h["actor"], {"apps": {}, "last": ""})
+        g["apps"][h["aid"]] = h["st"]
+        if str(h["ts"] or "") > g["last"]: g["last"] = str(h["ts"])
+    out = []
+    for o in ops:
+        key = "operator:%s" % o["id"]
+        g = agg.get(key, {"apps": {}, "last": ""})
+        done = sum(1 for st in g["apps"].values() if st in DONE_STATUSES)
+        o = dict(o)
+        o.update({"handled": len(g["apps"]), "done": done, "in_progress": len(g["apps"]) - done,
+                  "submissions": sub_by.get(key, 0), "last_activity": g["last"]})
+        out.append(o)
+    unassigned = db.one("SELECT COUNT(*) c FROM applications WHERE status NOT IN ('approved','rejected','completed') AND id NOT IN (SELECT application_id FROM application_status_history WHERE actor LIKE 'operator:%')")["c"]
+    return {"items": out, "unattended_open": unassigned}
+
+
+def reissue_staff(db, staff_id, admin):
+    row = db.one("SELECT id,name,role FROM admin_users WHERE id=?", (staff_id,))
+    if not row: return None
+    if row["role"] == "super_admin" and admin.get("id") != 0: return {}
+    import secrets
+    tok = secrets.token_urlsafe(24)
+    db.run("UPDATE admin_users SET token=? WHERE id=?", (tok, staff_id))
+    db.audit(_actor(admin), "staff_token_reissued", "%s (%s)" % (row["name"], row["role"]))
+    return {"id": staff_id, "name": row["name"], "role": row["role"], "token": tok}
+
+
 def disable_staff(db, staff_id, admin):
     row = db.one("SELECT id,name,role,token FROM admin_users WHERE id=?", (staff_id,))
     if not row: return None

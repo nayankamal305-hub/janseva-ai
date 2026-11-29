@@ -26,7 +26,7 @@ function loadTab(name){
  $$("#tabs .tab").forEach(function(b){var on=b.getAttribute("data-tab")===name;b.className="tab btn "+(on?"btn-navy":"btn-ghost")});
  $$(".tabpane").forEach(function(p){p.classList.add("hide")});
  $("tab-"+name).classList.remove("hide");
- ({overview:loadOverview,citizens:loadCitizens,staff:loadStaff,catalog:loadCatalog,translations:loadTranslations,settings:loadSettings,audit:loadAudit})[name]();
+ ({overview:loadOverview,citizens:loadCitizens,staff:loadStaff,operators:loadOperators,catalog:loadCatalog,translations:loadTranslations,settings:loadSettings,audit:loadAudit})[name]();
 }
 
 /* overview */
@@ -170,4 +170,29 @@ async function loadAudit(){
 }
 
 boot();
+
+async function loadOperators(){
+ var r=await api("GET","/api/admin/operators");
+ $("opOpen").textContent="Open applications no operator has touched yet: "+r.unattended_open;
+ $("opTbl").innerHTML=r.items.map(function(s){
+  return "<div class='opc'><div class='oph'><b>"+esc(s.name)+"</b> "+(s.active?'<span class="pill ok">active</span>':'<span class="pill warn">revoked</span>')+"</div>"+
+   "<div class='ops'>"+esc(s.role)+" / "+esc([s.scope_state,s.scope_city].filter(Boolean).join("/")||"all areas")+"</div>"+
+   "<div class='opn'><div><b>"+s.handled+"</b><span>Handled</span></div><div><b>"+s.in_progress+"</b><span>In progress</span></div><div><b>"+s.done+"</b><span>Done</span></div><div><b>"+s.submissions+"</b><span>Submissions</span></div></div>"+
+   "<div class='ops'>Last activity: "+esc((s.last_activity||"none yet").slice(0,16))+"</div>"+
+   "<div class='cta'><button class='btn btn-ghost sm' data-re='"+s.id+"'>Reissue token</button> "+(s.active?"<button class='btn btn-ghost sm' data-rv='"+s.id+"'>Revoke</button>":"")+"</div></div>";
+ }).join("")||"<p>No operators yet. Create one in the Staff tab.</p>";
+ $$("#opTbl [data-rv]").forEach(function(b){b.onclick=async function(){
+  if(!window.confirm("Revoke this token? The person loses access immediately."))return;
+  var x=await api("POST","/api/admin/staff/"+b.getAttribute("data-rv")+"/disable",{}).catch(function(e){return {error:e.message}});
+  if(x.error){$("opMsg").textContent=x.error;$("opMsg").className="msg err"}
+  loadOperators();
+ }});
+ $$("#opTbl [data-re]").forEach(function(b){b.onclick=async function(){
+  if(!window.confirm("Reissue? The old token stops working now."))return;
+  try{var x=await api("POST","/api/admin/staff/"+b.getAttribute("data-re")+"/reissue",{});
+   await loadOperators();
+   $("opMsg").className="msg ok";$("opMsg").innerHTML="New token for <b>"+esc(x.name)+"</b>, copy it now, shown once:<br><code style='word-break:break-all'>"+esc(x.token)+"</code>";
+  }catch(e){$("opMsg").textContent=e.message;$("opMsg").className="msg err"}
+ }});
+}
 })();

@@ -157,9 +157,10 @@ function renderSchemes(){
   card.querySelector("h3").textContent=schName(s);
   card.querySelector(".ben").textContent=s.benefit||"";
   var row=document.createElement("div");row.className="cta-row";
-  if(s.link){var a=document.createElement("a");a.className="btn btn-navy";a.href=s.link;a.target="_blank";a.rel="noopener";a.textContent=t("sch.apply");row.appendChild(a)}
+  if(s.apply_mode!=="offline"&&s.link){var a=document.createElement("a");a.className="btn btn-navy";a.href=s.link;a.target="_blank";a.rel="noopener";a.textContent=t("sch.apply");row.appendChild(a)}
   var w=document.createElement("a");w.className="btn btn-green";w.href=waUrl(t("sch.waMsg").replace("{x}",schName(s)));w.target="_blank";w.rel="noopener";w.textContent=t("sch.wa");row.appendChild(w);
   card.appendChild(row);
+  if(s.apply_mode==="offline"&&s.apply_process){var op=document.createElement("div");op.className="srcline";op.textContent=t("sch.offlineApply")+" "+s.apply_process;card.appendChild(op);}
   var src=document.createElement("div");src.className="srcline";src.textContent=(s.source||"")+(s.last_verified?" · "+t("verifiedOn")+" "+s.last_verified:"");
   card.appendChild(src);
   g.appendChild(card);

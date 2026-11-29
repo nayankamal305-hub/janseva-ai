@@ -1,0 +1,77 @@
+{
+  "state": "Puducherry",
+  "schemes": [
+    {
+      "slug": "financial-assistance-dap-puducherry",
+      "name": "Grant of Financial Assistance to Differently Abled Persons, Puducherry",
+      "benefit": "Monthly assistance of Rs 3,000 to Rs 4,800 depending on disability percentage and age.",
+      "link": "https://dswservices.py.gov.in/Application/OnlineSchemeSelection",
+      "apply_mode": "online",
+      "source": "Directorate of Social Welfare, Puducherry online services portal (dswservices.py.gov.in)",
+      "state": "Puducherry",
+      "category": "welfare",
+      "priority": 1,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "nsap-puducherry",
+      "name": "National Social Assistance Programme (Puducherry)",
+      "benefit": "Old age, widow and disability pensions for eligible BPL residents.",
+      "link": "https://dswservices.py.gov.in/",
+      "apply_mode": "online",
+      "source": "Directorate of Social Welfare, Puducherry online services portal (dswservices.py.gov.in)",
+      "state": "Puducherry",
+      "category": "pension",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "scholarship-differently-abled-students-puducherry",
+      "name": "Award of Scholarship to Differently Abled Person Students, Puducherry",
+      "benefit": "Scholarship support for differently abled students.",
+      "link": "https://dswservices.py.gov.in/Application/OnlineSchemeSelection",
+      "apply_mode": "online",
+      "source": "Directorate of Social Welfare, Puducherry online services portal (dswservices.py.gov.in)",
+      "state": "Puducherry",
+      "category": "education",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "puducherry-state-post-matric-scholarship",
+      "name": "Puducherry State Post-Matric Scholarship",
+      "benefit": "Scholarship of Rs 600 per year (day scholar) or Rs 1,000 per year (hosteller) for XI-XII students with 60%/50% marks and family income up to Rs 75,000.",
+      "link": null,
+      "apply_mode": "offline",
+      "process": "Apply through the head of your school; the Directorate of School Education receives proposals from heads of institutions.",
+      "source": "Directorate of School Education, Puducherry (schooledn.py.gov.in)",
+      "state": "Puducherry",
+      "category": "scholarship",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "marriage-assistance-poor-bride-puducherry",
+      "name": "Grant of Financial Assistance for Performance of Marriage of Poor Bride, Puducherry",
+      "benefit": "Financial assistance for the marriage of brides from poor families.",
+      "link": null,
+      "apply_mode": "offline",
+      "process": "Download the application form from the Directorate of Social Welfare (socwelfare.py.gov.in, Download Forms) and submit it to the department.",
+      "source": "Directorate of Social Welfare / Government of Puducherry schemes list (socwelfare.py.gov.in, py.gov.in)",
+      "state": "Puducherry",
+      "category": "welfare",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Perunthalaivar Kamaraj Financial Assistance",
+      "reason": "Listed on py.gov.in schemes page as a PDF only; benefit details and apply channel not verified."
+    },
+    {
+      "name": "Transport Allowance to Differently Abled Persons (Rs 300)",
+      "reason": "Verified on the DSW online portal but over the cap; same apply link as the DAP financial assistance entry."
+    }
+  ]
+}

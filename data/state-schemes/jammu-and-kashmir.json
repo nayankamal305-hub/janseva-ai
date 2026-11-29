@@ -1,0 +1,94 @@
+{
+  "state": "Jammu and Kashmir",
+  "state_slug": "jammu-and-kashmir",
+  "schemes": [
+    {
+      "slug": "mission-yuva",
+      "name": "Mission YUVA",
+      "benefit": "Flagship entrepreneurship/employment mission: 25-30% investment support (up to Rs 1 lakh) for nano enterprises, 5-6% interest subvention for 5 years, collateral-free credit, and a Rs 250 crore venture capital fund for startups",
+      "link": "https://missionyuva.jk.gov.in/Home",
+      "apply_mode": "online",
+      "source": "Mission YUVA, Government of J&K",
+      "state": "Jammu and Kashmir",
+      "category": "business",
+      "priority": 1,
+      "verified_on": "2026-11-29",
+      "apply_process": "Register/apply through the Mission YUVA digital portal and app; support via district Small Business Development Units (SBDUs) and Business Help Desks"
+    },
+    {
+      "slug": "sehat",
+      "name": "Ayushman Bharat PM-JAY SEHAT",
+      "benefit": "Universal health insurance with golden card for J&K residents, cashless treatment at 252+ empanelled hospitals (10.1 million+ beneficiaries registered)",
+      "link": "https://www.jkpmjaysehat.co.in/",
+      "apply_mode": "online",
+      "source": "Ayushman Bharat Jammu & Kashmir (State Health Agency)",
+      "state": "Jammu and Kashmir",
+      "category": "health",
+      "priority": 1,
+      "verified_on": "2026-11-29",
+      "apply_process": "Register online and download golden cards (facility notified by J&K State Health Agency); registration also at empanelled hospitals and special drives"
+    },
+    {
+      "slug": "ladli-beti",
+      "name": "Ladli Beti Scheme",
+      "benefit": "Financial assistance for the girl child in J&K (state contribution on birth staged through education milestones), aimed at improving child sex ratio and funding education/marriage",
+      "link": "https://jansugam.jk.gov.in/getServiceDesc.html?serviceId=18430001",
+      "apply_mode": "online",
+      "source": "JanSugam (J&K e-Services) - Department of Social Welfare",
+      "state": "Jammu and Kashmir",
+      "category": "welfare",
+      "priority": 1,
+      "verified_on": "2026-11-29",
+      "apply_process": "Apply online via the JanSugam service 'Application for obtaining Financial Assistance under Ladli Beti Scheme'"
+    },
+    {
+      "slug": "jk-isss-nsap-pension",
+      "name": "Pension under J&K ISSS / NSAP",
+      "benefit": "Monthly social assistance pension for elderly, widows and persons with disabilities under the J&K Integrated Social Security Scheme and National Social Assistance Programme",
+      "link": "https://jansugam.jk.gov.in/getServiceDesc.html?serviceId=18880014",
+      "apply_mode": "online",
+      "source": "JanSugam (J&K e-Services) - Department of Social Welfare",
+      "state": "Jammu and Kashmir",
+      "category": "pension",
+      "priority": 1,
+      "verified_on": "2026-11-29",
+      "apply_process": "Apply online via the JanSugam service 'Application for Sanction of Pension under JK-ISSS / GOI-NSAP' (affidavit of no other pension required)"
+    },
+    {
+      "slug": "pm-uspy-sssjkl",
+      "name": "PM-USP Special Scholarship Scheme for J&K and Ladakh (SSSJ&KL / PM-USPY)",
+      "benefit": "Tuition fee and maintenance allowance for students of J&K and Ladakh pursuing undergraduate studies outside the UT (applications open for 2026-27)",
+      "link": "https://www.aicte-jk-scholarship-gov.in/",
+      "apply_mode": "online",
+      "source": "AICTE - PM-USPY (SSSJKL) portal",
+      "state": "Jammu and Kashmir",
+      "category": "scholarship",
+      "priority": 1,
+      "verified_on": "2026-11-29",
+      "apply_process": "Register and apply online on the AICTE JK scholarship portal during the notified window"
+    },
+    {
+      "slug": "hadp",
+      "name": "Holistic Agriculture Development Programme (HADP)",
+      "benefit": "Support and subsidies across 29 agriculture and allied-sector projects to transform J&K's agri economy (tracked on the Kisan Sathi dashboard)",
+      "link": "https://hadp.jk.gov.in/AgriDash/AgriDashPage",
+      "apply_mode": "offline",
+      "source": "HADP / Agriculture Production Department, Government of J&K",
+      "state": "Jammu and Kashmir",
+      "category": "agriculture",
+      "priority": 2,
+      "verified_on": "2026-11-29",
+      "apply_process": "Apply through the district Agriculture/Horticulture office or Kisan Khidmat Ghar for the relevant HADP project; farmer training via Daksh Kisan portal (dakshkisan.jk.gov.in)"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Mission Youth schemes (Mumkin, Tejaswini, Spurring etc.)",
+      "reason": "Schemes page (missionyouth.jk.gov.in/Schemes) is verified and live, but its per-scheme apply buttons point to a JK e-Services module whose direct URL could not be extracted; superseded by Mission YUVA as the flagship entry"
+    },
+    {
+      "name": "Daksh Kisan portal as HADP apply link",
+      "reason": "Verified as a farmer training LMS, not an HADP application portal; HADP recorded offline instead"
+    }
+  ]
+}

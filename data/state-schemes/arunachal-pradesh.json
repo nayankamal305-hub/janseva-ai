@@ -1,0 +1,90 @@
+{
+  "state": "Arunachal Pradesh",
+  "schemes": [
+    {
+      "slug": "cmaay",
+      "name": "Chief Minister Arogya Arunachal Yojana (CMAAY)",
+      "benefit": "Cashless health cover of Rs 5 lakh per family per year for secondary and tertiary hospitalization (runs alongside AB PM-JAY).",
+      "link": "https://cmaay.arunachal.gov.in/",
+      "apply_mode": "online",
+      "source": "CMAAY official portal (cmaay.arunachal.gov.in)",
+      "state": "Arunachal Pradesh",
+      "category": "health",
+      "priority": 1,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "arunachal-pradesh-state-stipend-scheme",
+      "name": "Arunachal Pradesh State Stipend Scheme",
+      "benefit": "State stipend of Rs 16,400 per annum for APST students pursuing higher and technical/professional courses.",
+      "link": "https://scholarships.gov.in/",
+      "apply_mode": "online",
+      "source": "National Scholarship Portal (per Directorate of Higher & Technical Education notice, apdhte.nic.in, 31 Jul 2026)",
+      "state": "Arunachal Pradesh",
+      "category": "scholarship",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "ddusy",
+      "name": "Deen Dayal Upadhyaya Swavalamban Yojana (DDUSY)",
+      "benefit": "Startup loan with back-ended subsidy for unemployed youth setting up their own enterprises.",
+      "link": null,
+      "apply_mode": "offline",
+      "process": "Apply with project report and documents at the District Industries Centre (DIC) of your district.",
+      "source": "DIPR Arunachal Pradesh scheme list (arunachalipr.gov.in) and YES Arunachal portal",
+      "state": "Arunachal Pradesh",
+      "category": "business",
+      "priority": 1,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "chief-ministers-soft-loan-scheme",
+      "name": "Chief Minister's Soft Loan Scheme (CMSLS)",
+      "benefit": "Soft loans up to Rs 1 lakh (1st tranche) and Rs 2 lakh (2nd tranche) for ITI pass-outs, plus Rs 15,000 toolkit incentive, 25% loan subsidy and 7% interest subsidy.",
+      "link": "https://yes.arunachal.gov.in/scheme-details/39",
+      "apply_mode": "online",
+      "source": "YES Arunachal portal (yes.arunachal.gov.in), official scheme details page",
+      "state": "Arunachal Pradesh",
+      "category": "employment",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "atma-nirbhar-krishi-yojana",
+      "name": "Atma Nirbhar Krishi Yojana (ANKY)",
+      "benefit": "Credit-linked financial assistance for agriculture and allied activities.",
+      "link": null,
+      "apply_mode": "offline",
+      "process": "Apply through the District Agriculture Officer or partner banks with a project proposal.",
+      "source": "DIPR Arunachal Pradesh scheme list (arunachalipr.gov.in)",
+      "state": "Arunachal Pradesh",
+      "category": "agriculture",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "dulari-kanya-yojana",
+      "name": "Dulari Kanya Yojana",
+      "benefit": "Financial assistance (fixed deposit) for a girl child born through institutional delivery.",
+      "link": null,
+      "apply_mode": "offline",
+      "process": "Apply at the District Medical Officer / Joint Director Health Services office at the time of institutional birth of a girl child.",
+      "source": "DIPR Arunachal Pradesh scheme list (arunachalipr.gov.in)",
+      "state": "Arunachal Pradesh",
+      "category": "welfare",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Post Matric Scholarship for ST students (Umbrella Scheme, Ministry of Tribal Affairs)",
+      "reason": "Verified (same DHTE notice, applies online on NSP) but over the 6-scheme cap; identical apply channel as the State Stipend Scheme."
+    },
+    {
+      "name": "YES Arunachal portal as an apply channel",
+      "reason": "Portal FAQ states the facility guides applicants but does not process or submit applications; its text also points to a mismatched domain (yesarunachal.nic.in), so it was used only for scheme details, not as an apply link. CMSLS kept online with its YES scheme-details page as the official application-guidance entry."
+    }
+  ]
+}

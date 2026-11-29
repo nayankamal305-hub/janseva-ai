@@ -1,0 +1,85 @@
+{
+  "state": "Goa",
+  "state_slug": "goa",
+  "schemes": [
+    {
+      "slug": "laadli-laxmi",
+      "name": "Laadli Laxmi Scheme",
+      "benefit": "Rs 1,00,000 financial assistance (bank fixed deposit or cash) for the girl child on attaining 18 years, to fund education and other expenses",
+      "link": "https://web.umang.gov.in/landing/scheme/detail/laadli-laxmi-scheme_lls-g.html",
+      "apply_mode": "offline",
+      "source": "UMANG (MeitY) - Directorate of Women & Child Development, Goa",
+      "state": "Goa",
+      "category": "welfare",
+      "priority": 1,
+      "verified_on": "2026-11-29",
+      "apply_process": "Submit filled application form with documents to Director, Directorate of Women & Child Development, Panaji-Goa, within one year of attaining 18 or of civil marriage registration"
+    },
+    {
+      "slug": "griha-aadhar",
+      "name": "Griha Aadhar Scheme",
+      "benefit": "Monthly financial assistance to eligible homemakers (married women) of Goa to fight inflation",
+      "link": "https://goaonline.gov.in/Appln/Uil/DeptServices?__DocId=WCD&__ServiceId=WCD11",
+      "apply_mode": "online",
+      "source": "Goa Online (Government of Goa)",
+      "state": "Goa",
+      "category": "welfare",
+      "priority": 2,
+      "verified_on": "2026-11-29",
+      "apply_process": "Register on goaonline.gov.in, then Services > Directorate of Women & Child Development > Griha Aadhar Scheme; upload documents and pay fee online"
+    },
+    {
+      "slug": "dsss-pension",
+      "name": "Dayanand Social Security Scheme (DSSS)",
+      "benefit": "Monthly social security pension for senior citizens, widows, persons with disabilities and other eligible vulnerable groups in Goa",
+      "link": "https://socialwelfare.goa.gov.in/schemes-for-senior-citizen/",
+      "apply_mode": "offline",
+      "source": "Directorate of Social Welfare, Government of Goa",
+      "state": "Goa",
+      "category": "pension",
+      "priority": 1,
+      "verified_on": "2026-11-29",
+      "apply_process": "Apply through the Directorate of Social Welfare, Panaji (18th June Road); scheme also serviced via goaonline.gov.in citizen portal"
+    },
+    {
+      "slug": "ddssy",
+      "name": "Deen Dayal Swasthya Seva Yojana (DDSSY)",
+      "benefit": "Cashless health insurance for families resident in Goa for 5+ years at empanelled hospitals (annual family floater; registration fee Rs 200-300 per family)",
+      "link": "https://goaonline.gov.in/Appln/UIL/deptServices?__DocId=DHS&__ServiceId=DHS01",
+      "apply_mode": "online",
+      "source": "Goa Online - Directorate of Health Services",
+      "state": "Goa",
+      "category": "health",
+      "priority": 1,
+      "verified_on": "2026-11-29",
+      "apply_process": "Register on goaonline.gov.in, fill DDSSY New Enrollment form, upload residence proof and Aadhaar of members, pay fee online"
+    },
+    {
+      "slug": "goa-startup-policy",
+      "name": "Goa Startup Policy 2025",
+      "benefit": "Incentives and support (seed funding, reimbursements, incubation) for startups recognized under the Goa Startup Policy 2025",
+      "link": "https://www.startup.goa.gov.in/",
+      "apply_mode": "online",
+      "source": "Startup Goa (Government of Goa)",
+      "state": "Goa",
+      "category": "business",
+      "priority": 2,
+      "verified_on": "2026-11-29",
+      "apply_process": "Register/apply for startup recognition and incentives through the Startup Goa portal"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "myScheme Goa listing (myscheme.gov.in/search/state/Goa)",
+      "reason": "JS-rendered page; content not retrievable for link-level verification"
+    },
+    {
+      "name": "Laadli Laxmi on goaonline.gov.in",
+      "reason": "Exact goaonline service URL for Laadli Laxmi not independently verified; official UMANG page confirms application is offline, so recorded offline with the verified UMANG link"
+    },
+    {
+      "name": "Goa UDP Seed Capital Scheme (msme.goa.gov.in scheme-details page)",
+      "reason": "Page loads but scheme text could not be extracted in this pass; benefit details not verified, so not listed"
+    }
+  ]
+}

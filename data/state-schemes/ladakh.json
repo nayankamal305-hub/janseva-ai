@@ -1,0 +1,87 @@
+{
+  "state": "Ladakh",
+  "schemes": [
+    {
+      "slug": "pm-usp-sssjkl",
+      "name": "PM-USP Special Scholarship Scheme for Jammu Kashmir and Ladakh (SSSJKL)",
+      "benefit": "Academic fee support (Rs 30,000 to Rs 3 lakh per annum by stream) plus Rs 1 lakh per annum maintenance for Ladakh-domiciled students in degree courses.",
+      "link": "https://www.aicte-jk-scholarship-gov.in/",
+      "apply_mode": "online",
+      "source": "AICTE PM-USP (SSSJKL) portal; details on Ladakh Citizens Help Hub (helphub.ladakh.gov.in)",
+      "state": "Ladakh",
+      "category": "scholarship",
+      "priority": 1,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "ladakh-nsp-scholarships",
+      "name": "Pre-Matric and Post-Matric Scholarships for Ladakh (MoTA/MoMA)",
+      "benefit": "Fee and maintenance support for ST and minority students of Ladakh at pre-matric and post-matric levels.",
+      "link": "https://scholarships.gov.in/",
+      "apply_mode": "online",
+      "source": "National Scholarship Portal, per Ladakh Citizens Help Hub (helphub.ladakh.gov.in/landing/scholarship)",
+      "state": "Ladakh",
+      "category": "scholarship",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "rewa-lg-student-support",
+      "name": "Rewa: Lt Governor's Students Support Initiative",
+      "benefit": "Coaching cost reimbursement up to Rs 1 lakh for NEET/JEE/UG CLAT aspirants and up to Rs 1.54 lakh for UPSC/IFS/IES prelims qualifiers.",
+      "link": null,
+      "apply_mode": "offline",
+      "process": "Download the application format from ladakh.gov.in/rewa, fill it with documents and result sheet, and email it to rewascholarshipladakh@gmail.com within the notified timeline.",
+      "source": "UT Ladakh Administration, ladakh.gov.in/rewa",
+      "state": "Ladakh",
+      "category": "education",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "ignoaps-ladakh",
+      "name": "Indira Gandhi National Old Age Pension Scheme (Ladakh)",
+      "benefit": "Monthly pension of Rs 1,000 for BPL persons aged 60 and above.",
+      "link": null,
+      "apply_mode": "offline",
+      "process": "Free application form from the Tehsil Social Welfare Officer (TSWO); submit with age, income and address proof to the TSWO, sanctioned by the District Social Welfare Officer's committee.",
+      "source": "Social and Tribal Welfare Department, UT Ladakh (socialwelfare.ladakh.gov.in/schemes.php)",
+      "state": "Ladakh",
+      "category": "pension",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "integrated-social-security-scheme-ladakh",
+      "name": "Integrated Social Security Scheme (IGSSS), Ladakh",
+      "benefit": "Monthly pension of Rs 1,000 for destitute elderly, widows, women in distress and physically challenged persons (UT-funded).",
+      "link": null,
+      "apply_mode": "offline",
+      "process": "Apply with the Tehsil Social Welfare Officer with age, income, status and address proof.",
+      "source": "Social and Tribal Welfare Department, UT Ladakh (socialwelfare.ladakh.gov.in/schemes.php)",
+      "state": "Ladakh",
+      "category": "welfare",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "nfbs-ladakh",
+      "name": "National Family Benefit Scheme (Ladakh)",
+      "benefit": "One-time assistance of Rs 20,000 to a BPL family on the death of its primary breadwinner (18-59 yrs).",
+      "link": null,
+      "apply_mode": "offline",
+      "process": "Apply with the Tehsil Social Welfare Officer with death certificate and income/address proof.",
+      "source": "Social and Tribal Welfare Department, UT Ladakh (socialwelfare.ladakh.gov.in/schemes.php)",
+      "state": "Ladakh",
+      "category": "welfare",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "PMEGP (Prime Minister's Employment Generation Programme)",
+      "reason": "Considered for the business category; KVIC e-portal (kviconline.gov.in/pmegpeportal) failed to load via fetch (crawler error), so no verified apply link."
+    }
+  ]
+}

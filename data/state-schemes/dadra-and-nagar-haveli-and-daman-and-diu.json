@@ -1,0 +1,91 @@
+{
+  "state": "Dadra and Nagar Haveli and Daman and Diu",
+  "schemes": [
+    {
+      "slug": "post-matric-scholarship-sc-dnhdd",
+      "name": "Post Matric Scholarship for SC Students, DNH & DD",
+      "benefit": "Academic allowance of Rs 2,500-7,000 per annum (day scholar) or Rs 4,000-13,500 (hosteller) plus reimbursement of compulsory fees for SC post-matric students.",
+      "link": "https://scholarships.gov.in/",
+      "apply_mode": "online",
+      "source": "National Scholarship Portal (myScheme listing; application notice on ddd.gov.in)",
+      "state": "Dadra and Nagar Haveli and Daman and Diu",
+      "category": "scholarship",
+      "priority": 1,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "post-matric-scholarship-obc-ebc-dnt-dnhdd",
+      "name": "Post-Matric Scholarship for OBC, EBC and DNT Students, DNH & DD",
+      "benefit": "Academic allowance of Rs 5,000-20,000 per annum for OBC, EBC and DNT students with family income up to Rs 2.5 lakh.",
+      "link": "https://scholarships.gov.in/",
+      "apply_mode": "online",
+      "source": "National Scholarship Portal (myScheme listing)",
+      "state": "Dadra and Nagar Haveli and Daman and Diu",
+      "category": "scholarship",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "widow-pension-dnhdd",
+      "name": "Pension Scheme to Widows, DNH & DD",
+      "benefit": "Monthly pension for widows of the UT.",
+      "link": null,
+      "apply_mode": "offline",
+      "process": "Apply through the Social Welfare Department, DNH&DD / Mamlatdar (taluka) office with residence, income and husband's death certificate.",
+      "source": "Social Welfare Department, UT of DNH & DD (ddd.gov.in; scheme listing on cheyuta.finclus.in citing official sources)",
+      "state": "Dadra and Nagar Haveli and Daman and Diu",
+      "category": "pension",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "disability-pension-dnhdd",
+      "name": "Pension Scheme to Disabled Persons (Divyangjan), DNH & DD",
+      "benefit": "Monthly pension for persons with disabilities of the UT.",
+      "link": null,
+      "apply_mode": "offline",
+      "process": "Apply through the Social Welfare Department, DNH&DD with disability certificate, residence and income proof.",
+      "source": "Social Welfare Department, UT of DNH & DD (ddd.gov.in; scheme listing on cheyuta.finclus.in citing official sources)",
+      "state": "Dadra and Nagar Haveli and Daman and Diu",
+      "category": "pension",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "investment-promotion-scheme-msme-dnhdd",
+      "name": "Investment Promotion Scheme (IPS) for MSME Sector, DNH & DD",
+      "benefit": "Subsidies for MSME units including fixed capital investment subsidy, interest subsidy and quality/ZED certification assistance.",
+      "link": null,
+      "apply_mode": "offline",
+      "process": "Apply through the District Industries Centre / Industries Department, UT Administration of DNH&DD.",
+      "source": "UT of DNH & DD scheme listing (cheyuta.finclus.in citing official sources)",
+      "state": "Dadra and Nagar Haveli and Daman and Diu",
+      "category": "business",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "saraswati-vidya-yojana-dnhdd",
+      "name": "Saraswati Vidya Yojana, DNH & DD",
+      "benefit": "Reimbursement of fees for diploma/graduation/post-graduation professional courses and free distribution of bicycles to students.",
+      "link": null,
+      "apply_mode": "offline",
+      "process": "Apply through your school/college or the Directorate of Education, DNH&DD.",
+      "source": "UT of DNH & DD scheme listing (cheyuta.finclus.in citing official sources; shishya.in myScheme mirror)",
+      "state": "Dadra and Nagar Haveli and Daman and Diu",
+      "category": "education",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Dikri Development Scheme, DNH&DD",
+      "reason": "Listed under Health & Wellness on the UT scheme listing, but no official detail or apply page verified in time."
+    },
+    {
+      "name": "SPARSH 2.0 affordable rental housing scheme",
+      "reason": "Listed on ddd.gov.in and the UT scheme listing; apply channel not verified."
+    }
+  ]
+}

@@ -170,14 +170,16 @@ def upsert_scheme(db, d, admin):
     try: priority = max(0, min(999, int(d.get("priority") or 0)))
     except (TypeError, ValueError): priority = 0
     active = 1 if d.get("active", True) else 0
+    apply_mode = "offline" if d.get("apply_mode") == "offline" else "online"
+    apply_process = (d.get("apply_process") or "").strip()[:300]
     existing = db.one("SELECT id FROM schemes WHERE slug=?", (slug,))
     if existing:
-        db.run("UPDATE schemes SET name=?, benefit=?, link=?, source=?, state=?, category=?, priority=?, active=?, last_verified=? WHERE slug=?",
-               (name, benefit, link, source, state, category, priority, active, now()[:10], slug))
+        db.run("UPDATE schemes SET name=?, benefit=?, link=?, source=?, state=?, category=?, priority=?, active=?, apply_mode=?, apply_process=?, last_verified=? WHERE slug=?",
+               (name, benefit, link, source, state, category, priority, active, apply_mode, apply_process, now()[:10], slug))
         db.audit(_actor(admin), "scheme_updated", slug)
         return {"id": existing["id"], "created": False}
-    cur = db.run("INSERT INTO schemes(slug,name,names,benefit,eligibility,docs,link,source,last_verified,state,category,priority,active) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                 (slug, name, json.dumps({"en": name}), benefit, "[]", "[]", link, source, now()[:10], state, category, priority, active))
+    cur = db.run("INSERT INTO schemes(slug,name,names,benefit,eligibility,docs,link,source,last_verified,state,category,priority,active,apply_mode,apply_process) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                 (slug, name, json.dumps({"en": name}), benefit, "[]", "[]", link, source, now()[:10], state, category, priority, active, apply_mode, apply_process))
     db.audit(_actor(admin), "scheme_created", slug)
     return {"id": cur, "created": True}
 

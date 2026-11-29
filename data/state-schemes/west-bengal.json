@@ -1,0 +1,58 @@
+{
+  "state": "West Bengal",
+  "curated_on": "2026-11-29",
+  "rule": "Only links verified live on the curated_on date. Unverified portals are excluded, never guessed.",
+  "schemes": [
+    {
+      "slug": "wb-krishak-bandhu",
+      "name": "Krishak Bandhu (Mukhyamantri Krishak Samman Nidhi)",
+      "benefit": "Assured income support to farmer families (Rs 10,000/yr for 1+ acre, Rs 4,000/yr pro-rata below) plus Rs 2 lakh death benefit for farmers aged 18-60.",
+      "link": "https://krishakbandhu.wb.gov.in/",
+      "source": "Agriculture Dept, Govt of West Bengal",
+      "state": "West Bengal",
+      "category": "agriculture",
+      "priority": 10,
+      "verified": "web_fetch 2026-11-29: official portal live with helpline and orders",
+      "verified_on": "2026-11-29",
+      "apply_mode": "online"
+    },
+    {
+      "slug": "wb-kanyashree",
+      "name": "Kanyashree Prakalpa (K1/K2/K3)",
+      "benefit": "Annual scholarship (K1) and one-time grant (K2, Rs 25,000) to keep girls in education and prevent child marriage, plus K3 higher-education support.",
+      "link": "https://www.wbkanyashree.gov.in/",
+      "source": "Dept of Women & Child Development and Social Welfare, Govt of West Bengal",
+      "state": "West Bengal",
+      "category": "scholarship",
+      "priority": 10,
+      "verified": "web_fetch 2026-11-29: official portal confirmed (NIC support contact); site showed scheduled maintenance until 6PM at check time - correct link, temporary downtime",
+      "verified_on": "2026-11-29",
+      "apply_mode": "online"
+    },
+    {
+      "slug": "wb-swasthya-sathi",
+      "name": "Swasthya Sathi",
+      "benefit": "Cashless health cover of Rs 5 lakh per family per year (secondary + tertiary care, pre-existing diseases covered). 2.42 crore+ families enrolled; smart-card based.",
+      "link": "https://swasthyasathi.gov.in/",
+      "source": "Health & Family Welfare Dept, Govt of West Bengal",
+      "state": "West Bengal",
+      "category": "health",
+      "priority": 9,
+      "verified": "web_fetch 2026-11-29: official portal live with scheme features",
+      "verified_on": "2026-11-29",
+      "apply_mode": "online"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Lakshmir Bhandar",
+      "url": "https://socialsecurity.wb.gov.in/",
+      "reason": "WB's biggest women cash-transfer scheme, but new applications run through Duare Sarkar camps / Bangla Sahayata Kendras; the online portal only tracks existing applicants. No public self-apply link to ship. Revisit if an apply page appears."
+    },
+    {
+      "name": "Rupashree Prakalpa",
+      "url": "https://wcdsw.wb.gov.in/schemes/",
+      "reason": "One-time marriage grant; applications are offline (form at panchayat/block office). No online apply page."
+    }
+  ]
+}

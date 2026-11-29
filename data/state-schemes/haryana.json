@@ -1,0 +1,81 @@
+{
+  "state": "Haryana",
+  "state_slug": "haryana",
+  "verified_on": "2026-11-29",
+  "schemes": [
+    {
+      "slug": "deen-dayal-lado-lakshmi-yojana",
+      "name": "Deen Dayal Lado Lakshmi Yojana",
+      "benefit": "Monthly financial assistance to eligible women of Haryana. Apply karein official Lado Lakshmi Android app se (Google Play Store)",
+      "link": "https://play.google.com/store/apps/details?id=com.pragyaware.ladolaxmi",
+      "apply_mode": "online",
+      "apply_process": "Apply through the official Deen Dayal Lado Lakshmi Yojana mobile app (launched by the Directorate of Social Justice & Empowerment, Haryana).",
+      "source": "Directorate of Social Justice & Empowerment, Haryana (socialjusticehry.gov.in)",
+      "state": "Haryana",
+      "category": "welfare",
+      "priority": 1,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "old-age-samman-allowance",
+      "name": "Old Age Samman Allowance",
+      "benefit": "Monthly pension for senior citizens of Haryana",
+      "link": "https://saralharyana.gov.in/",
+      "apply_mode": "online",
+      "source": "Antyodaya SARAL Haryana",
+      "state": "Haryana",
+      "category": "pension",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "har-chhatravratti",
+      "name": "Har Chhatravratti (Centralized Online Scholarship)",
+      "benefit": "Centralized state scholarships for eligible Haryana students in higher education",
+      "link": "https://harchhatravratti.highereduhry.ac.in/",
+      "apply_mode": "online",
+      "source": "Department of Higher Education, Haryana",
+      "state": "Haryana",
+      "category": "scholarship",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "haryana-kaushal-rozgar-nigam",
+      "name": "Haryana Kaushal Rozgar Nigam (HKRN)",
+      "benefit": "Registration for contractual jobs in Haryana government departments, boards and corporations",
+      "link": "https://hkrnl.itiharyana.gov.in/",
+      "apply_mode": "online",
+      "source": "Haryana Kaushal Rozgar Nigam",
+      "state": "Haryana",
+      "category": "employment",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "mukhya-mantri-bagwani-bima-yojana",
+      "name": "Mukhya Mantri Bagwani Bima Yojana (MBBY)",
+      "benefit": "Crop insurance for horticulture crops at a subsidized premium for Haryana farmers",
+      "link": "https://mbby.hortharyana.gov.in/",
+      "apply_mode": "online",
+      "source": "Horticulture Department, Haryana",
+      "state": "Haryana",
+      "category": "agriculture",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "ayushman-bharat-chirayu-haryana",
+      "name": "Ayushman Bharat - Chirayu Haryana",
+      "benefit": "Cashless health cover for eligible Haryana families under Ayushman Bharat / Chirayu",
+      "link": "https://ayushmanbharat.haryana.gov.in/",
+      "apply_mode": "online",
+      "source": "Ayushman Bharat Haryana (State Health Agency)",
+      "state": "Haryana",
+      "category": "health",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    }
+  ],
+  "excluded": []
+}

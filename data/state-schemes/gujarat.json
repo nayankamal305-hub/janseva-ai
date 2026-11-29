@@ -1,0 +1,87 @@
+{
+  "schemes": [
+    {
+      "slug": "vahli-dikri",
+      "name": "Vahli Dikri Yojana",
+      "benefit": "Staggered assistance of Rs 1.1 lakh for the first two girl children of eligible families",
+      "link": null,
+      "apply_mode": "offline",
+      "source": "Apply at the nearest Anganwadi or CDPO office",
+      "state": "Gujarat",
+      "category": "welfare",
+      "priority": 1,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "ikhedut-kisan-schemes",
+      "name": "iKhedut Agriculture Schemes",
+      "benefit": "Subsidies on farm equipment, inputs and allied activities for farmers",
+      "link": "https://ikhedut.gujarat.gov.in/",
+      "apply_mode": "online",
+      "source": "iKhedut portal, Agriculture Department Gujarat",
+      "state": "Gujarat",
+      "category": "agriculture",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "mysy",
+      "name": "Mukhyamantri Yuva Swavalamban Yojana (MYSY)",
+      "benefit": "Tuition fee assistance for higher education",
+      "link": "https://mysy.guj.nic.in/",
+      "apply_mode": "online",
+      "source": "MYSY portal",
+      "state": "Gujarat",
+      "category": "scholarship",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "ganga-swarupa",
+      "name": "Ganga Swarupa Yojana",
+      "benefit": "Monthly pension for widows",
+      "link": "https://esamajkalyan.gujarat.gov.in/",
+      "apply_mode": "online",
+      "source": "e-Samaj Kalyan portal",
+      "state": "Gujarat",
+      "category": "pension",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "digital-gujarat-scholarships",
+      "name": "Digital Gujarat Scholarships",
+      "benefit": "Post-matric scholarships for SC, ST, OBC and EBC students",
+      "link": "https://www.digitalgujarat.gov.in/",
+      "apply_mode": "online",
+      "source": "Digital Gujarat portal",
+      "state": "Gujarat",
+      "category": "education",
+      "priority": 3,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "mukhyamantri-amrutam-vatsalya",
+      "name": "Mukhyamantri Amrutam (MA) Vatsalya Yojana",
+      "benefit": "Cashless hospitalisation cover for BPL and lower-income families",
+      "link": null,
+      "apply_mode": "offline",
+      "source": "Enrol and get an MA card at a Taluka kiosk or empanelled hospital",
+      "state": "Gujarat",
+      "category": "health",
+      "priority": 3,
+      "verified_on": "2026-11-29"
+    }
+  ],
+  "excluded": [
+    {
+      "item": "gssp.gujarat.gov.in",
+      "reason": "timed out for crawler; Digital Gujarat portal used as the verified scholarship link instead"
+    },
+    {
+      "item": "Mukhyamantri Kisan Sahay Yojana",
+      "reason": "no application step; crop-loss assistance is automatic from official crop data"
+    }
+  ],
+  "state": "Gujarat"
+}

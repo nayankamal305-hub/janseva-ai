@@ -1,0 +1,79 @@
+{
+  "schemes": [
+    {
+      "slug": "sevana-social-security-pension",
+      "name": "Kerala Social Security Pensions (Sevana)",
+      "benefit": "Rs 2,000 per month pension for the elderly, widows, persons with disability and agricultural labourers",
+      "link": "https://welfarepension.lsgkerala.gov.in/",
+      "apply_mode": "offline",
+      "source": "Apply at your Panchayat, Municipality or Corporation office, or an Akshaya centre",
+      "state": "Kerala",
+      "category": "pension",
+      "priority": 1,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "e-grantz",
+      "name": "e-Grantz",
+      "benefit": "Educational assistance for SC, ST, OEC and OBC students",
+      "link": "https://egrantz.kerala.gov.in/",
+      "apply_mode": "online",
+      "source": "e-Grantz portal",
+      "state": "Kerala",
+      "category": "scholarship",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "kasp",
+      "name": "Karunya Arogya Suraksha Padhathi (KASP)",
+      "benefit": "Cashless health cover up to Rs 5 lakh per family per year",
+      "link": "https://sha.kerala.gov.in/",
+      "apply_mode": "offline",
+      "source": "Enrol via an Akshaya centre or an empanelled hospital",
+      "state": "Kerala",
+      "category": "health",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "medisep",
+      "name": "MEDISEP",
+      "benefit": "Cashless medical insurance of Rs 5 lakh per year for state government employees and pensioners",
+      "link": "https://medisep.kerala.gov.in/",
+      "apply_mode": "online",
+      "source": "MEDISEP portal",
+      "state": "Kerala",
+      "category": "health",
+      "priority": 3,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "kudumbashree",
+      "name": "Kudumbashree",
+      "benefit": "Women's neighbourhood-group network for livelihoods, micro-enterprise and credit",
+      "link": null,
+      "apply_mode": "offline",
+      "source": "Join through your local Kudumbashree Community Development Society (CDS)",
+      "state": "Kerala",
+      "category": "business",
+      "priority": 3,
+      "verified_on": "2026-11-29"
+    }
+  ],
+  "excluded": [
+    {
+      "item": "Sthree Suraksha pension",
+      "reason": "on hold under government review as of Oct 2026 reporting"
+    },
+    {
+      "item": "LIFE Mission housing",
+      "reason": "being wound up as of Oct 2026 reporting"
+    },
+    {
+      "item": "sevana.lsgkerala.gov.in/cr",
+      "reason": "failed to load for crawler; verified welfarepension.lsgkerala.gov.in info page used instead"
+    }
+  ],
+  "state": "Kerala"
+}

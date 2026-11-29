@@ -1,0 +1,94 @@
+{
+  "state": "Sikkim",
+  "schemes": [
+    {
+      "slug": "sikkim-aama-sashaktikaran-yojana",
+      "name": "Sikkim Aama Sashaktikaran Yojana",
+      "benefit": "Financial assistance to non-working mothers in Sikkim.",
+      "link": null,
+      "apply_mode": "offline",
+      "process": "Apply through the Women, Child, Senior Citizen and Divyangjan Welfare Department and the district administration; department issues a notice each financial year.",
+      "source": "schemekosh.com scheme page (fact-checked 25 Oct 2026 against official sources)",
+      "state": "Sikkim",
+      "category": "welfare",
+      "priority": 1,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "ignoaps-sikkim",
+      "name": "Indira Gandhi National Old Age Pension Scheme (Sikkim)",
+      "benefit": "Monthly pension of Rs 1,500 (60-69 yrs), Rs 2,000 (70-79) and Rs 2,500 (80+) for BPL elderly.",
+      "link": "https://pensionscheme.sikkim.gov.in/",
+      "apply_mode": "online",
+      "source": "Sikkim Women & Child Welfare Department online registration portal (pensionscheme.sikkim.gov.in)",
+      "state": "Sikkim",
+      "category": "pension",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "sikkim-unmarried-women-pension",
+      "name": "Sikkim Unmarried Women Pension Scheme",
+      "benefit": "Monthly pension of Rs 2,000 for unmarried women aged 45 and above (100% state scheme).",
+      "link": "https://pensionscheme.sikkim.gov.in/",
+      "apply_mode": "online",
+      "source": "Sikkim Women & Child Welfare Department online registration portal (pensionscheme.sikkim.gov.in)",
+      "state": "Sikkim",
+      "category": "welfare",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "sikkim-post-matric-scholarship",
+      "name": "Post Matric Scholarship (General and Merit), Education Department Sikkim",
+      "benefit": "State scholarships for post-matric students, applied and disbursed through the state scholarship portal.",
+      "link": "https://scholarships.sikkim.gov.in/",
+      "apply_mode": "online",
+      "source": "Scholarship Services - Sikkim (scholarships.sikkim.gov.in), Education Department portal",
+      "state": "Sikkim",
+      "category": "scholarship",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "mmssy-sikkim",
+      "name": "Mukhya Mantri Swasthya Suvidha Yojana (MMSSY)",
+      "benefit": "Financial assistance up to Rs 3 lakh (BPL), Rs 2 lakh (APL) and Rs 2.5 lakh (temporary govt employees) for patients referred outside Sikkim by the Medical Board.",
+      "link": null,
+      "apply_mode": "offline",
+      "process": "Patient must be referred by the Medical Board; apply to the Health and Family Welfare Department with Certificate of Identification/Sikkim Subject certificate.",
+      "source": "HCM Budget Speech 2025-26, Finance Department Sikkim (sikkimfred.gov.in PDF)",
+      "state": "Sikkim",
+      "category": "health",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "mukhya-mantri-krishi-atmanirbhar-yojana",
+      "name": "Mukhya Mantri Krishi Atmanirbhar Yojana",
+      "benefit": "Incentives and support to farmers for organic farming and dairy development.",
+      "link": null,
+      "apply_mode": "offline",
+      "process": "Apply through the Agriculture Department / Horticulture Department district offices.",
+      "source": "Agriculture Department, Government of Sikkim (agri.sikkim.gov.in)",
+      "state": "Sikkim",
+      "category": "agriculture",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Chief Minister's Free Scholarship Scheme (CMFSS)",
+      "reason": "Listed on sikkim.gov.in scheme directory, but its detail page loads data via JavaScript and the apply channel could not be verified by fetch."
+    },
+    {
+      "name": "Chief Minister Rural Housing Scheme / Sikkim Garib Awas",
+      "reason": "Listed on sikkim.gov.in scheme directory; no verified apply page found in the time available."
+    },
+    {
+      "name": "Sikkim Grant of Award to Transgender",
+      "reason": "Listed on the pension portal; incentive details as printed there were internally inconsistent, so not recorded."
+    }
+  ]
+}

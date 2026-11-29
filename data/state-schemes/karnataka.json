@@ -1,0 +1,87 @@
+{
+  "schemes": [
+    {
+      "slug": "gruha-lakshmi",
+      "name": "Gruha Lakshmi Yojana",
+      "benefit": "Rs 2,000 per month by DBT to the woman head of eligible households",
+      "link": "https://sevasindhugs.karnataka.gov.in/",
+      "apply_mode": "online",
+      "source": "Seva Sindhu Guarantee Schemes portal",
+      "state": "Karnataka",
+      "category": "welfare",
+      "priority": 1,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "yuva-nidhi",
+      "name": "Yuva Nidhi Yojana",
+      "benefit": "Monthly allowance of Rs 3,000 for unemployed graduates and Rs 1,500 for diploma holders",
+      "link": "https://sevasindhugs.karnataka.gov.in/",
+      "apply_mode": "online",
+      "source": "Seva Sindhu Guarantee Schemes portal",
+      "state": "Karnataka",
+      "category": "employment",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "ssp-post-matric-scholarship",
+      "name": "SSP Post-Matric Scholarship",
+      "benefit": "Fee support and maintenance allowance for post-matric students",
+      "link": "https://ssp.postmatric.karnataka.gov.in/",
+      "apply_mode": "online",
+      "source": "Karnataka State Scholarship Portal",
+      "state": "Karnataka",
+      "category": "scholarship",
+      "priority": 3,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "raitha-vidya-nidhi",
+      "name": "Raitha Vidya Nidhi",
+      "benefit": "Scholarship for children of farmer families pursuing higher education",
+      "link": "https://sevasindhu.karnataka.gov.in/",
+      "apply_mode": "online",
+      "source": "Seva Sindhu portal",
+      "state": "Karnataka",
+      "category": "agriculture",
+      "priority": 3,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "ayushman-bharat-arogya-karnataka",
+      "name": "Ayushman Bharat - Arogya Karnataka",
+      "benefit": "Cashless hospital treatment at empanelled hospitals for eligible families",
+      "link": null,
+      "apply_mode": "offline",
+      "source": "Apply at the Ayushman Mitra desk of an empanelled hospital with Aadhaar and ration card",
+      "state": "Karnataka",
+      "category": "health",
+      "priority": 3,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "sandhya-suraksha",
+      "name": "Sandhya Suraksha Yojane",
+      "benefit": "Monthly pension for destitute senior citizens",
+      "link": null,
+      "apply_mode": "offline",
+      "source": "Apply at the nearest Grama One, Karnataka One or Seva Sindhu centre",
+      "state": "Karnataka",
+      "category": "pension",
+      "priority": 4,
+      "verified_on": "2026-11-29"
+    }
+  ],
+  "excluded": [
+    {
+      "item": "arogya.karnataka.gov.in",
+      "reason": "crawler redirect/timeout; link not verified, Arogya Karnataka enrolment kept offline"
+    },
+    {
+      "item": "Shakti free bus travel",
+      "reason": "no application step exists; benefit is availed on board"
+    }
+  ],
+  "state": "Karnataka"
+}

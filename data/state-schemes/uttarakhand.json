@@ -1,0 +1,69 @@
+{
+  "state": "Uttarakhand",
+  "state_slug": "uttarakhand",
+  "verified_on": "2026-11-29",
+  "schemes": [
+    {
+      "slug": "mukhyamantri-swarozgar-yojana-uk",
+      "name": "Mukhyamantri Swarozgar Yojana",
+      "benefit": "Bank-linked loan with subsidy for unemployed youth to set up self-employment ventures (industry, service, agri-allied)",
+      "link": "https://msy.uk.gov.in/",
+      "apply_mode": "online",
+      "source": "MSY Portal, Govt of Uttarakhand",
+      "state": "Uttarakhand",
+      "category": "business",
+      "priority": 1,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "uk-old-age-pension",
+      "name": "Vridhavastha (Old Age) Pension, Uttarakhand",
+      "benefit": "Monthly social security pension for senior citizens of Uttarakhand",
+      "link": "https://ssp.uk.gov.in/",
+      "apply_mode": "online",
+      "source": "Social Welfare Department, Uttarakhand",
+      "state": "Uttarakhand",
+      "category": "pension",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "atal-ayushman-uttarakhand-yojana",
+      "name": "Atal Ayushman Uttarakhand Yojana",
+      "benefit": "Cashless health cover for eligible families under the state health assurance scheme",
+      "link": "https://sha.uk.gov.in/",
+      "apply_mode": "online",
+      "source": "State Health Authority, Uttarakhand",
+      "state": "Uttarakhand",
+      "category": "health",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "uk-higher-education-scholarship",
+      "name": "Uttarakhand Higher Education Scholarship",
+      "benefit": "State scholarships for eligible students in higher education in Uttarakhand",
+      "link": "https://he.uk.gov.in/scholarship-portal/",
+      "apply_mode": "online",
+      "source": "Higher Education Department, Uttarakhand",
+      "state": "Uttarakhand",
+      "category": "scholarship",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "nanda-gaura-yojana",
+      "name": "Nanda Gaura Yojana (Gaura Devi Kanya Dhan)",
+      "benefit": "Rs 11,000 at the birth of a girl child and Rs 51,000 after she passes class 12",
+      "link": null,
+      "apply_mode": "offline",
+      "apply_process": "Apply through the local Anganwadi / ICDS project office (District Programme Office) of the district.",
+      "source": "Women Empowerment & Child Development, Uttarakhand",
+      "state": "Uttarakhand",
+      "category": "welfare",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    }
+  ],
+  "excluded": []
+}

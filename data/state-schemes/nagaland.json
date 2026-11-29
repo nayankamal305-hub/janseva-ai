@@ -1,0 +1,81 @@
+{
+  "state": "Nagaland",
+  "state_slug": "nagaland",
+  "schemes": [
+    {
+      "slug": "cmhis",
+      "name": "Chief Minister Health Insurance Scheme (CMHIS, AB PM-JAY converged)",
+      "benefit": "Cashless health insurance of Rs 20 lakh per family per year for government employees and pensioners (EP category) and Rs 5 lakh per family per year for general category indigenous/permanent residents",
+      "link": "https://cmhis.nagaland.gov.in/register",
+      "apply_mode": "online",
+      "source": "CMHIS Nagaland (Government of Nagaland)",
+      "state": "Nagaland",
+      "category": "health",
+      "priority": 1,
+      "verified_on": "2026-11-29",
+      "apply_process": "Register online on the CMHIS portal with required documents (per cmhis.nagaland.gov.in)"
+    },
+    {
+      "slug": "nagaland-state-scholarship",
+      "name": "Nagaland State Scholarships (Common Scholarship Portal)",
+      "benefit": "State merit and other scholarships for Nagaland students administered through the Common Scholarship Portal",
+      "link": "https://scholarship.nagaland.gov.in/",
+      "apply_mode": "online",
+      "source": "Common Scholarship Portal, Government of Nagaland",
+      "state": "Nagaland",
+      "category": "scholarship",
+      "priority": 1,
+      "verified_on": "2026-11-29",
+      "apply_process": "Register and apply online on the Common Scholarship Portal during notified windows"
+    },
+    {
+      "slug": "nsap-nagaland",
+      "name": "National Social Assistance Programme (NSAP) - Nagaland",
+      "benefit": "Monthly pension: IGNOAPS Rs 200 (60-79) / Rs 500 (80+), IGNWPS Rs 300 for widows 40+, IGNDPS Rs 300 for 80%+ disability, plus NFBS one-time Rs 20,000 on death of breadwinner",
+      "link": "https://dsw.nagaland.gov.in/about-the-national-social-assistance-programme-nsap/",
+      "apply_mode": "offline",
+      "source": "Department of Social Welfare, Government of Nagaland",
+      "state": "Nagaland",
+      "category": "pension",
+      "priority": 1,
+      "verified_on": "2026-11-29",
+      "apply_process": "Selection through District Level Committee headed by the Deputy Commissioner; disbursement by the District Welfare Officer - apply via the District Welfare Office"
+    },
+    {
+      "slug": "nsedm",
+      "name": "Nagaland Skill & Entrepreneurship Development Mission (NSEDM)",
+      "benefit": "Market-driven skill training for 5,000 youth with placement support; post-training CMMFI collateral-free subsidized micro-loans and CMLIS life/accident insurance for trainees",
+      "link": "https://nsedm.nagaland.gov.in/",
+      "apply_mode": "offline",
+      "source": "NSEDM / IDAN, Government of Nagaland",
+      "state": "Nagaland",
+      "category": "employment",
+      "priority": 2,
+      "verified_on": "2026-11-29",
+      "apply_process": "Enroll through District Skill Committees or the NSEDM Project Management Unit (contact details on the portal)"
+    },
+    {
+      "slug": "startup-nagaland",
+      "name": "Start-up Nagaland (State Startup Policy incentives)",
+      "benefit": "Incentives for recognized startups: seed grant up to Rs 1 lakh, annual SGST reimbursement up to Rs 1.5 lakh, digital upgradation subsidy (50%, up to Rs 2 lakh), power subsidy, patent cost reimbursement, marketing assistance; enhanced support for women-led and PwD startups",
+      "link": "https://www.startupnagaland.in/Startup-Incentives",
+      "apply_mode": "offline",
+      "source": "Start-up Nagaland / Directorate of Industries & Commerce, Government of Nagaland",
+      "state": "Nagaland",
+      "category": "business",
+      "priority": 2,
+      "verified_on": "2026-11-29",
+      "apply_process": "Apply for startup recognition and incentives through Start-up Nagaland (startupnagaland.in) / Directorate of Industries & Commerce, Kohima"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Financial Assistance to Destitute Women (dwrd.nagaland.gov.in)",
+      "reason": "Page found in search but its content could not be extracted for verification in this pass; not listed"
+    },
+    {
+      "name": "Nagaland Unified Services Portal (services.nagaland.gov.in)",
+      "reason": "Generic services portal; no scheme-specific apply flow verified"
+    }
+  ]
+}

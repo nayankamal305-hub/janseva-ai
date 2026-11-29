@@ -1,0 +1,78 @@
+{
+  "schemes": [
+    {
+      "slug": "rythu-bharosa",
+      "name": "Rythu Bharosa",
+      "benefit": "Farm investment support of Rs 12,000 per acre per year",
+      "link": "https://rythubharosa.telangana.gov.in/",
+      "apply_mode": "online",
+      "source": "Rythu Bharosa portal",
+      "state": "Telangana",
+      "category": "agriculture",
+      "priority": 1,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "maha-lakshmi",
+      "name": "Maha Lakshmi",
+      "benefit": "Rs 2,500 per month to eligible women, LPG cylinder at Rs 500 and free TSRTC bus travel",
+      "link": "https://prajapalana.telangana.gov.in/",
+      "apply_mode": "online",
+      "source": "Praja Palana portal",
+      "state": "Telangana",
+      "category": "welfare",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "indiramma-indlu",
+      "name": "Indiramma Indlu",
+      "benefit": "Housing assistance for houseless families",
+      "link": "https://indirammaindlu.telangana.gov.in/",
+      "apply_mode": "online",
+      "source": "Indiramma Indlu portal",
+      "state": "Telangana",
+      "category": "welfare",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "cheyutha-pension",
+      "name": "Cheyutha (Social Security Pension)",
+      "benefit": "Enhanced monthly pension for the elderly, widows, persons with disability and other vulnerable groups",
+      "link": "https://prajapalana.telangana.gov.in/",
+      "apply_mode": "online",
+      "source": "Praja Palana portal",
+      "state": "Telangana",
+      "category": "pension",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "epass-scholarship",
+      "name": "ePASS Post-Matric Scholarship",
+      "benefit": "Fee reimbursement and scholarship for post-matric students",
+      "link": "https://telanganaepass.cgg.gov.in/",
+      "apply_mode": "online",
+      "source": "Telangana ePASS portal",
+      "state": "Telangana",
+      "category": "scholarship",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "rajiv-aarogyasri",
+      "name": "Rajiv Aarogyasri",
+      "benefit": "Cashless treatment up to Rs 10 lakh at network hospitals",
+      "link": "https://aarogyasri.telangana.gov.in/",
+      "apply_mode": "offline",
+      "source": "Get the Aarogyasri card via MeeSeva or Praja Palana; treatment at network hospitals",
+      "state": "Telangana",
+      "category": "health",
+      "priority": 3,
+      "verified_on": "2026-11-29"
+    }
+  ],
+  "excluded": [],
+  "state": "Telangana"
+}

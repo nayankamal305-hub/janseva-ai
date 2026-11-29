@@ -1,0 +1,82 @@
+{
+  "state": "Assam",
+  "state_slug": "assam",
+  "verified_on": "2026-11-29",
+  "schemes": [
+    {
+      "slug": "orunodoi",
+      "name": "Orunodoi 3.0",
+      "benefit": "Monthly DBT cash assistance to the woman head of poor households (Rs 1,000/month, enhanced under Orunodoi 3.0)",
+      "link": null,
+      "apply_mode": "offline",
+      "apply_process": "Selection and application at Gaon Panchayat / VCDC / ULB level with an eligibility checklist; final list approved by the District Level Monitoring Committee and paid via DBT.",
+      "source": "Assam State Portal (assam.gov.in/scheme-page/154)",
+      "state": "Assam",
+      "category": "welfare",
+      "priority": 1,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "cmaaa",
+      "name": "Chief Minister's Atmanirbhar Asom Abhijan (CMAAA) 2.0",
+      "benefit": "Financial assistance plus entrepreneurship training for unemployed youth to start self-employment ventures",
+      "link": "https://cmaaa.assam.gov.in/",
+      "apply_mode": "online",
+      "source": "CMAAA Portal, Govt of Assam",
+      "state": "Assam",
+      "category": "business",
+      "priority": 1,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "mmlsay",
+      "name": "Mukhya Mantri Lok Sevak Arogya Yojana (MMLSAY)",
+      "benefit": "Cashless medical treatment cover for Assam government employees, pensioners and their dependents",
+      "link": "https://sewasetu.assam.gov.in/site/service-apply/mukhya-mantri-loksevak-arogya-yojana-mmlsay",
+      "apply_mode": "online",
+      "source": "Sewa Setu Assam",
+      "state": "Assam",
+      "category": "health",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "swanirbhar-naari",
+      "name": "Swanirbhar Naari",
+      "benefit": "Direct government procurement of hand-woven items from indigenous weavers at fair prices, with training and certification support",
+      "link": "https://swanirbharnaari.assam.gov.in/",
+      "apply_mode": "online",
+      "source": "Directorate of Handloom & Textiles, Assam (via myScheme)",
+      "state": "Assam",
+      "category": "employment",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "dhe-combined-merit-scholarship",
+      "name": "Combined Merit Scholarship / CM's Financial Assistance Scheme (DHE Assam)",
+      "benefit": "Scholarship and financial assistance for meritorious UG and PG students of Assam",
+      "link": "http://dhe-operations.assam.gov.in/cm-scholarship-2025-26/",
+      "apply_mode": "online",
+      "source": "Directorate of Higher Education, Assam",
+      "state": "Assam",
+      "category": "scholarship",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "ignoaps-assam",
+      "name": "Indira Gandhi National Old Age Pension Scheme (Assam)",
+      "benefit": "Monthly pension for elderly citizens from BPL households",
+      "link": null,
+      "apply_mode": "offline",
+      "apply_process": "Submit the application form at the Gaon Panchayat / Block Development office; sanctioned by the district Social Welfare office.",
+      "source": "india.gov.in application form page / Govt of Assam",
+      "state": "Assam",
+      "category": "pension",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    }
+  ],
+  "excluded": []
+}

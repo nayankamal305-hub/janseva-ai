@@ -31,6 +31,30 @@ class TestSchemeBrowsing(unittest.TestCase):
         s = self.db.one("SELECT link FROM schemes WHERE slug='udyam'")
         self.assertEqual(s["link"], "https://udyamregistration.gov.in/UdyamRegistration.aspx")
 
+    def test_state_scheme_loader_idempotent_and_apply_mode(self):
+        """v5.1: curated per-state JSON files upsert into schemes on boot, idempotently.
+        Offline schemes carry apply_mode='offline' + process text so the UI never fakes a link."""
+        seva.seed_state_schemes(self.db)  # seed() already ran it; a second run must not duplicate
+        rows = self.db.all("SELECT slug FROM schemes WHERE state='Maharashtra'")
+        slugs = [r["slug"] for r in rows]
+        self.assertIn("mh-ladki-bahin", slugs)
+        self.assertEqual(len(slugs), len(set(slugs)))
+        lb = self.db.one("SELECT apply_mode, link, last_verified FROM schemes WHERE slug='mh-ladki-bahin'")
+        self.assertEqual(lb["apply_mode"], "online")
+        self.assertEqual(lb["link"], "https://ladakibahin.maharashtra.gov.in/")
+        self.assertEqual(lb["last_verified"], "2026-11-29")
+        import tempfile, json as _json, os as _os
+        with tempfile.TemporaryDirectory() as td:
+            with open(_os.path.join(td, "t.json"), "w", encoding="utf-8") as fh:
+                _json.dump({"state": "Testland", "schemes": [{"slug": "t-off", "name": "Offline Scheme",
+                            "apply_mode": "offline", "apply_process": "Apply at the block office.",
+                            "state": "Testland", "category": "welfare", "priority": 1,
+                            "verified_on": "2026-11-29"}]}, fh)
+            seva.seed_state_schemes(self.db, folder=td)
+        off = self.db.one("SELECT apply_mode, apply_process, category FROM schemes WHERE slug='t-off'")
+        self.assertEqual((off["apply_mode"], off["apply_process"], off["category"]),
+                         ("offline", "Apply at the block office.", "welfare"))
+
     def test_catalog_exposes_state_and_category(self):
         c = seva.catalog(self.db)
         self.assertTrue(c["schemes"])
@@ -65,6 +89,31 @@ class TestJobsParsing(unittest.TestCase):
         for i in items:
             self.assertEqual(i["source"], sevjobs.SOURCE_NAME)
             self.assertEqual(i["source_url"], sevjobs.SOURCE_URL)
+
+    def test_parse_sarkariresult(self):
+        h = open(os.path.join(os.path.dirname(__file__), "sarkariresult_sample.html"), encoding="utf-8").read()
+        items = sevjobs.parse_sarkariresult(h)
+        self.assertGreaterEqual(len(items), 20)
+        a = items[0]
+        self.assertEqual(a["title"], "UP Ayodhya ECCE Educator Online Form 2026")
+        self.assertEqual(a["last_date"], "2026-12-04")  # DD/MM/YYYY converted, never fabricated
+        self.assertTrue(a["link"].startswith("https://www.sarkariresult.com/"))
+        self.assertEqual(a["source"], sevjobs.SR_NAME)
+        self.assertEqual(sevjobs.parse_sarkariresult(""), [])
+        self.assertEqual(sevjobs.parse_sarkariresult("<p>garbage</p>"), [])
+
+    def test_parse_freejobalert(self):
+        h = open(os.path.join(os.path.dirname(__file__), "freejobalert_sample.html"), encoding="utf-8").read()
+        items = sevjobs.parse_freejobalert(h)
+        self.assertGreaterEqual(len(items), 20)
+        a = items[0]
+        self.assertEqual(a["org"], "UGB")
+        self.assertIn("Concurrent Auditor", a["title"])
+        self.assertEqual(a["last_date"], "2026-12-15")   # DD-MM-YYYY converted
+        self.assertEqual(a["issued"], "2026-11-27")
+        self.assertTrue(a["link"].startswith("https://www.freejobalert.com/articles/"))
+        self.assertEqual(a["source"], sevjobs.FJA_NAME)
+        self.assertEqual(sevjobs.parse_freejobalert(""), [])
 
     def test_parse_garbage_is_empty_not_crash(self):
         self.assertEqual(sevjobs.parse_alljobs("<html><body>no table</body></html>"), [])
@@ -101,7 +150,7 @@ class TestJobsParsing(unittest.TestCase):
             self.assertEqual(len(p["items"]), 2)          # UPSC items served
             self.assertFalse(p["meta"]["stale"])           # one source worked: not stale
             self.assertIn("employment-news", p["meta"]["last_error"])  # but the failure is shown
-            self.assertEqual(len(p["meta"]["sources"]), 2)
+            self.assertEqual(len(p["meta"]["sources"]), 4)
         finally:
             sevjobs._fetch_html = orig
 
@@ -132,8 +181,9 @@ class TestJobsStore(unittest.TestCase):
         m = p["meta"]
         self.assertIn("Employment News", m["source"])
         self.assertIn("UPSC", m["source"])
-        self.assertEqual(len(m["sources"]), 2)
-        self.assertEqual(m["sources"][0]["cadence"], "weekly")
+        self.assertEqual(len(m["sources"]), 4)
+        self.assertEqual(m["sources"][0]["cadence"], "many times daily")  # Sarkari Result first
+        self.assertEqual(m["sources"][2]["cadence"], "weekly")            # Employment News third
         self.assertTrue(m["fetched_at"])
         self.assertFalse(m["stale"])
         self.assertEqual(m["last_error"], "")

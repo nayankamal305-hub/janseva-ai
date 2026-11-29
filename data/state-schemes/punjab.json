@@ -1,0 +1,69 @@
+{
+  "state": "Punjab",
+  "state_slug": "punjab",
+  "verified_on": "2026-11-29",
+  "schemes": [
+    {
+      "slug": "mukh-mantri-sehat-bima-yojana",
+      "name": "Mukh Mantri Sehat Bima Yojana (Ayushman Bharat Punjab)",
+      "benefit": "Cashless health insurance cover per family per year for eligible Punjab households",
+      "link": null,
+      "apply_mode": "offline",
+      "apply_process": "Get the e-card made at the nearest Sewa Kendra with Aadhaar and ration card; beneficiary status can be checked on sha.punjab.gov.in.",
+      "source": "State Health Agency, Punjab (sha.punjab.gov.in)",
+      "state": "Punjab",
+      "category": "health",
+      "priority": 1,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "punjab-old-age-pension",
+      "name": "Old Age Pension Scheme, Punjab",
+      "benefit": "Monthly social security pension for senior citizens of Punjab",
+      "link": "https://www.eservices.punjab.gov.in/",
+      "apply_mode": "online",
+      "source": "eServices Punjab / punjab.gov.in",
+      "state": "Punjab",
+      "category": "pension",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "punjab-post-matric-scholarship",
+      "name": "Punjab Post Matric Scholarship",
+      "benefit": "Post-matric scholarships for SC, OBC, minority and other eligible students studying in Punjab",
+      "link": "https://scholarships.punjab.gov.in/",
+      "apply_mode": "online",
+      "source": "Punjab Scholarship Portal",
+      "state": "Punjab",
+      "category": "scholarship",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "punjab-aashirwad",
+      "name": "Punjab Aashirwad Scheme",
+      "benefit": "Financial assistance for the marriage of daughters from SC, BC and economically weaker families",
+      "link": "https://ashirwad.punjab.gov.in/ashirwad/Public/ApplicantRegistration.aspx",
+      "apply_mode": "online",
+      "source": "Punjab Ashirwad Portal (punjab.gov.in)",
+      "state": "Punjab",
+      "category": "welfare",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "ghar-ghar-rozgar",
+      "name": "Ghar Ghar Rozgar (Punjab Rozgar Portal)",
+      "benefit": "Free job-seeker registration and job matching with employers across Punjab",
+      "link": "https://pgrkam.com/",
+      "apply_mode": "online",
+      "source": "Punjab Rozgar Portal (pgrkam.com)",
+      "state": "Punjab",
+      "category": "employment",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    }
+  ],
+  "excluded": []
+}

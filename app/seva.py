@@ -73,6 +73,36 @@ def seed(db):
     if not db.one("SELECT code FROM seva_states LIMIT 1"):
         for code, name in STATES_SEED:
             db.run("INSERT OR IGNORE INTO seva_states(code,name) VALUES(?,?)", (code, name))
+    seed_state_schemes(db)
+
+
+def seed_state_schemes(db, folder=None):
+    """Idempotent upsert of the curated per-state scheme files (data/state-schemes/*.json).
+    Only verified links ever enter; offline schemes carry apply_mode='offline' + process text."""
+    import glob
+    folder = folder or os.path.join(ROOT, "data", "state-schemes")
+    for path in sorted(glob.glob(os.path.join(folder, "*.json"))):
+        try:
+            payload = json.load(open(path, encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for s in payload.get("schemes", []):
+            slug, name = (s.get("slug") or "").strip()[:60], (s.get("name") or "").strip()[:160]
+            if not slug or not name:
+                continue
+            mode = "offline" if (s.get("apply_mode") == "offline" or not s.get("link")) else "online"
+            row = (
+                name, (s.get("benefit") or "")[:300], (s.get("link") or "")[:300],
+                (s.get("source") or "")[:300], (s.get("state") or payload.get("state", ""))[:60],
+                (s.get("category") or "")[:60], max(0, min(999, int(s.get("priority") or 0))),
+                mode, (s.get("apply_process") or s.get("apply_note") or s.get("process") or "")[:300],
+                (s.get("verified_on") or now()[:10]), slug,
+            )
+            if db.one("SELECT id FROM schemes WHERE slug=?", (slug,)):
+                db.run("UPDATE schemes SET name=?, benefit=?, link=?, source=?, state=?, category=?, priority=?, apply_mode=?, apply_process=?, last_verified=? WHERE slug=?", row)
+            else:
+                db.run("INSERT INTO schemes(slug,name,names,benefit,eligibility,docs,link,source,last_verified,state,category,priority,active,apply_mode,apply_process) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,1,?,?)",
+                       (row[10], row[0], json.dumps({"en": row[0]}), row[1], "[]", "[]", row[2], row[3], row[9], row[4], row[5], row[6], row[7], row[8]))
 
 def _dec(row, *fields):
     if row:

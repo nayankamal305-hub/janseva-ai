@@ -1,0 +1,85 @@
+{
+  "state": "Maharashtra",
+  "curated_on": "2026-11-29",
+  "rule": "Only links verified live on the curated_on date. Unverified portals are excluded, never guessed.",
+  "schemes": [
+    {
+      "slug": "mh-ladki-bahin",
+      "name": "Mukhyamantri Majhi Ladki Bahin Yojana",
+      "benefit": "Rs 1,500/month by DBT to eligible women aged 21-65 (family income under Rs 2.5 lakh/yr, Aadhaar-linked bank account). Application and mandatory e-KYC are done on this portal.",
+      "link": "https://ladakibahin.maharashtra.gov.in/",
+      "source": "Women & Child Development Dept, Govt of Maharashtra",
+      "state": "Maharashtra",
+      "category": "",
+      "priority": 10,
+      "verified": "web_fetch 2026-11-29: official portal rendered with scheme text and eligibility list",
+      "category_note": "No women/welfare category exists in the app yet; left uncategorized so it shows under All. Propose adding a 'welfare' category in the next tested release.",
+      "verified_on": "2026-11-29",
+      "apply_mode": "online"
+    },
+    {
+      "slug": "mh-mahadbt-scholarships",
+      "name": "MahaDBT Scholarships (Post-Matric, Freeship, Rajarshi Shahu)",
+      "benefit": "Tuition/exam fee reimbursement and maintenance scholarships for SC/ST/OBC/minority/disabled students. AY 2026-27 fresh and renewal applications only on MahaDBT 2.0 with a MahaID.",
+      "link": "https://mahadbt2.maharashtra.gov.in/",
+      "source": "MahaDBT (Aaple Sarkar DBT), Govt of Maharashtra",
+      "state": "Maharashtra",
+      "category": "scholarship",
+      "priority": 10,
+      "verified": "web_fetch 2026-11-29: portal live, dashboard shows 163 schemes, notice confirms AY 2026-27 applications only on 2.0",
+      "verified_on": "2026-11-29",
+      "apply_mode": "online"
+    },
+    {
+      "slug": "mh-namo-shetkari",
+      "name": "Namo Shetkari Mahasanman Nidhi (NSMNY)",
+      "benefit": "Rs 6,000/year from Maharashtra on top of PM-KISAN's Rs 6,000. Registration rides on PM-KISAN; this official portal shows beneficiary status, undisbursed-fund error codes and refund tracking.",
+      "link": "https://nsmny.mahait.org/",
+      "source": "Agriculture Dept, Govt of Maharashtra (MahaIT)",
+      "state": "Maharashtra",
+      "category": "agriculture",
+      "priority": 9,
+      "verified": "web_fetch 2026-11-29: official portal live with login, beneficiary status and error-code sections",
+      "verified_on": "2026-11-29",
+      "apply_mode": "online"
+    },
+    {
+      "slug": "mh-farmer-schemes",
+      "name": "Maharashtra Farmer Schemes on MahaDBT (21 schemes)",
+      "benefit": "Orchard planting (Bhausaheb Fundkar), micro-irrigation, farm mechanisation and other state and central farm subsidies. Check eligibility and apply with Farmer ID / MahaID.",
+      "link": "https://mahadbt2.maharashtra.gov.in/farmer",
+      "source": "MahaDBT 2.0, Agriculture Dept, Govt of Maharashtra",
+      "state": "Maharashtra",
+      "category": "agriculture",
+      "priority": 6,
+      "verified": "web_fetch 2026-11-29: farmer group page live with the 21-scheme list",
+      "verified_on": "2026-11-29",
+      "apply_mode": "online"
+    },
+    {
+      "slug": "mh-pension-schemes",
+      "name": "Maharashtra Pension Schemes (Shravanbal, Sanjay Gandhi Niradhar, Vayoshri)",
+      "benefit": "State pensions for senior citizens, destitute and disabled persons. The 3 pension schemes are applied via the department on MahaDBT 2.0 (Pensioners group).",
+      "link": "https://mahadbt2.maharashtra.gov.in/",
+      "source": "MahaDBT 2.0, Govt of Maharashtra",
+      "state": "Maharashtra",
+      "category": "pension",
+      "priority": 5,
+      "verified": "web_fetch 2026-11-29: portal live; pensioners group shows 3 schemes. Separate deep link for the group not published, so the verified homepage is used.",
+      "verified_on": "2026-11-29",
+      "apply_mode": "online"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Mahatma Jyotirao Phule Jan Arogya Yojana (MJPJAY)",
+      "url": "https://jeevandayee.gov.in/",
+      "reason": "Portal failed live verification (CRAWL_UNKNOWN_ERROR) on 2026-11-29, and enrollment is via the hospital Arogya Mitra, not online self-apply. Excluded rather than shipped unverified."
+    },
+    {
+      "name": "Aaple Sarkar services portal",
+      "url": "https://aaplesarkar.mahaonline.gov.in/",
+      "reason": "A general services/grievance portal, not a scheme apply page. Out of scope for scheme cards."
+    }
+  ]
+}

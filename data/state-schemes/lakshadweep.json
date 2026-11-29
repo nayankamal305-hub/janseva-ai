@@ -1,0 +1,92 @@
+{
+  "state": "Lakshadweep",
+  "schemes": [
+    {
+      "slug": "utl-state-pension-scheme",
+      "name": "UTL State Pension Scheme, Lakshadweep",
+      "benefit": "Monthly pension of Rs 1,500 for the elderly, widows, abandoned persons and persons with disabilities (3,481 beneficiaries as of May 2025).",
+      "link": null,
+      "apply_mode": "offline",
+      "process": "Apply through the Department of Social Welfare and Tribal Affairs, Kavaratti (04896-262314) or the Block Development Officer of your island.",
+      "source": "Department of Social Welfare & Tribal Affairs, Lakshadweep (lakshadweep.gov.in)",
+      "state": "Lakshadweep",
+      "category": "pension",
+      "priority": 1,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "marriage-allowance-pwd-lakshadweep",
+      "name": "Marriage Allowance for Persons with Disabilities, Lakshadweep",
+      "benefit": "Financial assistance of Rs 30,000 for marriage-related expenses of PwDs.",
+      "link": null,
+      "apply_mode": "offline",
+      "process": "Apply through the Department of Social Welfare and Tribal Affairs, Kavaratti.",
+      "source": "Department of Social Welfare & Tribal Affairs, Lakshadweep (lakshadweep.gov.in)",
+      "state": "Lakshadweep",
+      "category": "welfare",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "lakshadweep-nsp-scholarships",
+      "name": "Scholarship Schemes for Lakshadweep Students (via NSP)",
+      "benefit": "Scholarships for eligible Lakshadweep students, provided through the National Scholarship Portal.",
+      "link": "https://scholarships.gov.in/",
+      "apply_mode": "online",
+      "source": "Department of Education, Lakshadweep (lakshadweep.gov.in/departments/education)",
+      "state": "Lakshadweep",
+      "category": "scholarship",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "specialized-treatment-assistance-lakshadweep",
+      "name": "Financial Assistance for Specialized Treatment (PwDs), Lakshadweep",
+      "benefit": "Financial support and reimbursement for specialized medical treatment of persons with disabilities.",
+      "link": null,
+      "apply_mode": "offline",
+      "process": "Apply through National Health Mission, Kavaratti / Department of Social Welfare and Tribal Affairs.",
+      "source": "Department of Social Welfare & Tribal Affairs, Lakshadweep (lakshadweep.gov.in)",
+      "state": "Lakshadweep",
+      "category": "health",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "special-jobs-pwd-lakshadweep",
+      "name": "Special Jobs for Persons with Disabilities, Lakshadweep",
+      "benefit": "Contract-based employment support for PwDs under the District Panchayat.",
+      "link": null,
+      "apply_mode": "offline",
+      "process": "Apply through the District Panchayat / Department of Social Welfare and Tribal Affairs, Kavaratti.",
+      "source": "Department of Social Welfare & Tribal Affairs, Lakshadweep (lakshadweep.gov.in)",
+      "state": "Lakshadweep",
+      "category": "employment",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "pmmsy-lakshadweep",
+      "name": "Pradhan Mantri Matsya Sampada Yojana (PMMSY), Lakshadweep",
+      "benefit": "Support for fisheries projects such as deep-sea fishing vessels, cold storage, processing units, fish aggregating devices and a seaweed cluster.",
+      "link": null,
+      "apply_mode": "offline",
+      "process": "Submit a project proposal to the Department of Fisheries, Kavaratti.",
+      "source": "IMPRI policy update on Lakshadweep department-wise schemes 2026 (impriindia.com, Sep 2026), citing UT budget and department records",
+      "state": "Lakshadweep",
+      "category": "agriculture",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "PM Surya Ghar Muft Bijli Yojana (Lakshadweep)",
+      "reason": "Implementation confirmed by IMPRI policy update, but the national portal pmsuryaghar.gov.in failed to load via fetch (timeout), so no verified apply link."
+    },
+    {
+      "name": "25% subsidy notice for 2026-27 (lakshadweep.gov.in)",
+      "reason": "Notice page lists only a title and a PDF file whose purpose is not readable from the page; scheme identity unverified."
+    }
+  ]
+}

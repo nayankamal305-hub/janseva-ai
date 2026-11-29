@@ -1,0 +1,76 @@
+{
+  "state": "Delhi",
+  "state_slug": "delhi",
+  "verified_on": "2026-11-29",
+  "schemes": [
+    {
+      "slug": "delhi-lakshmi-yojana",
+      "name": "Delhi Lakshmi Yojana (Mukhyamantri Mahila Samman)",
+      "benefit": "Monthly financial assistance (Rs 2,500) to eligible women residents of Delhi",
+      "link": "https://msy.delhi.gov.in/",
+      "apply_mode": "online",
+      "source": "Delhi Lakshmi Yojana Portal, Govt of NCT of Delhi (launch announced via nic.gov.in)",
+      "state": "Delhi",
+      "category": "welfare",
+      "priority": 1,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "delhi-old-age-pension",
+      "name": "Old Age Pension Scheme, Delhi",
+      "benefit": "Monthly pension for senior citizens of Delhi",
+      "link": "https://edistrict.delhigovt.nic.in/",
+      "apply_mode": "online",
+      "source": "e-District Delhi",
+      "state": "Delhi",
+      "category": "pension",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "delhi-lakhpati-bitiya",
+      "name": "Delhi Lakhpati Bitiya Scheme",
+      "benefit": "Financial assistance with deposits for girl children born in Delhi (annual family income up to Rs 1.2 lakh), for education and marriage",
+      "link": null,
+      "apply_mode": "offline",
+      "apply_process": "Apply through the girl's school (recognized by Delhi Govt/MCD/NDMC) or the district office of the Women & Child Development Department, Kashmere Gate, Delhi.",
+      "source": "WCD Department, Delhi (wcd.delhi.gov.in)",
+      "state": "Delhi",
+      "category": "education",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "mukhyamantri-vidyarthi-pratibha-yojana",
+      "name": "Mukhyamantri Vidyarthi Pratibha Yojana",
+      "benefit": "Scholarship for meritorious school students of Delhi",
+      "link": "https://edistrict.delhigovt.nic.in/",
+      "apply_mode": "online",
+      "source": "e-District Delhi",
+      "state": "Delhi",
+      "category": "scholarship",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "delhi-arogya-kosh",
+      "name": "Delhi Arogya Kosh",
+      "benefit": "Financial assistance up to Rs 5 lakh for treatment in government hospitals (annual family income up to Rs 3 lakh, Delhi resident 3+ years)",
+      "link": null,
+      "apply_mode": "offline",
+      "apply_process": "Submit the application form in person at the DAK office (S-1, 3rd Floor, School Block, Shakarpur, Delhi-110092) or at the Medical Superintendent's office of the concerned government hospital.",
+      "source": "Directorate General of Health Services, Delhi (dgehs.delhi.gov.in)",
+      "state": "Delhi",
+      "category": "health",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    }
+  ],
+  "excluded": [
+    {
+      "slug": "delhi-rozgar-bazaar",
+      "name": "Delhi Rozgar Bazaar",
+      "reason": "jobs.delhi.gov.in timed out via crawler three times and via cloud browser (upstream timeout) on 2026-11-29; could not be verified to load."
+    }
+  ]
+}

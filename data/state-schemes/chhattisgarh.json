@@ -1,0 +1,62 @@
+{
+  "state": "Chhattisgarh",
+  "state_slug": "chhattisgarh",
+  "verified_on": "2026-11-29",
+  "schemes": [
+    {
+      "slug": "mahtari-vandan-yojana",
+      "name": "Mahtari Vandan Yojana",
+      "benefit": "Monthly financial assistance to eligible married women of Chhattisgarh",
+      "link": "https://mahtarivandan.cgstate.gov.in/",
+      "apply_mode": "online",
+      "source": "Mahtari Vandan Portal, Govt of Chhattisgarh",
+      "state": "Chhattisgarh",
+      "category": "welfare",
+      "priority": 1,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "mukhyamantri-gyan-protsahan-yojana",
+      "name": "Mukhyamantri Gyan Protsahan Yojana",
+      "benefit": "Incentive scholarship for meritorious class 10 and 12 students of Chhattisgarh",
+      "link": "https://schoolscholarship.cg.nic.in/CMGyaanProtsaahanRegistration.aspx",
+      "apply_mode": "online",
+      "source": "Chhattisgarh Chhatravriti Portal (schoolscholarship.cg.nic.in)",
+      "state": "Chhattisgarh",
+      "category": "scholarship",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "mukhyamantri-pension-yojana",
+      "name": "Mukhyamantri Pension Yojana",
+      "benefit": "Monthly pension for elderly, widows, persons with disabilities and other eligible persons",
+      "link": "https://saral.cgstate.gov.in/scheme/social-welfare-department/mukhyamatri-pension-yojana",
+      "apply_mode": "online",
+      "source": "SARAL Portal (cgstate.gov.in)",
+      "state": "Chhattisgarh",
+      "category": "pension",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "ayushman-bharat-chhattisgarh",
+      "name": "Ayushman Bharat - Ayushman Card (Chhattisgarh)",
+      "benefit": "Ayushman card for cashless treatment cover to eligible families",
+      "link": "https://saral.cgstate.gov.in/scheme/health/ayushman-card",
+      "apply_mode": "online",
+      "source": "SARAL Portal (cgstate.gov.in)",
+      "state": "Chhattisgarh",
+      "category": "health",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    }
+  ],
+  "excluded": [
+    {
+      "slug": "rajiv-gandhi-kisan-nyay-yojana",
+      "name": "Rajiv Gandhi Kisan Nyay Yojana",
+      "reason": "Official apply portal https://rgkny.cg.nic.in/homepage (listed on the official kanker.gov.in district page) timed out repeatedly via crawler and via two cloud-browser configs (upstream/tunnel errors) on 2026-11-29; removed under the verified-links-only rule."
+    }
+  ]
+}

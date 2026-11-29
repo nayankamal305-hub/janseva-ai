@@ -1,0 +1,94 @@
+{
+  "state": "Manipur",
+  "state_slug": "manipur",
+  "schemes": [
+    {
+      "slug": "cmht",
+      "name": "Chief Minister-gi Hakshelgi Tengbang (CMHT)",
+      "benefit": "Cashless health cover up to Rs 5 lakh per family per year for poor families (SECC), AAY card holders, widows, persons with disabilities, ASHA/Anganwadi workers and identified groups, plus transport allowance",
+      "link": "https://cmdashboard.mn.gov.in/departments/cm-flagships/chief-minister-hakselgi-tengbang-cmht/",
+      "apply_mode": "offline",
+      "source": "Manipur Citizen - CM Dashboard (Government of Manipur)",
+      "state": "Manipur",
+      "category": "health",
+      "priority": 1,
+      "verified_on": "2026-11-29",
+      "apply_process": "Enrol at CMHT kiosks in district hospitals/CHCs with Aadhaar, ID proof and eligibility proof (AAY card, disability certificate, widow proof or DC certificate); CMHT health card issued on enrolment"
+    },
+    {
+      "slug": "cmst",
+      "name": "Chief Minister-gi Shotharabasingi Tengbang (CMST)",
+      "benefit": "Umbrella welfare scheme for persons with disabilities: student scholarships (Rs 3,000-8,000/yr), caregiver allowance Rs 1,500/month with Rs 2 lakh insurance, free travel card, soft loans and maintenance grant for abandoned elderly",
+      "link": "https://cmdashboard.mn.gov.in/departments/cm-flagships/chief-ministergi-shotharabasingi-tengbang-cmst/",
+      "apply_mode": "offline",
+      "source": "Manipur Citizen - CM Dashboard (Government of Manipur)",
+      "state": "Manipur",
+      "category": "welfare",
+      "priority": 1,
+      "verified_on": "2026-11-29",
+      "apply_process": "Apply through the State Social Welfare Department / District Social Welfare Office against notified beneficiary slots for each sub-scheme"
+    },
+    {
+      "slug": "startup-manipur",
+      "name": "Manipur Start Up Scheme",
+      "benefit": "Financial assistance, incubation and ecosystem support for Manipur-based startups and entrepreneurs",
+      "link": "https://apply.startupmanipur.in/frontend/web/site/register",
+      "apply_mode": "online",
+      "source": "Startup Manipur (Government of Manipur)",
+      "state": "Manipur",
+      "category": "business",
+      "priority": 2,
+      "verified_on": "2026-11-29",
+      "apply_process": "Register and apply online on the Startup Manipur application portal"
+    },
+    {
+      "slug": "mobc-schemes",
+      "name": "MOBC Schemes (OBC/SC/Minorities)",
+      "benefit": "Loans and welfare schemes for OBC, SC and minority communities of Manipur through a single-window online beneficiary selection",
+      "link": "https://mobcmanipur.in/",
+      "apply_mode": "online",
+      "source": "Manipur OBC Economic Development Society / MOBC",
+      "state": "Manipur",
+      "category": "business",
+      "priority": 2,
+      "verified_on": "2026-11-29",
+      "apply_process": "Apply through the single-window online application portal at mobcmanipur.in when applications are invited"
+    },
+    {
+      "slug": "merit-scholarship-x-xii",
+      "name": "Merit Scholarship Scheme for Class X & XII Students",
+      "benefit": "State merit scholarship for students of Class X and XII (2026 notification)",
+      "link": "https://manipureducation.gov.in/merit-scholarship-scheme-for-students-of-class-x-xii-for-the-year-2026/",
+      "apply_mode": "offline",
+      "source": "Department of Education (S), Government of Manipur",
+      "state": "Manipur",
+      "category": "scholarship",
+      "priority": 2,
+      "verified_on": "2026-11-29",
+      "apply_process": "Apply as per the notification and annexures on the Directorate of Education (S) page, routed through schools"
+    },
+    {
+      "slug": "moaps",
+      "name": "Manipur Old Age Pension Scheme (MOAPS)",
+      "benefit": "Monthly old age pension for eligible senior citizens of Manipur",
+      "link": "https://www.socialwelfare.mn.gov.in/en/state-sponsored-schemes/manipur-old-age-pension-scheme/",
+      "apply_mode": "offline",
+      "source": "Directorate of Social Welfare, Government of Manipur",
+      "state": "Manipur",
+      "category": "pension",
+      "priority": 2,
+      "verified_on": "2026-11-29",
+      "apply_process": "Eligible senior citizens apply at their respective District Social Welfare Office (per district administration notices)"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "MyScheme Manipur portal (myschememanipur.mn.gov.in)",
+      "reason": "State scheme aggregator; individual apply links not verified in this pass"
+    },
+    {
+      "name": "CMHT online enrolment",
+      "reason": "No online application route exists; enrolment is through hospital kiosks, so recorded offline"
+    }
+  ]
+}

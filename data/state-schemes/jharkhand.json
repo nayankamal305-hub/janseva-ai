@@ -1,0 +1,66 @@
+{
+  "schemes": [
+    {
+      "slug": "maiya-samman",
+      "name": "Mukhyamantri Maiya Samman Yojana",
+      "benefit": "Rs 1,000 per month to women aged 21-50",
+      "link": "https://mmmsy.jharkhand.gov.in/",
+      "apply_mode": "online",
+      "source": "MMMSY portal, Government of Jharkhand",
+      "state": "Jharkhand",
+      "category": "welfare",
+      "priority": 1,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "e-kalyan-scholarship",
+      "name": "e-Kalyan Scholarships",
+      "benefit": "Post-matric scholarships for SC, ST, BC and minority students",
+      "link": "https://ekalyan.cgg.gov.in/",
+      "apply_mode": "online",
+      "source": "e-Kalyan portal, Jharkhand",
+      "state": "Jharkhand",
+      "category": "scholarship",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "savitribai-phule-kishori-samriddhi",
+      "name": "Savitribai Phule Kishori Samriddhi Yojana",
+      "benefit": "Stipend support for girl students in Classes 8-12",
+      "link": null,
+      "apply_mode": "offline",
+      "source": "Apply through the school; payments tracked on the state's DBT portal",
+      "state": "Jharkhand",
+      "category": "education",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "sarvajan-pension",
+      "name": "Mukhya Mantri Sarvajan Pension Yojana",
+      "benefit": "Monthly pension for the elderly, widows, persons with disability and other vulnerable groups",
+      "link": null,
+      "apply_mode": "offline",
+      "source": "Apply at the Block or Circle office, or the nearest Pragya Kendra",
+      "state": "Jharkhand",
+      "category": "pension",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "birsa-harit-gram",
+      "name": "Birsa Harit Gram Yojana",
+      "benefit": "MGNREGA-linked livelihood assets and horticulture support for small and marginal farmers",
+      "link": null,
+      "apply_mode": "offline",
+      "source": "Apply through the Gram Panchayat",
+      "state": "Jharkhand",
+      "category": "agriculture",
+      "priority": 3,
+      "verified_on": "2026-11-29"
+    }
+  ],
+  "excluded": [],
+  "state": "Jharkhand"
+}

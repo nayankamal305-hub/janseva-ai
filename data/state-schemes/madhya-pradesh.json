@@ -1,0 +1,54 @@
+{
+  "state": "Madhya Pradesh",
+  "curated_on": "2026-11-29",
+  "rule": "Only links verified live on the curated_on date. Unverified portals are excluded, never guessed.",
+  "schemes": [
+    {
+      "slug": "mp-ladli-behna",
+      "name": "Mukhyamantri Ladli Behna Yojana",
+      "benefit": "Monthly DBT assistance to eligible women of MP for health, nutrition and economic self-reliance. 1.31 crore+ applications received on the portal.",
+      "link": "https://cmladlibahna.mp.gov.in/",
+      "source": "Women & Child Development Dept, Govt of Madhya Pradesh",
+      "state": "Madhya Pradesh",
+      "category": "",
+      "priority": 10,
+      "verified": "web_fetch 2026-11-29: official portal live with helpdesk and application stats",
+      "category_note": "Welfare cash transfer - needs the new 'welfare' category.",
+      "verified_on": "2026-11-29",
+      "apply_mode": "online"
+    },
+    {
+      "slug": "mp-state-scholarships",
+      "name": "MP State Scholarship Portal (PMS SC/ST/OBC, Gaon Ki Beti, Pratibha Kiran)",
+      "benefit": "Post-matric scholarships for SC/ST/OBC students and Higher Education Dept schemes like Gaon Ki Beti and Pratibha Kiran. Applications and corrections via the portal and district offices.",
+      "link": "https://hescholarship.mp.gov.in/Index.aspx",
+      "source": "State Scholarship Portal (NIC), Govt of Madhya Pradesh",
+      "state": "Madhya Pradesh",
+      "category": "scholarship",
+      "priority": 10,
+      "verified": "web_fetch 2026-11-29: official NIC portal live with dept contacts",
+      "verified_on": "2026-11-29",
+      "apply_mode": "online"
+    },
+    {
+      "slug": "mp-kisan-portal",
+      "name": "MP Kisan Portal (farmer schemes)",
+      "benefit": "Single window for MP farmer schemes and services (CM helpline, farm department services, welfare schemes).",
+      "link": "https://www.kisan.mp.gov.in/",
+      "source": "Govt of Madhya Pradesh",
+      "state": "Madhya Pradesh",
+      "category": "agriculture",
+      "priority": 7,
+      "verified": "web_fetch 2026-11-29: official farmer portal live",
+      "verified_on": "2026-11-29",
+      "apply_mode": "online"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Mukhyamantri Jan Kalyan (Sambal) and others",
+      "url": "https://www.cmhelpline.mp.gov.in/SchemeDashboard.aspx",
+      "reason": "Not yet individually verified in this batch. Queued."
+    }
+  ]
+}

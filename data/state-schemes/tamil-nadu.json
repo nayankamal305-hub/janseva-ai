@@ -1,0 +1,46 @@
+{
+  "state": "Tamil Nadu",
+  "curated_on": "2026-11-29",
+  "rule": "Only links verified live on the curated_on date. Unverified portals are excluded, never guessed.",
+  "schemes": [
+    {
+      "slug": "tn-magalir-urimai",
+      "name": "Kalaignar Magalir Urimai Thittam (KMUT)",
+      "benefit": "Rs 1,000/month (Rs 12,000/yr) entitlement to eligible women heads of families, recognizing their unpaid work and improving livelihoods.",
+      "link": "https://kmut.tn.gov.in/",
+      "source": "Govt of Tamil Nadu",
+      "state": "Tamil Nadu",
+      "category": "",
+      "priority": 10,
+      "verified": "web_fetch 2026-11-29: official portal live with helpline and scheme purpose",
+      "category_note": "Welfare cash transfer - needs the new 'welfare' category.",
+      "verified_on": "2026-11-29",
+      "apply_mode": "online"
+    },
+    {
+      "slug": "tn-pudhumai-penn",
+      "name": "Pudhumai Penn (Moovalur Ramamirtham Higher Education Assurance)",
+      "benefit": "Rs 1,000/month directly to the bank account of girls from government schools through their UG degree/diploma/ITI, to raise girls' higher-education enrolment.",
+      "link": "https://pudhumaipenn.tn.gov.in/",
+      "source": "Govt of Tamil Nadu",
+      "state": "Tamil Nadu",
+      "category": "scholarship",
+      "priority": 10,
+      "verified": "web_fetch 2026-11-29: official portal live with scheme details",
+      "verified_on": "2026-11-29",
+      "apply_mode": "online"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Naan Mudhalvan (skill development)",
+      "url": "https://www.naanmudhalvan.tn.gov.in/",
+      "reason": "Official skill portal but failed live fetch (CRAWL_LIVECRAWL_TIMEOUT) on 2026-11-29. Queued for cloud-browser verification."
+    },
+    {
+      "name": "TN e-Sevai certificates/services",
+      "url": "https://www.tnesevai.tn.gov.in/",
+      "reason": "Services portal, not a scheme. Out of scope."
+    }
+  ]
+}

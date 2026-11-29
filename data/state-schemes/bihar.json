@@ -1,0 +1,71 @@
+{
+  "state": "Bihar",
+  "curated_on": "2026-11-29",
+  "rule": "Only links verified live on the curated_on date. Unverified portals are excluded, never guessed.",
+  "schemes": [
+    {
+      "slug": "br-mahila-rojgar",
+      "name": "Mukhyamantri Mahila Rojgar Yojana (MMRY)",
+      "benefit": "Rs 10,000 first installment to one woman per family to start her chosen work; up to Rs 2 lakh more after assessment. Rural families via JEEViKA (BRLPS); urban via Urban Development Dept.",
+      "link": "https://mmry.brlps.in/",
+      "source": "Rural Development Dept / JEEViKA (BRLPS), Govt of Bihar",
+      "state": "Bihar",
+      "category": "employment",
+      "priority": 10,
+      "verified": "web_fetch 2026-11-29: official portal live with scheme details",
+      "verified_on": "2026-11-29",
+      "apply_mode": "online"
+    },
+    {
+      "slug": "br-medhasoft",
+      "name": "Mukhyamantri Kanya Utthan + Balak/Balika Protsahan (Medhasoft)",
+      "benefit": "Incentive scholarships for 10th-pass and 12th-pass students (Rs 10,000-25,000 class), including Kanya Utthan for graduate girls. 2026 registrations open on the Medhasoft portal.",
+      "link": "https://medhasoft.bihar.gov.in/",
+      "source": "Education Dept, Govt of Bihar",
+      "state": "Bihar",
+      "category": "scholarship",
+      "priority": 10,
+      "verified": "web_fetch 2026-11-29: portal live, Year 2026 registrations shown open for all three schemes",
+      "verified_on": "2026-11-29",
+      "apply_mode": "online"
+    },
+    {
+      "slug": "br-post-matric-scholarship",
+      "name": "Bihar Post Matric Scholarship (BC/EBC)",
+      "benefit": "Post-matric scholarship for BC/EBC students. AY 2026-27 applications were open 15.07.2026-30.09.2026 with a correction window in Nov 2026; Aadhaar DBT seeding is mandatory to finalize.",
+      "link": "https://pmsonline.bihar.gov.in/pms/pms_online/",
+      "source": "BC & EBC Welfare Dept, Govt of Bihar",
+      "state": "Bihar",
+      "category": "scholarship",
+      "priority": 9,
+      "verified": "web_fetch 2026-11-29: official portal live with 2026-27 registration notice",
+      "verified_on": "2026-11-29",
+      "apply_mode": "online"
+    },
+    {
+      "slug": "br-dbt-scheme-list",
+      "name": "Bihar DBT Mission - Registered Schemes List",
+      "benefit": "Official registry of all DBT schemes running in Bihar with department and DBT code - the reliable way to find the right department portal for any Bihar scheme.",
+      "link": "https://dbt.bihar.gov.in/wp/SchemeList.aspx",
+      "source": "Bihar DBT Mission, Govt of Bihar",
+      "state": "Bihar",
+      "category": "",
+      "priority": 4,
+      "verified": "web_fetch 2026-11-29: official scheme registry page live",
+      "verified_on": "2026-11-29",
+      "apply_mode": "online"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Bihar Social Security Pensions (SSPMIS: old age, widow, disability)",
+      "url": "https://sspmis.bihar.gov.in/",
+      "reason": "Official pension portal but failed live fetch (CRAWL_UNKNOWN_ERROR) on 2026-11-29. Queued for cloud-browser verification."
+    },
+    {
+      "name": "Bihar Student Credit Card (7 Nishchay)",
+      "url": "https://www.7nishchay-yuvaupmission.bihar.gov.in/",
+      "reason": "Not verified in this batch run. Queued for verification."
+    }
+  ]
+}

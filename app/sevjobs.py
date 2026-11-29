@@ -27,6 +27,10 @@ SOURCE_NAME = "Employment News (employmentnews.gov.in), Govt of India"
 SOURCE_URL = os.environ.get("SEVA_JOBS_URL", "https://employmentnews.gov.in/NewEmp/AllJobs.aspx?k=All")
 SOURCE_SITE = "https://employmentnews.gov.in"
 UPSC_NAME = "UPSC What's New (upsc.gov.in), Govt of India"
+SR_NAME = "Sarkari Result (sarkariresult.com)"
+SR_URL = "https://www.sarkariresult.com/latestjob/"
+FJA_NAME = "FreeJobAlert (freejobalert.com)"
+FJA_URL = "https://www.freejobalert.com/latest-notifications/"
 UPSC_URL = os.environ.get("SEVA_JOBS_UPSC_URL", "https://upsc.gov.in/whats-new")
 UPSC_SITE = "https://upsc.gov.in"
 REFRESH_HOURS = int(os.environ.get("SEVA_JOBS_REFRESH_HOURS", "12"))
@@ -214,7 +218,132 @@ def parse_upsc_whatsnew(html_text):
     return items[:25]
 
 
+def parse_sarkariresult(html_text):
+    """Sarkari Result latest-jobs list: <ul class="sarkari-quick-list"> right after the
+    'All Latest Jobs' heading; each item is '<a>Title | Last Date : DD/MM/YYYY</a>'.
+    Facts-only: title, last date, link-out to their detail page. Dates are as printed."""
+    h = html_text or ""
+    i = h.find("All Latest Jobs")
+    if i < 0:
+        return []
+    j = h.find('<ul class="sarkari-quick-list">', i)
+    if j < 0:
+        return []
+    k = h.find("</ul>", j)
+    if k < 0:
+        return []
+    p = _LinkParser()
+    try:
+        p.feed(h[j:k])
+    except Exception:
+        pass
+    items, seen = [], set()
+    for href, text in p.links:
+        if not href or len(text) < 8 or "sarkariresult.com" not in href:
+            continue
+        title, last = text, ""
+        m = re.match(r"^(.*?)\s*[|]\s*Last Date\s*:\s*(\d{2}/\d{2}/\d{4})\s*$", text)
+        if m:
+            title, last = m.group(1).strip(), _iso(m.group(2))
+        uid = hashlib.sha1(("sr|" + href).encode("utf-8")).hexdigest()[:16]
+        if uid in seen:
+            continue
+        seen.add(uid)
+        items.append({
+            "uid": uid,
+            "title": title[:200],
+            "org": "Sarkari Result listing",
+            "state": _tag_state(title),
+            "kind": "Recruitment",
+            "last_date": last,
+            "issued": "",
+            "link": href,
+            "source": SR_NAME,
+            "source_url": SR_URL,
+        })
+    return items[:60]
+
+
+class _FJARowParser(html.parser.HTMLParser):
+    """Collects FreeJobAlert latest-notifications rows: tr.lattrbord with td classes
+    latcpb(post date), latcr(board), latceb(post), latcqb(qualification), latcab(advt),
+    latclb(last date), latcmb(details link)."""
+
+    CELL = {"latcpb": "posted", "latcr": "board", "latceb": "post", "latclb": "last"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.rows = []
+        self._in_row = False
+        self._row = None
+        self._cell = None
+        self._buf = None
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        cls = a.get("class", "")
+        if tag == "tr" and "lattrbord" in cls:
+            self._in_row, self._row = True, {}
+        elif tag == "td" and self._in_row:
+            for c, key in self.CELL.items():
+                if c in cls:
+                    self._cell, self._buf = key, []
+            if "latcmb" in cls:
+                self._cell, self._buf = "more", []
+        elif tag == "a" and self._in_row and self._cell == "more":
+            if a.get("href"):
+                self._row["link"] = a["href"].strip()
+
+    def handle_data(self, data):
+        if self._buf is not None:
+            self._buf.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "td" and self._cell:
+            self._row[self._cell] = " ".join("".join(self._buf).split())
+            self._cell = None
+            self._buf = None
+        elif tag == "tr" and self._in_row:
+            if self._row.get("post"):
+                self.rows.append(self._row)
+            self._in_row, self._row = False, None
+
+
+def parse_freejobalert(html_text):
+    """FreeJobAlert latest-notifications tables. Facts-only: board, post, dates, advt no,
+    link-out to their details page. Dates printed day-first (posted DD/MM/YYYY, last DD-MM-YYYY)."""
+    p = _FJARowParser()
+    try:
+        p.feed(html_text or "")
+    except Exception:
+        pass
+    items, seen = [], set()
+    for r in p.rows:
+        post, board = r.get("post", ""), r.get("board", "")
+        if not post:
+            continue
+        uid = hashlib.sha1(("fja|" + (r.get("link") or board + "|" + post)).encode("utf-8")).hexdigest()[:16]
+        if uid in seen:
+            continue
+        seen.add(uid)
+        items.append({
+            "uid": uid,
+            "title": post[:200],
+            "org": (board or "FreeJobAlert listing")[:200],
+            "state": _tag_state(board + " " + post),
+            "kind": "Recruitment",
+            "last_date": _iso((r.get("last") or "").replace("-", "/")),
+            "issued": _iso((r.get("posted") or "").replace("-", "/")),
+            "link": r.get("link", FJA_URL),
+            "source": FJA_NAME,
+            "source_url": FJA_URL,
+        })
+    return items[:60]
+
+
 SOURCES = [
+    {"key": "sarkariresult", "name": SR_NAME, "url": SR_URL, "cadence": "many times daily", "parse": parse_sarkariresult},
+    {"key": "freejobalert", "name": FJA_NAME, "url": FJA_URL, "cadence": "many times daily", "parse": parse_freejobalert},
     {"key": "employment-news", "name": SOURCE_NAME, "url": SOURCE_URL, "cadence": "weekly", "parse": parse_alljobs},
     {"key": "upsc", "name": UPSC_NAME, "url": UPSC_URL, "cadence": "most weekdays", "parse": parse_upsc_whatsnew},
 ]

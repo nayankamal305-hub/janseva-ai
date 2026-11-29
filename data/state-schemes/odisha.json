@@ -1,0 +1,83 @@
+{
+  "schemes": [
+    {
+      "slug": "subhadra-yojana",
+      "name": "Subhadra Yojana",
+      "benefit": "Rs 50,000 over five years (Rs 10,000 per year) to women aged 21-60",
+      "link": "https://subhadra.odisha.gov.in/",
+      "apply_mode": "online",
+      "source": "Subhadra portal",
+      "state": "Odisha",
+      "category": "welfare",
+      "priority": 1,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "cm-kisan",
+      "name": "CM Kisan Yojana",
+      "benefit": "State assistance for small, marginal and landless farm households; with PM-KISAN, up to Rs 10,000 per year",
+      "link": "https://cmkisan.odisha.gov.in/",
+      "apply_mode": "online",
+      "source": "CM Kisan portal, Dept of Agriculture and Farmers' Empowerment",
+      "state": "Odisha",
+      "category": "agriculture",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "madhu-babu-pension",
+      "name": "Madhu Babu Pension Yojana",
+      "benefit": "Monthly pension for the elderly, widows and persons with disabilities",
+      "link": "https://ssepd.gov.in/",
+      "apply_mode": "online",
+      "source": "SSEPD Odisha portal",
+      "state": "Odisha",
+      "category": "pension",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "odisha-state-scholarships",
+      "name": "Odisha State Scholarship Portal Schemes",
+      "benefit": "Post-matric and merit scholarships for students",
+      "link": "https://scholarship.odisha.gov.in/",
+      "apply_mode": "online",
+      "source": "Odisha State Scholarship Portal",
+      "state": "Odisha",
+      "category": "scholarship",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "gopabandhu-jana-arogya",
+      "name": "Gopabandhu Jana Arogya Yojana (GJAY)",
+      "benefit": "Cashless health cover at empanelled hospitals",
+      "link": "https://gjay.odisha.gov.in/",
+      "apply_mode": "offline",
+      "source": "Card is linked to the NFSA/SFSS ration card; avail treatment at an empanelled hospital",
+      "state": "Odisha",
+      "category": "health",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "mission-shakti-loan",
+      "name": "Mission Shakti Interest-Free Loan",
+      "benefit": "Interest-free loans up to Rs 10 lakh for women's self-help groups",
+      "link": null,
+      "apply_mode": "offline",
+      "source": "Through the SHG's bank, facilitated by Mission Shakti",
+      "state": "Odisha",
+      "category": "business",
+      "priority": 3,
+      "verified_on": "2026-11-29"
+    }
+  ],
+  "excluded": [
+    {
+      "item": "KALIA scheme",
+      "reason": "superseded by CM Kisan Yojana for new payments"
+    }
+  ],
+  "state": "Odisha"
+}

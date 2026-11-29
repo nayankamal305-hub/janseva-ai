@@ -1,0 +1,38 @@
+{
+  "state": "Uttar Pradesh",
+  "curated_on": "2026-11-29",
+  "rule": "Only links verified live on the curated_on date. Unverified portals are excluded, never guessed.",
+  "schemes": [
+    {
+      "slug": "up-kanya-sumangala",
+      "name": "Mukhyamantri Kanya Sumangala Yojana",
+      "benefit": "Conditional cash transfer for girl children in 6 stages (Rs 2,000-7,000 each): birth, immunization, class 1/6/9 admission, and graduation admission. Family income up to Rs 3 lakh, max 2 girls per family.",
+      "link": "https://mksy.up.gov.in/",
+      "source": "Dept of Women & Child Development, Govt of Uttar Pradesh",
+      "state": "Uttar Pradesh",
+      "category": "",
+      "priority": 10,
+      "verified": "web_fetch 2026-11-29: official portal live with full scheme text, stages and eligibility",
+      "category_note": "Welfare cash transfer - fits no current category; needs the new 'welfare' category.",
+      "verified_on": "2026-11-29",
+      "apply_mode": "online"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "UP Scholarship (Post-Matric, Dashmottar)",
+      "url": "https://scholarship.up.gov.in/",
+      "reason": "Official portal but blocks automated fetches (CRAWL_TIMEOUT x2 on 2026-11-29). Queued for cloud-browser verification."
+    },
+    {
+      "name": "UP Pensions (old age, widow, divyang)",
+      "url": "https://sspy-up.gov.in/",
+      "reason": "Official SSPY portal but blocks automated fetches (CRAWL_TIMEOUT x2 on 2026-11-29). Queued for cloud-browser verification."
+    },
+    {
+      "name": "Mukhyamantri Yuva Swarozgar Yojana",
+      "url": "https://www.diupmsme.upsdc.gov.in/",
+      "reason": "Apply portal per MSME dept PDF (msme1connect.up.gov.in) but blocks automated fetches (CRAWL_UNKNOWN_ERROR). Queued for cloud-browser verification."
+    }
+  ]
+}

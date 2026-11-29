@@ -1,0 +1,94 @@
+{
+  "state": "Tripura",
+  "state_slug": "tripura",
+  "schemes": [
+    {
+      "slug": "myyy",
+      "name": "Mukhyamantri Yuba Yogayog Yojana (MYYY)",
+      "benefit": "Financial assistance for purchase of a mobile phone for final-year undergraduate students of government colleges/institutes/universities in Tripura",
+      "link": "https://scholarships.gov.in/",
+      "apply_mode": "online",
+      "source": "Tripura State Portal + scheme FAQ on National Scholarship Portal",
+      "state": "Tripura",
+      "category": "education",
+      "priority": 1,
+      "verified_on": "2026-11-29",
+      "apply_process": "Apply online on the National Scholarship Portal (scholarships.gov.in) during the notified window; upload GST-enabled mobile purchase invoice counter-signed by college authority, photo, previous mark sheet and bank details"
+    },
+    {
+      "slug": "mkay",
+      "name": "Mukhyamantri Konya Atmonirbhor Yojana (MKAY)",
+      "benefit": "One Scooty (with insurance and registration) to each of 140 meritorious female students per year (100 TBSE + 40 CBSE passed, minimum 80% in HS, family income up to Rs 8 lakh) studying in government degree colleges",
+      "link": "https://www.highereducation.tripura.gov.in/DHE/notification-regarding-mukhyamantri-konya-atmonirbhor-yojana-mkay-scheme",
+      "apply_mode": "online",
+      "source": "Directorate of Higher Education, Government of Tripura",
+      "state": "Tripura",
+      "category": "scholarship",
+      "priority": 1,
+      "verified_on": "2026-11-29",
+      "apply_process": "Apply online on the Beneficiary Management System (BMS) Portal after the Directorate publishes its notice; college verifies first, department verifies at state level (offline mode until BMS is functional)"
+    },
+    {
+      "slug": "social-pension-tripura",
+      "name": "Social Pension Schemes (incl. Mukhyamantri Samajik Sahayata Prakalpa)",
+      "benefit": "Monthly social security pension to elderly, widows, persons with disabilities and other eligible vulnerable groups",
+      "link": "https://cmhelpline.tripura.gov.in/schemes.aspx",
+      "apply_mode": "offline",
+      "source": "CM Helpline, Government of Tripura (Scheme Guideline of Social Pension)",
+      "state": "Tripura",
+      "category": "pension",
+      "priority": 1,
+      "verified_on": "2026-11-29",
+      "apply_process": "Apply through the District Social Welfare & Social Education office with age/BPL and other eligibility documents"
+    },
+    {
+      "slug": "mkby",
+      "name": "Mukhyamantri Konya Bibaho Yojana (MKBY)",
+      "benefit": "Rs 50,000 one-time marriage assistance per eligible girl (up to 2 girls) of Antyodaya families",
+      "link": "https://socialwelfare.tripura.gov.in/sites/default/files/Gezette_Notification_with_Scheme_Details_Mukhyamantri_Konya_Bibaho_Yojana_MKBY.pdf",
+      "apply_mode": "offline",
+      "source": "Social Welfare & Social Education Department, Government of Tripura (Gazette notification 2025)",
+      "state": "Tripura",
+      "category": "welfare",
+      "priority": 2,
+      "verified_on": "2026-11-29",
+      "apply_process": "Apply to the Sub-Divisional Magistrate (SDM), who confirms the marriage before assistance is released"
+    },
+    {
+      "slug": "mmmby",
+      "name": "Mukhya Mantri Matsya Bikas Yojana (MMMBY)",
+      "benefit": "State assistance for fisheries development and livelihood support to fish farmers",
+      "link": "https://cmhelpline.tripura.gov.in/schemes.aspx",
+      "apply_mode": "offline",
+      "source": "CM Helpline, Government of Tripura",
+      "state": "Tripura",
+      "category": "agriculture",
+      "priority": 2,
+      "verified_on": "2026-11-29",
+      "apply_process": "Apply through the Fisheries Department / district fisheries offices as per scheme notification"
+    },
+    {
+      "slug": "shraddhanjali",
+      "name": "Mukhyamantri Antyodaya Shraddhanjali Yojana",
+      "benefit": "One-time assistance of Rs 10,000 to Antyodaya (poorest) families for last rites of a deceased family member",
+      "link": "https://northtripura.nic.in/social-welfare-social-education/",
+      "apply_mode": "offline",
+      "source": "District North Tripura (nic.in) - Social Welfare & Social Education",
+      "state": "Tripura",
+      "category": "welfare",
+      "priority": 3,
+      "verified_on": "2026-11-29",
+      "apply_process": "Apply through the District Social Welfare & Social Education office"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "MYYY employment-guarantee interpretation",
+      "reason": "Verified scheme FAQ shows MYYY is a mobile-phone assistance scheme for final-year UG students via NSP, not an employment guarantee"
+    },
+    {
+      "name": "UNNOTI unified services portal (unnoti-home.vaf.ai)",
+      "reason": "Domain is not a .gov.in address and official ownership could not be verified in this pass; not used as an apply link"
+    }
+  ]
+}

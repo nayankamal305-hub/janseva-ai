@@ -1,0 +1,75 @@
+{
+  "state": "Himachal Pradesh",
+  "state_slug": "himachal-pradesh",
+  "verified_on": "2026-11-29",
+  "schemes": [
+    {
+      "slug": "mukhya-mantri-shahari-rojgar-yojana",
+      "name": "Mukhya Mantri Shahari Rojgar Yojana",
+      "benefit": "Subsidy-linked bank loans for urban unemployed bonafide Himachali youth to start self-employment",
+      "link": "https://mmsy.hp.gov.in/",
+      "apply_mode": "online",
+      "source": "MMSY Portal, Urban Development Department, HP",
+      "state": "Himachal Pradesh",
+      "category": "employment",
+      "priority": 1,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "himcare-yojana",
+      "name": "HIMCARE Yojana",
+      "benefit": "Cashless treatment cover for families not covered under Ayushman Bharat, on a small premium",
+      "link": "https://hpsbys.in/",
+      "apply_mode": "online",
+      "source": "HP Swasthya Bima Yojana Society (hpsbys.in)",
+      "state": "Himachal Pradesh",
+      "category": "health",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "hp-social-security-pension",
+      "name": "HP Social Security Pension",
+      "benefit": "Monthly social security pension for elderly, widows, persons with disabilities and other eligible persons",
+      "link": "https://himparivar.hp.gov.in/ekalyan",
+      "apply_mode": "online",
+      "source": "Him Parivar / eSOMSA (Empowerment of SC, OBC, Minorities & Specially Abled Dept, HP)",
+      "state": "Himachal Pradesh",
+      "category": "pension",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "mukhyamantri-sukh-ashray-yojana",
+      "name": "Mukhyamantri Sukh Ashray Yojana",
+      "benefit": "Comprehensive state care for orphans and destitute children ('children of the state'), including education, accommodation and financial support",
+      "link": null,
+      "apply_mode": "offline",
+      "apply_process": "Beneficiaries are identified through the Child Welfare Committee / District Child Protection Unit; cases are processed via the district WCD office.",
+      "source": "Women & Child Development Department, HP (wcd.hp.gov.in)",
+      "state": "Himachal Pradesh",
+      "category": "welfare",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "hp-horticulture-schemes-eudyan",
+      "name": "Horticulture Development Schemes (eUdyan Portal)",
+      "benefit": "Subsidies and support for horticulture growers (polyhouse, planting material, pack houses and related components)",
+      "link": "https://eudyan.hp.gov.in/",
+      "apply_mode": "online",
+      "source": "Department of Horticulture, HP (eUdyan IHSMS)",
+      "state": "Himachal Pradesh",
+      "category": "agriculture",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    }
+  ],
+  "excluded": [
+    {
+      "slug": "hp-epass-scholarships",
+      "name": "HP ePASS Scholarships (Kalpana Chawla etc.)",
+      "reason": "hpepass.cgg.gov.in timed out on repeated crawler attempts, and the cgg.gov.in domain could not be confirmed as Himachal Pradesh's official scholarship portal (domain belongs to a different state's infrastructure on its face); left out unverified."
+    }
+  ]
+}

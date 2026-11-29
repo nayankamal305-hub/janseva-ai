@@ -1,0 +1,89 @@
+{
+  "state": "Andaman and Nicobar Islands",
+  "schemes": [
+    {
+      "slug": "dulari-scheme-andaman",
+      "name": "Dulari Scheme, Andaman and Nicobar Islands",
+      "benefit": "Girl-child welfare scheme run by the Health Services; registration and application available online.",
+      "link": "https://eservices.andamannicobar.gov.in/",
+      "apply_mode": "online",
+      "source": "eServices Andaman and Nicobar Islands (ServicePlus portal, eservices.andamannicobar.gov.in)",
+      "state": "Andaman and Nicobar Islands",
+      "category": "welfare",
+      "priority": 1,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "mainland-higher-education-scholarship-andaman",
+      "name": "Scholarship to Students Pursuing Higher Education in Mainland (Mess Bill Reimbursement)",
+      "benefit": "Mess bill reimbursement scholarship for A&N island students pursuing higher education on the mainland.",
+      "link": "https://eservices.andamannicobar.gov.in/",
+      "apply_mode": "online",
+      "source": "eServices Andaman and Nicobar Islands (ServicePlus portal)",
+      "state": "Andaman and Nicobar Islands",
+      "category": "scholarship",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "hostel-stipend-andaman",
+      "name": "Hostel Stipend for College Students of Andaman and Nicobar Islands",
+      "benefit": "Stipend for college students staying in hostels.",
+      "link": "https://eservices.andamannicobar.gov.in/",
+      "apply_mode": "online",
+      "source": "eServices Andaman and Nicobar Islands (ServicePlus portal)",
+      "state": "Andaman and Nicobar Islands",
+      "category": "education",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "mechanized-boat-subsidy-andaman",
+      "name": "Subsidy for Construction or Purchase of New Mechanized/Motorized Boats",
+      "benefit": "Subsidy to fishermen for construction or purchase of new mechanized or motorized boats.",
+      "link": "https://eservices.andamannicobar.gov.in/",
+      "apply_mode": "online",
+      "source": "eServices Andaman and Nicobar Islands (ServicePlus portal), Fisheries Department",
+      "state": "Andaman and Nicobar Islands",
+      "category": "agriculture",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "nsap-pension-andaman",
+      "name": "National Social Assistance Programme Pensions (Andaman and Nicobar)",
+      "benefit": "Old age, widow and disability pensions for eligible residents.",
+      "link": null,
+      "apply_mode": "offline",
+      "process": "Apply through the Directorate of Social Welfare, Goalghar, Port Blair (03192-233356) or the CDPO office of your area; NSAP guidelines published by the Directorate.",
+      "source": "Directorate of Social Welfare, A&N (andssw1.and.nic.in/socialwelfare)",
+      "state": "Andaman and Nicobar Islands",
+      "category": "pension",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "vb-gramg-andaman",
+      "name": "Viksit Bharat - Guarantee for Rozgar and Ajeevika Mission (Gramin), A&N",
+      "benefit": "Statutory rural employment guarantee (VB-G RAM G Act, 2025; successor to MGNREGA).",
+      "link": null,
+      "apply_mode": "offline",
+      "process": "Register for a job card and demand work through your Gram Panchayat.",
+      "source": "District North and Middle Andaman schemes page (northmiddle.andaman.nic.in/schemes)",
+      "state": "Andaman and Nicobar Islands",
+      "category": "employment",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Pre-Matric / Post-Matric Scholarship for OBC and EBC students (A&N)",
+      "reason": "Applications invited per Directorate of Social Welfare notice for 2026-27, but no verified apply page found; ST students are covered via NSP instead."
+    },
+    {
+      "name": "PMEGP",
+      "reason": "Listed on the district schemes page, but the KVIC online application portal failed to load via fetch, so no verified apply link."
+    }
+  ]
+}

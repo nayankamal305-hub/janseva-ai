@@ -1,0 +1,81 @@
+{
+  "state": "Meghalaya",
+  "state_slug": "meghalaya",
+  "schemes": [
+    {
+      "slug": "cm-elevate",
+      "name": "CM-ELEVATE",
+      "benefit": "Credit-linked subsidy of 35% to 75% of project cost for entrepreneurs across sectors (agri, tourism, cinema, wellness, any business venture); targets 20,000 entrepreneurs in 5 years",
+      "link": "https://meghalayaone.gov.in/",
+      "apply_mode": "online",
+      "source": "PRIME Meghalaya / MeghalayaOne (Government of Meghalaya)",
+      "state": "Meghalaya",
+      "category": "business",
+      "priority": 1,
+      "verified_on": "2026-11-29",
+      "apply_process": "Applications processed through MeghalayaOne, the state's unified e-services portal (per PRIME Meghalaya CM-ELEVATE page)"
+    },
+    {
+      "slug": "mhis",
+      "name": "Megha Health Insurance Scheme (MHIS, AB-PMJAY + UHIS)",
+      "benefit": "Health insurance cover up to Rs 5,30,000 per family per year on floater basis; free enrolment, no age or family-size limit",
+      "link": "https://mhis.org.in/",
+      "apply_mode": "offline",
+      "source": "Megha Health Insurance Scheme (Government of Meghalaya)",
+      "state": "Meghalaya",
+      "category": "health",
+      "priority": 1,
+      "verified_on": "2026-11-29",
+      "apply_process": "Walk into any district kiosk or empanelled hospital registration centre with a government photo ID; individual MHIS/PMJAY e-card issued on registration"
+    },
+    {
+      "slug": "focus-plus",
+      "name": "FOCUS / FOCUS+ (Farmers' Collectivization for Upscaling Production and Marketing Systems)",
+      "benefit": "Rs 5,000 per household direct cash benefit (FOCUS+) plus Rs 5,000 to producer group accounts (FOCUS) to boost agri value-chain activities",
+      "link": "https://meghalaya.gov.in/sites/default/files/press_release/CMO_136.pdf",
+      "apply_mode": "offline",
+      "source": "Government of Meghalaya - CMO press release",
+      "state": "Meghalaya",
+      "category": "agriculture",
+      "priority": 2,
+      "verified_on": "2026-11-29",
+      "apply_process": "Register under a producer group/collective in your village to receive the FOCUS+ card and benefit; facilitated by MBMA/district teams"
+    },
+    {
+      "slug": "cmss",
+      "name": "Chief Minister Scholarship Scheme (CMSS)",
+      "benefit": "Fixed scholarship of Rs 6,000 per year to every eligible Meghalaya-domiciled student in a full-time course from Class XI to PhD, with no income ceiling; stackable with NSP scholarships",
+      "link": "https://meghalayaone.gov.in/",
+      "apply_mode": "online",
+      "source": "Meghalaya Government Portal (Education Department advertisement, 2026-27)",
+      "state": "Meghalaya",
+      "category": "scholarship",
+      "priority": 1,
+      "verified_on": "2026-11-29",
+      "apply_process": "Apply free of cost on the Meghalaya One Portal (meghalayaone.gov.in); official 2026-27 advertisement at meghalaya.gov.in/node/51994 (fresh and renewal)"
+    },
+    {
+      "slug": "nsap-meghalaya",
+      "name": "National Social Assistance Programme (NSAP) - Meghalaya",
+      "benefit": "Monthly pension for BPL elderly (IGNOAPS), widows (IGNWPS) and persons with severe disabilities (IGNDPS), plus Rs 20,000 one-time National Family Benefit on death of breadwinner",
+      "link": "https://meghalaya.gov.in/schemes/content/37326",
+      "apply_mode": "offline",
+      "source": "Meghalaya Government Portal - Community & Rural Development Department",
+      "state": "Meghalaya",
+      "category": "pension",
+      "priority": 2,
+      "verified_on": "2026-11-29",
+      "apply_process": "Apply through the Block Development Office / District C&RD or Social Welfare authorities with BPL and age proof"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Meghalaya Farmer Portal (megfarmer.gov.in)",
+      "reason": "Portal loads but only shows a language-selection splash in this pass; scheme-level apply link not verified"
+    },
+    {
+      "name": "MHIS online self-registration",
+      "reason": "FAQ specifies walk-in registration at kiosks/hospital centres; no verified public online apply link, so recorded offline"
+    }
+  ]
+}

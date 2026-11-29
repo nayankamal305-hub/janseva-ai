@@ -1,0 +1,75 @@
+{
+  "schemes": [
+    {
+      "slug": "annadata-sukhibhava",
+      "name": "Annadata Sukhibhava - PM KISAN",
+      "benefit": "Rs 20,000 per year to eligible farmers, including the Rs 6,000 central PM-KISAN share",
+      "link": "http://annadathasukhibhava.ap.gov.in/",
+      "apply_mode": "online",
+      "source": "Annadata Sukhibhava portal (registration routed via village/ward secretariat or Rythu Bharosa Kendram)",
+      "state": "Andhra Pradesh",
+      "category": "agriculture",
+      "priority": 1,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "ntr-bharosa-pension",
+      "name": "NTR Bharosa Pension",
+      "benefit": "Monthly pension of Rs 4,000 for old-age and widow pensioners and Rs 6,000 for persons with disability",
+      "link": "https://sspensions.ap.gov.in/",
+      "apply_mode": "online",
+      "source": "NTR Bharosa (SS Pensions) portal",
+      "state": "Andhra Pradesh",
+      "category": "pension",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "thalliki-vandanam",
+      "name": "Thalliki Vandanam",
+      "benefit": "Rs 15,000 per year per child to mothers of students from Class 1 to Intermediate",
+      "link": null,
+      "apply_mode": "offline",
+      "source": "Enrolment flows through the child's school admission records; contact the school or village/ward secretariat",
+      "state": "Andhra Pradesh",
+      "category": "education",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "ntr-vaidya-seva",
+      "name": "Dr. NTR Vaidya Seva (Universal Health Coverage)",
+      "benefit": "Cashless treatment cover of up to Rs 25 lakh per family",
+      "link": null,
+      "apply_mode": "offline",
+      "source": "Enrol and get treated through a network hospital",
+      "state": "Andhra Pradesh",
+      "category": "health",
+      "priority": 2,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "deepam-2",
+      "name": "Deepam 2.0",
+      "benefit": "Three free LPG cylinders per year to eligible households",
+      "link": null,
+      "apply_mode": "offline",
+      "source": "Book through your LPG distributor",
+      "state": "Andhra Pradesh",
+      "category": "welfare",
+      "priority": 3,
+      "verified_on": "2026-11-29"
+    }
+  ],
+  "excluded": [
+    {
+      "item": "ntrvaidyaseva.ap.gov.in",
+      "reason": "failed to load for crawler (CRAWL_UNKNOWN_ERROR) on two attempts; NTR Vaidya Seva kept offline with no link"
+    },
+    {
+      "item": "Aadabidda Nidhi and Rs 3,000 unemployment allowance",
+      "reason": "manifesto promises not yet launched as of Oct 2026 reporting; no official application exists"
+    }
+  ],
+  "state": "Andhra"
+}

@@ -1,0 +1,53 @@
+{
+  "state": "Rajasthan",
+  "curated_on": "2026-11-29",
+  "rule": "Only links verified live on the curated_on date. Unverified portals are excluded, never guessed.",
+  "schemes": [
+    {
+      "slug": "rj-jan-aadhaar",
+      "name": "Jan Aadhaar (family ID + scheme applications)",
+      "benefit": "Rajasthan's single family ID for all state schemes: enroll once (Aadhaar OTP via SSO or e-Mitra), then check scheme eligibility and apply from the same portal.",
+      "link": "https://janaadhaar.rajasthan.gov.in/content/raj/janaadhaar/en/home.html",
+      "source": "Rajasthan Jan Aadhaar Authority (DoIT&C), Govt of Rajasthan",
+      "state": "Rajasthan",
+      "category": "",
+      "priority": 10,
+      "verified": "web_fetch 2026-11-29: official portal live with enrollment, eligibility check and scheme apply",
+      "verified_on": "2026-11-29",
+      "apply_mode": "online"
+    },
+    {
+      "slug": "rj-scholarships",
+      "name": "Rajasthan Scholarship Portal (SJE + Higher Education)",
+      "benefit": "State scholarships (post-matric, CM schemes for SC/ST/OBC/EBC/minority students). Registration with Jan Aadhaar ID authentication.",
+      "link": "https://scholarship.rajasthan.gov.in/StudentRegistKiosk.aspx",
+      "source": "Social Justice & Empowerment Dept, Govt of Rajasthan",
+      "state": "Rajasthan",
+      "category": "scholarship",
+      "priority": 10,
+      "verified": "web_fetch 2026-11-29: registration page live with Jan Aadhaar authentication",
+      "verified_on": "2026-11-29",
+      "apply_mode": "online"
+    },
+    {
+      "slug": "rj-chiranjeevi",
+      "name": "Mukhyamantri Chiranjeevi Swasthya Bima Yojana",
+      "benefit": "Cashless health insurance for Rajasthan families (up to Rs 25 lakh cover per family per year). Registration via SSO/e-Mitra on the official portal.",
+      "link": "https://chiranjeevi.rajasthan.gov.in/",
+      "source": "Medical & Health Dept (DoIT&C / RISL), Govt of Rajasthan",
+      "state": "Rajasthan",
+      "category": "health",
+      "priority": 9,
+      "verified": "web_fetch 2026-11-29: official domain confirmed (DoIT&C/RISL maintenance page) - correct link, temporary scheduled maintenance at check time",
+      "verified_on": "2026-11-29",
+      "apply_mode": "online"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Mukhyamantri Rajshree Yojana and others",
+      "url": "",
+      "reason": "Not yet individually verified in this batch. Queued for MyScheme harvest / next batch."
+    }
+  ]
+}

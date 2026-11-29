@@ -1,0 +1,75 @@
+{
+  "state": "Chandigarh",
+  "schemes": [
+    {
+      "slug": "old-age-pension-chandigarh",
+      "name": "Old Age Pension, Chandigarh",
+      "benefit": "Monthly pension of Rs 1,000 for elderly residents of UT Chandigarh.",
+      "link": "https://chdsw.gov.in/index.php/scheme/old-age-pension",
+      "apply_mode": "online",
+      "source": "Department of Social Welfare, Women & Child Development, Chandigarh (chdsw.gov.in); application submitted online via ServicePlus",
+      "state": "Chandigarh",
+      "category": "pension",
+      "priority": 1,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "widow-pension-chandigarh",
+      "name": "Pension to Widows and Destitute Women, Chandigarh",
+      "benefit": "Monthly pension of Rs 1,000 for widows and destitute women aged 18-60.",
+      "link": "https://chdsw.gov.in/index.php/scheme/pension-to-widows-and-destitute-women",
+      "apply_mode": "online",
+      "source": "Department of Social Welfare, Women & Child Development, Chandigarh (chdsw.gov.in)",
+      "state": "Chandigarh",
+      "category": "pension",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "disability-pension-chandigarh",
+      "name": "Pension for Disabled Persons, Chandigarh",
+      "benefit": "Monthly pension of Rs 1,000 (40-70% disability) or Rs 2,000 (above 70% disability).",
+      "link": "https://serviceonline.gov.in/dbt/getServiceDesc.html?serviceId=15940001",
+      "apply_mode": "online",
+      "source": "ServicePlus (serviceonline.gov.in) service page, Chandigarh Social Welfare Department",
+      "state": "Chandigarh",
+      "category": "pension",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "unemployment-allowance-disabled-chandigarh",
+      "name": "Unemployment Allowance to Disabled Persons, Chandigarh",
+      "benefit": "Monthly unemployment allowance for educated unemployed persons with disabilities (18-30 yrs) registered with the Special Employment Exchange.",
+      "link": "https://chdsw.gov.in/index.php/scheme/unemployment-allowance-to-disabled-persons",
+      "apply_mode": "online",
+      "source": "Department of Social Welfare, Women & Child Development, Chandigarh (chdsw.gov.in)",
+      "state": "Chandigarh",
+      "category": "employment",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "petrol-subsidy-pwd-chandigarh",
+      "name": "Petrol Subsidy to Persons with Disability, Chandigarh",
+      "benefit": "50% subsidy on petrol/diesel, up to 20 litres per month, for PwD owners of motorized vehicles.",
+      "link": "https://chdsw.gov.in/index.php/scheme/petrol-subsidy-to-persons-with-disability",
+      "apply_mode": "online",
+      "source": "Department of Social Welfare, Women & Child Development, Chandigarh (chdsw.gov.in)",
+      "state": "Chandigarh",
+      "category": "welfare",
+      "priority": 0,
+      "verified_on": "2026-11-29"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "National Family Benefit Scheme (Chandigarh)",
+      "reason": "Listed on the chdsw.gov.in scheme index but its dedicated page was not verified in time."
+    },
+    {
+      "name": "chandigarh.gov.in/schemes master list",
+      "reason": "Page fetch timed out repeatedly; individual chdsw.gov.in scheme pages used instead."
+    }
+  ]
+}

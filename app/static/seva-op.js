@@ -34,7 +34,7 @@ $('logoutB').onclick=()=>{T='';LS.removeItem('ot');location.reload()};
 
 async function loadQueue(){
  const st=$('fStatus').value;
- const r=await api('GET','/api/op/applications'+(st?'?status='+encodeURIComponent(st):''));
+ const vw=$('fView').value;const r=await api('GET','/api/op/applications?view='+vw+(st?'&status='+encodeURIComponent(st):''));ME=r.me||{};
  const items=r.items||[];
  if(!$('fStatus').options.length||$('fStatus').options.length<2){
   // statuses arrive with the first detail; use a static list matching the backend
@@ -44,12 +44,13 @@ async function loadQueue(){
  $('queue').innerHTML=items.length?items.map(a=>
   '<div class="appitem" data-ref="'+esc(a.ref_no)+'"><div class="top"><div><div class="ttl">'+esc(a.title||a.category_id)+'</div>'+
   '<div class="ref">'+esc(a.ref_no)+' · '+esc(a.category_id)+' · '+esc(a.citizen_name||'')+' '+esc(a.citizen_phone||'')+'</div></div>'+sbadge(a.status)+'</div>'+
-  '<div class="dt">updated '+esc(a.updated_at||'')+'</div></div>').join('')
+  '<div class="dt">'+(a.assigned_name?(a.mine?'<b>Yours</b>':'Claimed by '+esc(a.assigned_name)):'<b style="color:#b45309">Unclaimed</b>')+' · updated '+esc(a.updated_at||'')+'</div></div>').join('')
   :'<div class="empty">No applications.</div>';
  $('queue').querySelectorAll('.appitem').forEach(el=>el.onclick=()=>openApp(el.getAttribute('data-ref')));
 }
-$('fStatus').onchange=loadQueue;
+$('fStatus').onchange=loadQueue;$('fView').onchange=loadQueue;
 
+var ME={};
 async function openApp(ref){
  try{DET=await api('GET','/api/op/applications/'+encodeURIComponent(ref))}catch(e){return}
  const a=DET.application,c=DET.citizen,cons=DET.consent;
@@ -65,6 +66,7 @@ async function openApp(ref){
   '<div class="card"><h3>'+esc(a.title||a.category_id)+'</h3>'+
   '<div class="ref" style="font-family:ui-monospace,monospace;color:var(--mut);font-size:13px">'+esc(a.ref_no)+' · '+esc(a.category_id)+'</div>'+
   '<div style="margin:10px 0">'+sbadge(a.status)+'</div>'+
+  '<div class="honest" id="asgn">'+(a.assigned_to==null?'Unclaimed. <button class="btn btn-saffron" id="clGo">Claim this application</button>':(a.assigned_to===ME.id?'Claimed by you. <button class="btn btn-ghost" id="rlGo">Release</button>':'Claimed by '+esc(a.assigned_name||'another operator')+'. You cannot change it unless it is released.'))+' <span id="asMsg" class="lmsg"></span></div>'+
   '<div class="honest">Citizen: '+esc(c.name||'')+' '+esc(c.phone||'')+(c.district?' · '+esc(c.district):'')+(c.state?', '+esc(c.state):'')+(c.preferred_lang?' · lang '+esc(c.preferred_lang):'')+'</div>'+
   '<div style="margin:8px 0">Document access: '+consentState+' <button class="btn btn-ghost" id="reqDocs">Request document access</button></div>'+
   '<h3 style="margin-top:14px">Documents</h3>'+docs+'<p id="docMsg" class="lmsg" role="status"></p>'+
@@ -85,6 +87,8 @@ async function openApp(ref){
   subs+
   '<h3 style="margin-top:14px">Timeline</h3><div class="tl">'+hist+'</div></div>';
  $('backQ').onclick=loadQueue;
+ if($('clGo'))$('clGo').onclick=async()=>{try{await api('POST','/api/op/applications/'+encodeURIComponent(ref)+'/claim',{});openApp(ref)}catch(e){$('asMsg').textContent=(e&&e.error)||'Could not claim'}};
+ if($('rlGo'))$('rlGo').onclick=async()=>{try{await api('POST','/api/op/applications/'+encodeURIComponent(ref)+'/release',{});openApp(ref)}catch(e){$('asMsg').textContent=(e&&e.error)||'Failed'}};
  $('reqDocs').onclick=async()=>{try{await api('POST','/api/op/applications/'+encodeURIComponent(ref)+'/request-docs',{});$('docMsg').textContent='Consent request sent to the citizen.'}catch(e){$('docMsg').textContent=(e&&e.error)||'Failed'}};
  d.querySelectorAll('[data-doc]').forEach(b=>b.onclick=async()=>{
   const id=b.getAttribute('data-doc'),m=$('docMsg');m.classList.remove('err');

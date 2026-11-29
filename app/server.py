@@ -89,7 +89,7 @@ def make_handler(svc, admin_token, rate=120):
                 from . import sevadmin
                 _cfg = sevadmin.public_config(svc.db, {})
                 return self._send(200, json.dumps({"name": _cfg["brand_name"], "short_name": _cfg["brand_short"], "start_url": "/", "display": "standalone", "background_color": "#f6f8fc", "theme_color": "#0b2a6b", "icons": [{"src": "/static/brand/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "/static/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "/static/brand/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}).encode(), "application/manifest+json")
-            if path == "/sw.js": return self._send(200, "const C='jansevaai-v60';\nself.addEventListener('install',e=>{self.skipWaiting()});\nself.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim())));\nself.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/')||u.pathname==='/sw.js')return;\ne.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{if(r&&r.ok&&r.status===200){const k=r.clone();caches.open(C).then(c=>c.put(e.request,k)).catch(()=>{});return r}\nreturn caches.match(e.request).then(m=>m||r)}).catch(()=>caches.match(e.request).then(m=>m||caches.match('/'))))});".encode(), "application/javascript", {"Cache-Control": "no-store"})
+            if path == "/sw.js": return self._send(200, "const C='jansevaai-v61';\nself.addEventListener('install',e=>{self.skipWaiting()});\nself.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim())));\nself.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/')||u.pathname==='/sw.js')return;\ne.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{if(r&&r.ok&&r.status===200){const k=r.clone();caches.open(C).then(c=>c.put(e.request,k)).catch(()=>{});return r}\nreturn caches.match(e.request).then(m=>m||r)}).catch(()=>caches.match(e.request).then(m=>m||caches.match('/'))))});".encode(), "application/javascript", {"Cache-Control": "no-store"})
             if path == "/api/health": return self._json(200, {"ok": True, "version": "0.3", "time": now(), "db": "postgres" if getattr(svc.db, "pg", False) else "sqlite", "photo_storage": storage.from_env(os.environ, UPLOADS).kind})
             if path.startswith("/static/"):
                 rel = os.path.normpath(path[len("/static/"):]).lstrip("/")
@@ -278,7 +278,7 @@ def make_handler(svc, admin_token, rate=120):
                 from . import sevop
                 a = self._adm()
                 if not (a and roles.can(a["role"], "seva.operate")): return self._json(403, {"error": "operator only"})
-                return self._json(200, {"items": sevop.queue(svc.db, q.get("status"))})
+                return self._json(200, {"items": sevop.queue(svc.db, q.get("status"), a, q.get("view", "all")), "me": {"id": a.get("id"), "name": a.get("name"), "scope_state": a.get("scope_state")}})
             if path.startswith("/api/op/applications/"):
                 from . import sevop
                 a = self._adm()
@@ -436,6 +436,13 @@ def make_handler(svc, admin_token, rate=120):
                     return self._json(200 if r.get("ok") else 422, r)
                 if path.endswith("/submissions"):
                     return self._json(200, sevop.record_submission(svc.db, ref, d.get("portal"), d.get("method"), d.get("ack_no"), d.get("receipt_url"), bool(d.get("verified")), a))
+                if path.endswith("/claim"):
+                    r = sevop.claim(svc.db, ref, a); return self._json(200 if r.get("ok") else 409, r)
+                if path.endswith("/release"):
+                    r = sevop.release(svc.db, ref, a, a.get("role") == "super_admin"); return self._json(200 if r.get("ok") else 409, r)
+                if path.endswith("/assign"):
+                    if not roles.can(a["role"], "seva.admin"): return self._json(403, {"error": "super admin only"})
+                    r = sevop.assign(svc.db, ref, d.get("operator_id"), a); return self._json(200 if r.get("ok") else 422, r)
                 if path.endswith("/request-docs"):
                     return self._json(200, sevop.request_docs(svc.db, ref, a))
                 return self._json(404, {"error": "not found"})

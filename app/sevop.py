@@ -12,22 +12,89 @@ def _mask(phone):
     p = (phone or "").strip()
     return ("*" * 6 + p[-4:]) if len(p) >= 10 else p
 
-def queue(db, status=None):
-    q = """SELECT a.ref_no, a.category_id, a.title, a.status, a.created_at, a.updated_at,
-                  u.name AS citizen_name, u.phone AS citizen_phone
-           FROM applications a JOIN users u ON u.id=a.user_id"""
-    args = ()
+def queue(db, status=None, admin=None, view="all"):
+    """view: mine | unclaimed | all. An operator with a state scope sees applications from that
+    state, plus those whose citizen has not stated a state (never hide work by guessing)."""
+    admin = admin or {}
+    q = """SELECT a.ref_no, a.category_id, a.title, a.status, a.created_at, a.updated_at, a.assigned_to, a.assigned_at,
+                  u.name AS citizen_name, u.phone AS citizen_phone, cp.state AS citizen_state, ad.name AS assigned_name
+           FROM applications a JOIN users u ON u.id=a.user_id
+           LEFT JOIN citizen_profiles cp ON cp.user_id=a.user_id
+           LEFT JOIN admin_users ad ON ad.id=a.assigned_to WHERE 1=1"""
+    args = []
     if status:
-        q += " WHERE a.status=?"; args = (status,)
-    q += " ORDER BY a.updated_at DESC LIMIT 200"
-    rows = db.all(q, args)
-    for r in rows: r["citizen_phone"] = _mask(r["citizen_phone"])
-    return rows
+        q += " AND a.status=?"; args.append(status)
+    if view == "mine":
+        q += " AND a.assigned_to=?"; args.append(admin.get("id"))
+    elif view == "unclaimed":
+        q += " AND a.assigned_to IS NULL"
+    q += " ORDER BY a.updated_at DESC LIMIT 400"
+    rows = db.all(q, tuple(args))
+    sc = (admin.get("scope_state") or "").strip().lower()
+    out = []
+    for r in rows:
+        if sc and view != "mine" and (r.get("citizen_state") or "").strip().lower() not in ("", sc): continue
+        r["citizen_phone"] = _mask(r["citizen_phone"])
+        r["mine"] = r["assigned_to"] is not None and r["assigned_to"] == admin.get("id")
+        if r["assigned_to"] == 0 and not r.get("assigned_name"): r["assigned_name"] = "Super admin"
+        out.append(r)
+    return out[:200]
+
+
+def _who(admin): return "operator:%s" % admin["id"]
+
+
+def claim(db, ref, admin):
+    a = db.one("SELECT id,status,assigned_to FROM applications WHERE ref_no=?", (ref,))
+    if not a: return {"ok": False, "error": "not found"}
+    if a["assigned_to"] is not None and a["assigned_to"] != admin["id"]:
+        return {"ok": False, "error": "already claimed by another operator"}
+    if a["assigned_to"] == admin["id"]: return {"ok": True, "already": True}
+    # compare-and-set so two operators clicking together cannot both win
+    db.run("UPDATE applications SET assigned_to=?, assigned_at=? WHERE id=? AND assigned_to IS NULL", (admin["id"], now(), a["id"]))
+    cur = db.one("SELECT assigned_to FROM applications WHERE id=?", (a["id"],))
+    if cur["assigned_to"] != admin["id"]: return {"ok": False, "error": "already claimed by another operator"}
+    db.run("INSERT INTO application_status_history(application_id,status,note,actor,ts) VALUES(?,?,?,?,?)",
+           (a["id"], a["status"], "claimed by %s" % (admin.get("name") or admin["id"]), _who(admin), now()))
+    db.audit(_who(admin), "application_claimed", ref)
+    return {"ok": True}
+
+
+def release(db, ref, admin, is_super=False):
+    a = db.one("SELECT id,status,assigned_to FROM applications WHERE ref_no=?", (ref,))
+    if not a: return {"ok": False, "error": "not found"}
+    if a["assigned_to"] is None: return {"ok": True}
+    if a["assigned_to"] != admin["id"] and not is_super: return {"ok": False, "error": "claimed by another operator"}
+    db.run("UPDATE applications SET assigned_to=NULL, assigned_at=NULL WHERE id=?", (a["id"],))
+    db.run("INSERT INTO application_status_history(application_id,status,note,actor,ts) VALUES(?,?,?,?,?)",
+           (a["id"], a["status"], "released", _who(admin), now()))
+    db.audit(_who(admin), "application_released", ref)
+    return {"ok": True}
+
+
+def assign(db, ref, op_id, admin):
+    """Super admin only (checked by the caller). op_id None = unassign."""
+    a = db.one("SELECT id,status FROM applications WHERE ref_no=?", (ref,))
+    if not a: return {"ok": False, "error": "not found"}
+    if op_id is None:
+        db.run("UPDATE applications SET assigned_to=NULL, assigned_at=NULL WHERE id=?", (a["id"],))
+        db.audit("admin:%s" % (admin.get("name") or admin.get("id")), "application_unassigned", ref); return {"ok": True}
+    o = db.one("SELECT id,name,role FROM admin_users WHERE id=? AND token IS NOT NULL", (int(op_id),))
+    if not o or o["role"] == "super_admin": return {"ok": False, "error": "unknown or revoked operator"}
+    db.run("UPDATE applications SET assigned_to=?, assigned_at=? WHERE id=?", (o["id"], now(), a["id"]))
+    db.run("INSERT INTO application_status_history(application_id,status,note,actor,ts) VALUES(?,?,?,?,?)",
+           (a["id"], a["status"], "assigned to %s by admin" % o["name"], "operator:%s" % o["id"], now()))
+    db.audit("admin:%s" % (admin.get("name") or admin.get("id")), "application_assigned", "%s -> %s" % (ref, o["name"]))
+    return {"ok": True, "assigned_to": o["id"], "name": o["name"]}
+
 
 def detail(db, ref):
     a = seva.get_application(db, ref)
     if not a: return None
     u = db.one("SELECT id,name,phone FROM users WHERE id=?", (a["user_id"],))
+    if a.get("assigned_to") is not None:
+        o = db.one("SELECT name FROM admin_users WHERE id=?", (a["assigned_to"],))
+        a["assigned_name"] = o["name"] if o else "Super admin"
     p = seva.get_profile(db, a["user_id"]) or {}
     cons = db.one("""SELECT id,granted,revoked_at,ts FROM consent_records
                      WHERE user_id=? AND application_id=? AND scope='operator_document_access'
@@ -46,6 +113,9 @@ def _notify(db, user_id, app_id, kind, body):
 def advance(db, ref, status, note, admin):
     a = db.one("SELECT * FROM applications WHERE ref_no=?", (ref,))
     if not a: return {"ok": False, "error": "not found"}
+    if a.get("assigned_to") is not None and a["assigned_to"] != admin["id"] and admin.get("role") != "super_admin":
+        return {"ok": False, "error": "claimed by another operator"}
+    if a.get("assigned_to") is None: claim(db, ref, admin)
     r = seva.set_status(db, a["id"], status, "operator:%s" % admin["id"], note or "")
     if r.get("ok"):
         _notify(db, a["user_id"], a["id"], "status_update", "%s: %s" % (ref, status))

@@ -139,6 +139,8 @@ function renderSchCats(){
 function schMatchQ(s,q){var hay=[s.name,s.benefit,s.category,s.state];var n=s.names||{};for(var k in n)hay.push(n[k]);return hay.join(" ").toLowerCase().indexOf(q)>-1}
 function renderSchemes(){
  var g=$("#schGrid");if(!g)return;
+ var sf=$("#schFor");
+ if(sf){sf.textContent=STATE?t("sch.showingFor").replace("{s}",STATE):t("sch.pickState")}
  var qEl=$("#schQ"),q=(qEl&&qEl.value||"").trim().toLowerCase();
  var list=SCHEMES.filter(function(s){
   if(STATE&&s.state&&s.state!=="all"&&s.state!==STATE)return false;
@@ -191,7 +193,7 @@ function renderJobs(){
  });
 }
 fetch("/api/seva/catalog").then(function(r){return r.json()}).then(function(c){SCHEMES=(c&&c.schemes)||[];renderSchCats();renderSchemes()}).catch(function(){});
-fetch("/api/seva/jobs?limit=40").then(function(r){return r.json()}).then(function(c){JOBS=(c&&c.items)||[];JMETA=(c&&c.meta)||null;renderJobsNote();renderJobs()}).catch(function(){});
+fetch("/api/seva/jobs?limit=40").then(function(r){return r.json()}).then(function(c){JOBS=(c&&c.items)||[];JMETA=(c&&c.meta)||null;renderJobsNote();renderJobs()}).catch(function(){JOBS=[];JMETA=null;var n=$("#jobsNote");if(n)n.textContent=t("jobs.stale");renderJobs()});
 var schQEl=$("#schQ");if(schQEl)schQEl.addEventListener("input",renderSchemes);
 buildStatePicker();
 /* a11y toggles */

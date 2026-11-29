@@ -89,7 +89,7 @@ def make_handler(svc, admin_token, rate=120):
                 from . import sevadmin
                 _cfg = sevadmin.public_config(svc.db, {})
                 return self._send(200, json.dumps({"name": _cfg["brand_name"], "short_name": _cfg["brand_short"], "start_url": "/", "display": "standalone", "background_color": "#f6f8fc", "theme_color": "#0b2a6b", "icons": [{"src": "/static/brand/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "/static/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "/static/brand/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}).encode(), "application/manifest+json")
-            if path == "/sw.js": return self._send(200, "const C='jansevaai-v48';\nself.addEventListener('install',e=>{self.skipWaiting()});\nself.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim())));\nself.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/')||u.pathname==='/sw.js')return;\ne.respondWith(fetch(e.request).then(r=>{if(r&&r.ok&&r.status===200){const k=r.clone();caches.open(C).then(c=>c.put(e.request,k)).catch(()=>{});return r}\nreturn caches.match(e.request).then(m=>m||r)}).catch(()=>caches.match(e.request).then(m=>m||caches.match('/'))))});".encode(), "application/javascript")
+            if path == "/sw.js": return self._send(200, "const C='jansevaai-v50';\nself.addEventListener('install',e=>{self.skipWaiting()});\nself.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim())));\nself.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/')||u.pathname==='/sw.js')return;\ne.respondWith(fetch(e.request).then(r=>{if(r&&r.ok&&r.status===200){const k=r.clone();caches.open(C).then(c=>c.put(e.request,k)).catch(()=>{});return r}\nreturn caches.match(e.request).then(m=>m||r)}).catch(()=>caches.match(e.request).then(m=>m||caches.match('/'))))});".encode(), "application/javascript")
             if path == "/api/health": return self._json(200, {"ok": True, "version": "0.3", "time": now(), "db": "postgres" if getattr(svc.db, "pg", False) else "sqlite", "photo_storage": storage.from_env(os.environ, UPLOADS).kind})
             if path.startswith("/static/"):
                 rel = os.path.normpath(path[len("/static/"):]).lstrip("/")
@@ -232,7 +232,7 @@ def make_handler(svc, admin_token, rate=120):
                 return self._json(200, seva.catalog(svc.db))
             if path == "/api/seva/jobs":
                 from . import sevjobs
-                return self._json(200, sevjobs.jobs_payload(svc.db, q.get("limit", "30"), q.get("include_expired", "")))
+                return self._json(200, sevjobs.jobs_payload(svc.db, q.get("limit", "30"), q.get("include_expired", ""), background=True))
             u = self._user()
             if path == "/api/seva/profile":
                 from . import seva
@@ -370,6 +370,11 @@ def make_handler(svc, admin_token, rate=120):
             if path == "/api/wa/start":
                 from . import walogin
                 return self._json(200, walogin.start(svc.db, os.environ)) if walogin.enabled(os.environ) else self._json(503, {"error": "WhatsApp login not configured"})
+            if path == "/api/seva/admin/jobs/refresh":
+                from . import sevjobs
+                a = self._adm()
+                if not (a and a["role"] == "super_admin"): return self._json(403, {"error": "super admin only"})
+                return self._json(200, sevjobs.refresh(svc.db, force=True))
             if path == "/api/seva/documents":
                 from . import sevdoc
                 u = self._user()
@@ -473,11 +478,6 @@ def make_handler(svc, admin_token, rate=120):
                         return self._json(200 if r else 422, r or {"error": "key, lang and text required"})
                     if _sub == "settings":
                         return self._json(200, {"saved": sevadmin.set_settings(svc.db, d, a)})
-            if path == "/api/seva/admin/jobs/refresh":
-                from . import sevjobs
-                a = self._adm()
-                if not (a and a["role"] == "super_admin"): return self._json(403, {"error": "super admin only"})
-                return self._json(200, sevjobs.refresh(svc.db, force=True))
             if path.startswith("/api/admin/"):
                 a = self._adm()
                 if not a: return self._json(403, {"error": "admin only"})
@@ -574,7 +574,7 @@ def main():
     if os.environ.get("JANSEVA_SEED_DEMO") == "1":
         from .seed import seed
         seed(svc)
-    print("Seva Setu India on :%d  admin token: %s  swachhata mode: %s" % (port, ADMIN_TOKEN, svc.connectors()["swachhata"].mode()), flush=True)
+    print("Seva Setu India on :%d  swachhata mode: %s" % (port, svc.connectors()["swachhata"].mode()), flush=True)
     if os.environ.get("JANSEVA_AUTO_DISPATCH", "1") == "1":
         import threading, time
         from . import dispatch

@@ -38,12 +38,12 @@ SCHEMES_SEED = [
  {"slug": "eshram", "name": "e-Shram (unorganised workers)", "names": {"hi": "ई-श्रम कार्ड"},
   "benefit": "National database of unorganised workers; gateway to social-security schemes.",
   "eligibility": {"age_min": 16, "age_max": 59, "note": "Unorganised/informal workers."},
-  "docs": ["Aadhaar", "Bank account", "Mobile linked to Aadhaar"], "link": "https://eshram.gov.in",
+  "docs": ["Aadhaar", "Bank account", "Mobile linked to Aadhaar"], "link": "https://register.eshram.gov.in/",
   "source": "eshram.gov.in", "last_verified": "2026-11-28", "category": "employment", "priority": 10, "state": "all"},
  {"slug": "udyam", "name": "Udyam Registration (MSME)", "names": {"hi": "उद्यम पंजीकरण"},
   "benefit": "Free official MSME registration; access to MSME schemes.",
   "eligibility": {"occupation": ["business"], "note": "Micro, small and medium enterprises."},
-  "docs": ["Aadhaar", "PAN", "Business details"], "link": "https://udyamregistration.gov.in",
+  "docs": ["Aadhaar", "PAN", "Business details"], "link": "https://udyamregistration.gov.in/UdyamRegistration.aspx",
   "source": "udyamregistration.gov.in", "last_verified": "2026-11-28", "category": "business", "priority": 10, "state": "all"}]
 
 STATES_SEED = [("AP","Andhra Pradesh"),("AR","Arunachal Pradesh"),("AS","Assam"),("BR","Bihar"),("CG","Chhattisgarh"),

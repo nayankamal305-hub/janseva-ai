@@ -7,6 +7,7 @@ from app.db import DB
 from app import seva, sevjobs, sevadmin
 
 FIX = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "en_alljobs_sample.html"), encoding="utf-8").read()
+UFIX = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "upsc_whatsnew_sample.html"), encoding="utf-8").read()
 
 
 def fresh_db():
@@ -22,6 +23,13 @@ class TestSchemeBrowsing(unittest.TestCase):
         s = self.db.one("SELECT category, priority FROM schemes WHERE slug='pm-kisan'")
         self.assertEqual(s["category"], "agriculture")
         self.assertEqual(s["priority"], 10)
+
+    def test_migration_014_points_apply_buttons_at_verified_pages(self):
+        """v5.0: apply buttons open the verified direct application pages where one could be confirmed."""
+        s = self.db.one("SELECT link FROM schemes WHERE slug='eshram'")
+        self.assertEqual(s["link"], "https://register.eshram.gov.in/")
+        s = self.db.one("SELECT link FROM schemes WHERE slug='udyam'")
+        self.assertEqual(s["link"], "https://udyamregistration.gov.in/UdyamRegistration.aspx")
 
     def test_catalog_exposes_state_and_category(self):
         c = seva.catalog(self.db)
@@ -62,6 +70,41 @@ class TestJobsParsing(unittest.TestCase):
         self.assertEqual(sevjobs.parse_alljobs("<html><body>no table</body></html>"), [])
         self.assertEqual(sevjobs.parse_alljobs(""), [])
 
+    def test_parse_upsc_whatsnew(self):
+        items = sevjobs.parse_upsc_whatsnew(UFIX)
+        self.assertEqual(len(items), 2)  # dup removed; nav and non-notice links skipped
+        n = items[0]
+        self.assertEqual(n["title"], "Notification: Civil Services (Preliminary) Examination, 2026")
+        self.assertEqual(n["link"], "https://upsc.gov.in/sites/default/files/Notif-CSP-2026-Engl-110226.pdf")
+        self.assertEqual(n["org"], "Union Public Service Commission (UPSC)")
+        self.assertEqual(n["state"], "")
+        self.assertEqual(n["issued"], "")          # page shows no dates - never fabricated
+        self.assertEqual(n["last_date"], "")
+        self.assertEqual(n["source"], sevjobs.UPSC_NAME)
+        self.assertNotEqual(n["uid"], items[1]["uid"])
+        self.assertEqual(sevjobs.parse_upsc_whatsnew(""), [])
+
+    def test_partial_source_failure_stays_honest(self):
+        db = fresh_db()
+        orig = sevjobs._fetch_html
+        def fake(url):
+            if "employmentnews" in url:
+                raise IOError("down")
+            return UFIX
+        sevjobs._fetch_html = fake
+        try:
+            r = sevjobs.refresh(db, force=True)
+            self.assertTrue(r["refreshed"])
+            self.assertEqual(r["fetched"], 2)
+            self.assertIn("employment-news", r["partial_error"])
+            p = sevjobs.jobs_payload(db)
+            self.assertEqual(len(p["items"]), 2)          # UPSC items served
+            self.assertFalse(p["meta"]["stale"])           # one source worked: not stale
+            self.assertIn("employment-news", p["meta"]["last_error"])  # but the failure is shown
+            self.assertEqual(len(p["meta"]["sources"]), 2)
+        finally:
+            sevjobs._fetch_html = orig
+
 
 class TestJobsStore(unittest.TestCase):
     def setUp(self):
@@ -87,8 +130,10 @@ class TestJobsStore(unittest.TestCase):
         self.assertEqual(len(p["items"]), 4)
         self.assertEqual(p["total"], 4)
         m = p["meta"]
-        self.assertEqual(m["source"], sevjobs.SOURCE_NAME)
-        self.assertEqual(m["publisher_cadence"], "weekly")
+        self.assertIn("Employment News", m["source"])
+        self.assertIn("UPSC", m["source"])
+        self.assertEqual(len(m["sources"]), 2)
+        self.assertEqual(m["sources"][0]["cadence"], "weekly")
         self.assertTrue(m["fetched_at"])
         self.assertFalse(m["stale"])
         self.assertEqual(m["last_error"], "")
@@ -99,10 +144,35 @@ class TestJobsStore(unittest.TestCase):
         sevjobs.refresh(self.db, force=True)
         sevjobs._fetch_html = lambda url: (_ for _ in ()).throw(IOError("down"))
         self.db.run("DELETE FROM settings WHERE key='jobs_last_ok'")  # force a refresh attempt
+        self.db.run("DELETE FROM settings WHERE key='jobs_last_attempt'")
         p = sevjobs.jobs_payload(self.db, include_expired="1")
         self.assertEqual(len(p["items"]), 4)          # old data still served
         self.assertTrue(p["meta"]["stale"])           # honestly flagged
         self.assertTrue(p["meta"]["last_error"])
+
+    def test_background_payload_never_blocks_on_network(self):
+        """v5.0: the public endpoint must serve saved rows instantly and refresh behind the scenes -
+        a dead upstream (employmentnews.gov.in timeout) must never hang the page."""
+        import time
+        sevjobs.refresh(self.db, force=True)
+        self.db.run("DELETE FROM settings WHERE key='jobs_last_ok'")
+        self.db.run("DELETE FROM settings WHERE key='jobs_last_attempt'")
+        calls = []
+        def slow(url):
+            calls.append(url)
+            time.sleep(0.4)   # a hanging upstream
+            return FIX
+        sevjobs._fetch_html = slow
+        t0 = time.time()
+        p = sevjobs.jobs_payload(self.db, include_expired="1", background=True)
+        p2 = sevjobs.jobs_payload(self.db, include_expired="1", background=True)  # visitor #2 mid-refresh
+        self.assertLess(time.time() - t0, 0.4)         # neither call waited on the network
+        self.assertEqual(len(p["items"]), 4)           # saved rows served immediately
+        deadline = time.time() + 5
+        while time.time() < deadline and not sevjobs._get_setting(self.db, "jobs_last_ok"):
+            time.sleep(0.05)
+        self.assertTrue(sevjobs._get_setting(self.db, "jobs_last_ok"))  # background refresh landed
+        self.assertEqual(len(calls), len(sevjobs.SOURCES))  # one refresh, not one per visitor
 
     def test_empty_db_payload_is_honest(self):
         sevjobs._fetch_html = lambda url: (_ for _ in ()).throw(IOError("down"))
@@ -130,6 +200,54 @@ class TestJobsStore(unittest.TestCase):
         self.assertEqual(o["jobs"], 4)
         self.assertTrue(o["jobs_last_fetch"])
         self.assertEqual(o["jobs_last_error"], "")
+
+
+class TestJobsRefreshRoute(unittest.TestCase):
+    """Regression (v5.0): the admin refresh route must sit above the citizen /api/seva/ block -
+    a staff token used to get the citizen block's 401 'login' instead of reaching the route."""
+    @classmethod
+    def setUpClass(cls):
+        import threading
+        from http.server import ThreadingHTTPServer
+        from app.service import Service
+        from app.server import make_handler
+        from app import accounts
+        cls.dir = tempfile.mkdtemp()
+        cls.svc = Service(DB(os.path.join(cls.dir, "j.db")), env={})
+        cls.srv = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(cls.svc, "", 600))
+        cls.port = cls.srv.server_address[1]
+        cls.th = threading.Thread(target=cls.srv.serve_forever, daemon=True); cls.th.start()
+        cls.cit = cls.svc.register("9333333333", "Citizen")
+        cls.admin = accounts.create_admin(cls.svc.db, "Boss", "super_admin")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.srv.shutdown()
+
+    def _post(self, tok=None):
+        import urllib.request, urllib.error, json as _json
+        req = urllib.request.Request("http://127.0.0.1:%d/api/seva/admin/jobs/refresh" % self.port, method="POST")
+        if tok: req.add_header("Authorization", "Bearer " + tok)
+        try:
+            r = urllib.request.urlopen(req, b"{}", timeout=10)
+            return r.status, _json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            return e.code, {}
+
+    def test_route_reaches_admin_check_not_citizen_401(self):
+        st, _ = self._post()
+        self.assertEqual(st, 403)           # admin gate, not the citizen block's 401
+        st, _ = self._post(tok=self.cit["token"])
+        self.assertEqual(st, 403)           # citizen token is not staff
+        orig = sevjobs._fetch_html
+        sevjobs._fetch_html = lambda url: FIX
+        try:
+            st, r = self._post(tok=self.admin)
+            self.assertEqual(st, 200)
+            self.assertTrue(r.get("refreshed"))
+            self.assertEqual(r.get("added"), 4)
+        finally:
+            sevjobs._fetch_html = orig
 
 
 if __name__ == "__main__":

@@ -18,6 +18,7 @@ import hashlib
 import html.parser
 import os
 import re
+import threading
 import urllib.request
 
 from .db import now
@@ -25,10 +26,17 @@ from .db import now
 SOURCE_NAME = "Employment News (employmentnews.gov.in), Govt of India"
 SOURCE_URL = os.environ.get("SEVA_JOBS_URL", "https://employmentnews.gov.in/NewEmp/AllJobs.aspx?k=All")
 SOURCE_SITE = "https://employmentnews.gov.in"
+UPSC_NAME = "UPSC What's New (upsc.gov.in), Govt of India"
+UPSC_URL = os.environ.get("SEVA_JOBS_UPSC_URL", "https://upsc.gov.in/whats-new")
+UPSC_SITE = "https://upsc.gov.in"
 REFRESH_HOURS = int(os.environ.get("SEVA_JOBS_REFRESH_HOURS", "12"))
-PUBLISHER_CADENCE = "weekly"  # Employment News is a weekly journal
 FETCH_TIMEOUT = 12
 UA = "SevaSetuIndia/1.0 (+https://sevasetu-india.onrender.com)"
+
+# Every source is an official, ad-free government page. Aggregator sites (SarkariResult is
+# India's most-visited sarkari-jobs site) were rejected: ad-heavy and themselves re-publishers
+# of these official notices. Each source's own failure is recorded; one dead source never
+# blocks the others, and nothing is ever invented.
 
 STATE_NAMES = ["Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa",
                "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala",
@@ -139,6 +147,79 @@ def parse_alljobs(html_text):
     return items
 
 
+class _LinkParser(html.parser.HTMLParser):
+    """Collects (href, text) of every anchor."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links = []
+        self._href = None
+        self._text = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self._href = None
+            for k, v in attrs:
+                if k == "href" and v:
+                    self._href = v.strip()
+            self._text = []
+
+    def handle_data(self, data):
+        if self._text is not None:
+            self._text.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self._text is not None:
+            self.links.append((self._href, " ".join("".join(self._text).split())))
+            self._href = None
+            self._text = None
+
+
+def parse_upsc_whatsnew(html_text):
+    """UPSC What's New: official notices link to files under /sites/default/files/ (mostly PDFs).
+    Only those anchors are kept - navigation never points there, so this never invents an item.
+    The page shows no per-item dates, so issued/last_date stay empty (never fabricated)."""
+    p = _LinkParser()
+    try:
+        p.feed(html_text or "")
+    except Exception:
+        pass
+    items, seen = [], set()
+    for href, text in p.links:
+        if not href or len(text) < 12:
+            continue
+        if "/sites/default/files/" not in href and not href.lower().endswith(".pdf"):
+            continue
+        if href.startswith(("http://", "https://")):
+            link = href
+        elif href.startswith("/"):
+            link = UPSC_SITE + href
+        else:
+            link = UPSC_SITE + "/" + href
+        if link in seen:
+            continue
+        seen.add(link)
+        items.append({
+            "uid": hashlib.sha1(("upsc|" + link).encode("utf-8")).hexdigest()[:16],
+            "title": text[:200],
+            "org": "Union Public Service Commission (UPSC)",
+            "state": "",  # central body: All India
+            "kind": "Notice",
+            "last_date": "",
+            "issued": "",
+            "link": link,
+            "source": UPSC_NAME,
+            "source_url": UPSC_URL,
+        })
+    return items[:25]
+
+
+SOURCES = [
+    {"key": "employment-news", "name": SOURCE_NAME, "url": SOURCE_URL, "cadence": "weekly", "parse": parse_alljobs},
+    {"key": "upsc", "name": UPSC_NAME, "url": UPSC_URL, "cadence": "most weekdays", "parse": parse_upsc_whatsnew},
+]
+
+
 def _fetch_html(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
     with urllib.request.urlopen(req, timeout=FETCH_TIMEOUT) as r:
@@ -157,52 +238,92 @@ def _set_setting(db, key, value):
 
 
 def _stale(db):
-    last = _get_setting(db, "jobs_last_ok")
-    if not last:
+    """Stale when neither a successful fetch nor an attempt happened within REFRESH_HOURS.
+    Counting attempts keeps a dead source from being hammered on every page view."""
+    def _age(key):
+        v = _get_setting(db, key)
+        if not v:
+            return None
+        try:
+            return (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(v)).total_seconds()
+        except ValueError:
+            return None
+    ages = [a for a in (_age("jobs_last_ok"), _age("jobs_last_attempt")) if a is not None]
+    if not ages:
         return True
+    return min(ages) > REFRESH_HOURS * 3600
+
+
+_refresh_started = threading.Event()
+
+
+def _bg_refresh(db):
     try:
-        t = dt.datetime.fromisoformat(last)
-    except ValueError:
-        return True
-    return (dt.datetime.now(dt.timezone.utc) - t) > dt.timedelta(hours=REFRESH_HOURS)
+        refresh(db, force=True)
+    except Exception:
+        pass
+    finally:
+        _refresh_started.clear()
+
+
+def kick_refresh(db):
+    """Non-blocking refresh for the public endpoint: record the attempt (so concurrent
+    visitors don't each spawn a fetch), then refresh in a daemon thread."""
+    if _refresh_started.is_set():
+        return
+    _refresh_started.set()
+    _set_setting(db, "jobs_last_attempt", now())
+    threading.Thread(target=_bg_refresh, args=(db,), daemon=True).start()
 
 
 def refresh(db, force=False):
-    """Fetch the official listing and upsert. Best-effort; errors are recorded, never hidden."""
+    """Fetch every official source and upsert. Per-source failures are recorded, never hidden;
+    one dead source does not block the others."""
     if not force and not _stale(db):
         return {"refreshed": False, "reason": "fresh"}
     _set_setting(db, "jobs_last_attempt", now())
-    try:
-        items = parse_alljobs(_fetch_html(SOURCE_URL))
-    except Exception as e:
-        _set_setting(db, "jobs_last_error", ("%s: %s" % (type(e).__name__, e))[:200])
-        return {"refreshed": False, "error": ("fetch failed: %s" % type(e).__name__)}
-    added = 0
-    for j in items:
-        exists = db.one("SELECT id FROM gov_jobs WHERE uid=?", (j["uid"],))
-        db.run("INSERT OR IGNORE INTO gov_jobs(uid,title,org,state,kind,last_date,issued,link,source,source_url,fetched_at)"
-               " VALUES(?,?,?,?,?,?,?,?,?,?,?)",
-               (j["uid"], j["title"], j["org"], j["state"], j["kind"], j["last_date"], j["issued"],
-                j["link"], j["source"], j["source_url"], now()))
-        if not exists:
-            added += 1
-    _set_setting(db, "jobs_last_ok", now())
-    _set_setting(db, "jobs_last_error", "")
-    return {"refreshed": True, "fetched": len(items), "added": added, "fetched_at": now()}
+    fetched, added, errors = 0, 0, []
+    for src in SOURCES:
+        try:
+            items = src["parse"](_fetch_html(src["url"]))
+        except Exception as e:
+            errors.append("%s: %s" % (src["key"], type(e).__name__))
+            continue
+        fetched += len(items)
+        for j in items:
+            exists = db.one("SELECT id FROM gov_jobs WHERE uid=?", (j["uid"],))
+            db.run("INSERT OR IGNORE INTO gov_jobs(uid,title,org,state,kind,last_date,issued,link,source,source_url,fetched_at)"
+                   " VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                   (j["uid"], j["title"], j["org"], j["state"], j["kind"], j["last_date"], j["issued"],
+                    j["link"], j["source"], j["source_url"], now()))
+            if not exists:
+                added += 1
+    if fetched or len(errors) < len(SOURCES):
+        _set_setting(db, "jobs_last_ok", now())
+    _set_setting(db, "jobs_last_error", "; ".join(errors)[:200])
+    out = {"refreshed": True, "fetched": fetched, "added": added, "fetched_at": now()}
+    if errors and len(errors) == len(SOURCES):
+        out["error"] = "all sources failed: " + "; ".join(errors)
+    elif errors:
+        out["partial_error"] = "; ".join(errors)
+    return out
 
 
-def jobs_payload(db, limit="30", include_expired=""):
-    """Public payload. Refreshes inline only when stale; on failure serves what we have, flagged.
-    Jobs whose last date has passed are hidden by default (open ones, newest first);
-    include_expired=1 returns everything with open jobs still first."""
+def jobs_payload(db, limit="30", include_expired="", background=False):
+    """Public payload. background=True (the live endpoint) never blocks on the network:
+    it kicks a background refresh when stale and immediately serves what is saved, flagged."""
     stale_flag, err = False, ""
     if _stale(db):
-        try:
-            r = refresh(db)
-            if r.get("error"):
-                stale_flag, err = True, r["error"]
-        except Exception as e:
-            stale_flag, err = True, "refresh failed"
+        if background:
+            kick_refresh(db)
+            stale_flag = bool(db.one("SELECT id FROM gov_jobs LIMIT 1"))  # serving saved rows while refreshing
+        else:
+            try:
+                r = refresh(db)
+                if r.get("error"):
+                    stale_flag, err = True, r["error"]
+            except Exception as e:
+                stale_flag, err = True, "refresh failed"
     try:
         n = max(1, min(100, int(limit)))
     except (TypeError, ValueError):
@@ -222,9 +343,9 @@ def jobs_payload(db, limit="30", include_expired=""):
         "items": rows,
         "total": total,
         "meta": {
-            "source": SOURCE_NAME,
+            "source": " + ".join(s["name"] for s in SOURCES),
+            "sources": [{"name": s["name"], "url": s["url"], "cadence": s["cadence"]} for s in SOURCES],
             "source_url": SOURCE_URL,
-            "publisher_cadence": PUBLISHER_CADENCE,
             "checked_every_hours": REFRESH_HOURS,
             "fetched_at": _get_setting(db, "jobs_last_ok"),
             "last_error": _get_setting(db, "jobs_last_error") or err,

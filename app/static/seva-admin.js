@@ -36,7 +36,25 @@ async function loadOverview(){
  $("statGrid").innerHTML=stats.map(function(s){return '<div class="stat"><b>'+esc(o[s[0]])+'</b><span>'+s[1]+"</span></div>"}).join("");
  var rows=Object.keys(o.applications_by_status||{}).map(function(k){return "<tr><td>"+esc(k)+"</td><td>"+o.applications_by_status[k]+"</td></tr>"}).join("");
  $("statusTbl").innerHTML="<tr><th>Status</th><th>Count</th></tr>"+(rows||'<tr><td colspan="2">No applications yet</td></tr>');
+ loadJobsInfo();
 }
+
+/* jobs feed: info + manual refresh (route: POST /api/seva/admin/jobs/refresh, super_admin) */
+async function loadJobsInfo(){
+ try{
+  var j=await api("GET","/api/seva/jobs?limit=1"), m=j.meta||{};
+  $("jobsInfo").textContent="Jobs feed: "+j.total+" listings · last refresh "+(m.fetched_at||"never").slice(0,16).replace("T"," ")+" UTC"+(m.stale?" · STALE (source unreachable, showing saved)":"")+(m.last_error?" · last error: "+m.last_error:"");
+ }catch(e){$("jobsInfo").textContent="Jobs feed status unavailable: "+e.message}
+}
+$("jobsRefresh").onclick=async function(){
+ var b=$("jobsRefresh");b.disabled=true;b.textContent="Refreshing…";
+ try{
+  var r=await api("POST","/api/seva/admin/jobs/refresh");
+  $("jobsInfo").textContent=r.refreshed?("Refreshed: "+r.fetched+" fetched, "+r.added+" new"+(r.origin?" (via "+r.origin+")":"")+(r.error?" · "+r.error:"")+(r.partial_error?" · partial: "+r.partial_error:"")):("Not refreshed: "+(r.reason||"unknown"));
+ }catch(e){$("jobsInfo").textContent="Refresh failed: "+e.message}
+ b.disabled=false;b.textContent="Refresh now";
+ setTimeout(loadJobsInfo,4000);  // pick up the post-refresh status
+};
 
 /* citizens */
 async function loadCitizens(q){

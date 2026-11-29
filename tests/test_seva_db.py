@@ -89,6 +89,8 @@ class API(unittest.TestCase):
     def test_full_flow(self):
         u = self.svc.register("9333333333", "Chetan")
         tok = u["token"]
+        st, _b = self.call("/api/seva/applications", "POST", {"category_id": "ration-card"}, tok); self.assertEqual((st, _b.get("code")), (422, "profile_incomplete"))
+        st, _b = self.call("/api/seva/basic", "POST", {"name": "Asha Devi", "state": "Bihar", "district": "Patna", "consent": True}, tok); self.assertEqual(st, 200)
         st, r = self.call("/api/seva/applications", "POST", {"category_id": "ration-card", "title": "New ration card"}, tok)
         self.assertEqual(st, 200); self.assertTrue(r["ok"])
         ref = r["ref_no"]
@@ -101,7 +103,7 @@ class API(unittest.TestCase):
         st, l = self.call("/api/seva/applications", tok=tok)
         self.assertEqual(len(l["items"]), 1)
         st, cl = self.call("/api/seva/consents", tok=tok)
-        self.assertEqual(len(cl["items"]), 1)
+        self.assertEqual(len(cl["items"]), 2)  # identity_basic + operator_document_access
     def test_create_validation(self):
         u = self.svc.register("9444444444", "Diya")
         st, r = self.call("/api/seva/applications", "POST", {"category_id": "nope"}, u["token"])

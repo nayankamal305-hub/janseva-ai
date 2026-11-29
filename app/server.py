@@ -89,7 +89,7 @@ def make_handler(svc, admin_token, rate=120):
                 from . import sevadmin
                 _cfg = sevadmin.public_config(svc.db, {})
                 return self._send(200, json.dumps({"name": _cfg["brand_name"], "short_name": _cfg["brand_short"], "start_url": "/", "display": "standalone", "background_color": "#f6f8fc", "theme_color": "#0b2a6b", "icons": [{"src": "/static/brand/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "/static/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "/static/brand/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}).encode(), "application/manifest+json")
-            if path == "/sw.js": return self._send(200, "const C='jansevaai-v63';\nself.addEventListener('install',e=>{self.skipWaiting()});\nself.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim())));\nself.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/')||u.pathname==='/sw.js')return;\ne.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{if(r&&r.ok&&r.status===200){const k=r.clone();caches.open(C).then(c=>c.put(e.request,k)).catch(()=>{});return r}\nreturn caches.match(e.request).then(m=>m||r)}).catch(()=>caches.match(e.request).then(m=>m||caches.match('/'))))});".encode(), "application/javascript", {"Cache-Control": "no-store"})
+            if path == "/sw.js": return self._send(200, "const C='jansevaai-v64';\nself.addEventListener('install',e=>{self.skipWaiting()});\nself.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim())));\nself.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/')||u.pathname==='/sw.js')return;\ne.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{if(r&&r.ok&&r.status===200){const k=r.clone();caches.open(C).then(c=>c.put(e.request,k)).catch(()=>{});return r}\nreturn caches.match(e.request).then(m=>m||r)}).catch(()=>caches.match(e.request).then(m=>m||caches.match('/'))))});".encode(), "application/javascript", {"Cache-Control": "no-store"})
             if path == "/api/health": return self._json(200, {"ok": True, "version": "0.3", "time": now(), "db": "postgres" if getattr(svc.db, "pg", False) else "sqlite", "photo_storage": storage.from_env(os.environ, UPLOADS).kind})
             if path.startswith("/static/"):
                 rel = os.path.normpath(path[len("/static/"):]).lstrip("/")
@@ -126,13 +126,14 @@ def make_handler(svc, admin_token, rate=120):
                                         "brand_name": cfg["brand_name"], "brand_short": cfg["brand_short"],
                                         "wa_number": cfg["wa_number"], "whatsapp_status": cfg["whatsapp_status"]})
             if path.startswith("/api/admin/"):
-                _new = path[len("/api/admin/"):] in ("overview", "citizens", "staff", "operators", "catalog", "translations", "audit", "settings")
+                _new = path[len("/api/admin/"):] in ("overview", "citizens", "staff", "operators", "applications", "catalog", "translations", "audit", "settings")
                 if _new:
                     from . import sevadmin
                     a = self._adm()
                     if not (a and roles.can(a["role"], "seva.admin")): return self._json(403, {"error": "super admin only"})
                     if path == "/api/admin/overview": return self._json(200, sevadmin.overview(svc.db))
                     if path == "/api/admin/citizens": return self._json(200, {"items": sevadmin.list_citizens(svc.db, q.get("q", ""))})
+                    if path == "/api/admin/applications": return self._json(200, sevadmin.applications(svc.db, q.get("status", ""), q.get("view", "all"), q.get("q", "")))
                     if path == "/api/admin/operators": return self._json(200, sevadmin.operator_stats(svc.db))
                     if path == "/api/admin/staff": return self._json(200, {"items": sevadmin.list_staff(svc.db), "roles": sevadmin.EDITABLE_ROLES})
                     if path == "/api/admin/catalog": return self._json(200, sevadmin.catalog_full(svc.db))
@@ -248,7 +249,9 @@ def make_handler(svc, admin_token, rate=120):
             u = self._user()
             if path == "/api/seva/profile":
                 from . import seva
-                return self._json(200, seva.get_profile(svc.db, u["id"])) if u else self._json(401, {"error": "login"})
+                if not u: return self._json(401, {"error": "login"})
+                _p = dict(seva.get_profile(svc.db, u["id"])); _p["basic_complete"] = seva.basic_complete(svc.db, u["id"]); _p["name"] = u.get("name") or ""
+                return self._json(200, _p)
             if path == "/api/seva/applications":
                 from . import seva
                 return self._json(200, {"items": seva.list_applications(svc.db, u["id"])}) if u else self._json(401, {"error": "login"})
@@ -401,7 +404,12 @@ def make_handler(svc, admin_token, rate=120):
                 if not u: return self._json(401, {"error": "login"})
                 if path == "/api/seva/profile":
                     return self._json(200, seva.upsert_profile(svc.db, u["id"], d))
+                if path == "/api/seva/basic":
+                    r = seva.save_basic(svc.db, u["id"], d.get("name"), d.get("state"), d.get("district"), bool(d.get("consent")))
+                    return self._json(200 if r.get("ok") else 422, r)
                 if path == "/api/seva/applications":
+                    if not seva.basic_complete(svc.db, u["id"]):
+                        return self._json(422, {"ok": False, "code": "profile_incomplete", "error": "Please complete your basic details first (name, state, district)."})
                     r = seva.create_application(svc.db, u, d.get("category_id", ""), d.get("title", ""), d.get("service_id"))
                     return self._json(200 if r.get("ok") else 422, r)
                 if path == "/api/seva/consents":

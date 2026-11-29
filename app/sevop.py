@@ -10,6 +10,9 @@ from . import seva, sevdoc
 
 def _mask(phone):
     p = (phone or "").strip()
+    if "@" in p:
+        n, _, dom = p.partition("@")
+        return (n[:1] + "***@" + dom) if n else p
     return ("*" * 6 + p[-4:]) if len(p) >= 10 else p
 
 def queue(db, status=None, admin=None, view="all"):
@@ -17,7 +20,7 @@ def queue(db, status=None, admin=None, view="all"):
     state, plus those whose citizen has not stated a state (never hide work by guessing)."""
     admin = admin or {}
     q = """SELECT a.ref_no, a.category_id, a.title, a.status, a.created_at, a.updated_at, a.assigned_to, a.assigned_at,
-                  u.name AS citizen_name, u.phone AS citizen_phone, cp.state AS citizen_state, ad.name AS assigned_name
+                  u.name AS citizen_name, u.phone AS citizen_phone, cp.state AS citizen_state, cp.district AS citizen_district, ad.name AS assigned_name
            FROM applications a JOIN users u ON u.id=a.user_id
            LEFT JOIN citizen_profiles cp ON cp.user_id=a.user_id
            LEFT JOIN admin_users ad ON ad.id=a.assigned_to WHERE 1=1"""

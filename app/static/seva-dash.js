@@ -72,7 +72,7 @@ async function boot(){
   await loadCatalog();await loadApps();await loadDocs();await loadNotifs();await loadConsents();showDash();
  }catch(e){if(e&&e.auth){T='';LS.removeItem('jt');showLogin()}else{showLogin()}}
 }
-function showDash(){$('loginView').classList.add('hide');$('dashView').classList.remove('hide');$('logoutB').classList.remove('hide');renderAll();}
+function showDash(){if(PROFILE&&PROFILE.basic_complete===false)setTimeout(openBasic,400);$('loginView').classList.add('hide');$('dashView').classList.remove('hide');$('logoutB').classList.remove('hide');renderAll();}
 
 const HI=()=>LANG=='hi';
 var LMODE='login';
@@ -132,7 +132,7 @@ async function loadNotifs(){NOTIFS=(await api('GET','/api/seva/notifications')).
 async function loadConsents(){CONS=(await api('GET','/api/seva/consents')).items||[];}
 function fillStates(){
  const states=["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"];
- ['qState','pState'].forEach(id=>{const s=$(id);if(!s.options.length||s.options.length<2)s.innerHTML='<option value="">--</option>'+states.map(x=>'<option>'+x+'</option>').join('')});
+ ['qState','pState','bState'].forEach(id=>{const s=$(id);if(!s.options.length||s.options.length<2)s.innerHTML='<option value="">--</option>'+states.map(x=>'<option>'+x+'</option>').join('')});
 }
 
 /* ---------- render ---------- */
@@ -254,7 +254,25 @@ async function openApp(ref){
 
 /* ---------- new application ---------- */
 let newCat='';
+function basicTexts(){
+ const hi=LANG=='hi';
+ $('bTitle').textContent=hi?'अपना विवरण पूरा करें':'Complete your details';
+ $('bHelp').textContent=hi?'ताकि सहायक आपकी पहचान कर सकें और आपका आवेदन सही जगह पहुंचे। आधार, PAN या कोई संवेदनशील ID यहां नहीं मांगी जाती।':'So our helpers can identify you and route your request correctly. We do not ask for Aadhaar, PAN or any sensitive ID here.';
+ $('bNameL').textContent=hi?'पूरा नाम':'Full name';$('bStateL').textContent=hi?'राज्य / केंद्र शासित प्रदेश':'State / UT';$('bDistL').textContent=hi?'जिला':'District';
+ $('bConsentL').textContent=hi?'मैं सहमत हूं कि Seva Setu मेरा नाम, राज्य और जिला केवल मेरी पहचान और आवेदन आगे बढ़ाने के लिए उपयोग करे। सहायक मेरा नाम, राज्य, जिला और छुपा हुआ संपर्क देखेंगे। मैं इसे प्रोफ़ाइल में बदल सकता/सकती हूं।':'I agree that Seva Setu uses my name, state and district only to identify me and process my requests. Helpers see my name, state, district and a masked contact. I can change this in my profile.';
+ $('bSave').textContent=hi?'सेव करें':'Save';
+}
+function openBasic(){basicTexts();$('bName').value=(PROFILE&&PROFILE.name)||'';$('bState').value=(PROFILE&&PROFILE.state)||'';$('bDist').value=(PROFILE&&PROFILE.district)||'';$('bConsent').checked=false;$('bMsg').textContent='';$('basicSheet').hidden=false}
+$('basicClose').onclick=()=>{$('basicSheet').hidden=true};
+$('bSave').onclick=async()=>{
+ const m=$('bMsg');m.classList.remove('err');
+ try{
+  await api('POST','/api/seva/basic',{name:$('bName').value,state:$('bState').value,district:$('bDist').value,consent:$('bConsent').checked});
+  PROFILE=await api('GET','/api/seva/profile');$('basicSheet').hidden=true;renderAll();
+  if(window.__afterBasic){const f=window.__afterBasic;window.__afterBasic=null;f()}
+ }catch(e){m.textContent=(e&&e.error)||'Failed';m.classList.add('err')}};
 function openNew(){
+ if(PROFILE&&PROFILE.basic_complete===false){window.__afterBasic=openNew;openBasic();return}
  const g=$('catGrid');newCat='';
  g.innerHTML=(CATALOG.categories||[]).map(c=>'<button class="cat" data-c="'+esc(c.slug||c.id)+'">'+esc(catName(c.slug||c.id))+'</button>').join('');
  g.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{g.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x==b));newCat=b.getAttribute('data-c')});

@@ -25,6 +25,7 @@ def overview(db):
         "citizens": db.one("SELECT COUNT(*) c FROM users")["c"],
         "applications": db.one("SELECT COUNT(*) c FROM applications")["c"],
         "applications_by_status": by_status,
+        "new_unclaimed_applications": db.one("SELECT COUNT(*) c FROM applications WHERE assigned_to IS NULL")["c"],
         "pending_applications": sum(c for s, c in by_status.items() if s not in ("closed", "resolved_verified")),
         "documents": db.one("SELECT COUNT(*) c FROM seva_documents WHERE deleted=0")["c"],
         "complaints": db.one("SELECT COUNT(*) c FROM complaints")["c"],
@@ -35,6 +36,28 @@ def overview(db):
         "jobs_last_fetch": get_settings(db).get("jobs_last_ok", ""),
         "jobs_last_error": get_settings(db).get("jobs_last_error", ""),
     }
+
+
+def applications(db, status="", view="all", q=""):
+    from .sevop import _mask
+    sql = """SELECT a.ref_no, a.title, a.category_id, a.status, a.created_at, a.updated_at, a.assigned_to, ad.name AS assigned_name,
+                    u.name AS citizen_name, u.phone AS contact, cp.state, cp.district
+             FROM applications a JOIN users u ON u.id=a.user_id
+             LEFT JOIN citizen_profiles cp ON cp.user_id=a.user_id LEFT JOIN admin_users ad ON ad.id=a.assigned_to WHERE 1=1"""
+    args = []
+    if status: sql += " AND a.status=?"; args.append(status)
+    if view == "unclaimed": sql += " AND a.assigned_to IS NULL"
+    elif view == "claimed": sql += " AND a.assigned_to IS NOT NULL"
+    sql += " ORDER BY a.id DESC LIMIT 300"
+    rows = db.all(sql, tuple(args))
+    ql = (q or "").strip().lower()
+    out = []
+    for r in rows:
+        r["contact"] = _mask(r["contact"])
+        if r["assigned_to"] == 0 and not r.get("assigned_name"): r["assigned_name"] = "Super admin"
+        if ql and ql not in ("%s %s %s" % (r["ref_no"], r["title"] or "", r["citizen_name"] or "")).lower(): continue
+        out.append(r)
+    return {"items": out, "unclaimed_total": db.one("SELECT COUNT(*) c FROM applications WHERE assigned_to IS NULL")["c"]}
 
 
 # ---- citizens

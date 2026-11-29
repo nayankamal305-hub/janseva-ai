@@ -200,3 +200,22 @@ def record_consent(db, user_id, scope, granted, application_id=None, text_versio
 
 def consents(db, user_id):
     return db.all("SELECT id,scope,granted,text_version,ts,revoked_at,application_id FROM consent_records WHERE user_id=? ORDER BY id DESC", (user_id,))
+
+
+# ---- v6.2: basic identity details (minimal, with consent). No Aadhaar/PAN or other sensitive IDs.
+def basic_complete(db, user_id):
+    u = db.one("SELECT name FROM users WHERE id=?", (user_id,))
+    p = db.one("SELECT state,district FROM citizen_profiles WHERE user_id=?", (user_id,)) or {}
+    return bool(u and len((u.get("name") or "").strip()) >= 2 and (p.get("state") or "").strip() and (p.get("district") or "").strip())
+
+def save_basic(db, user_id, name, state, district, consent):
+    name = " ".join((name or "").split())[:80]
+    state = (state or "").strip()[:60]; district = (district or "").strip()[:60]
+    if len(name) < 2: return {"ok": False, "error": "Please enter your full name."}
+    if not state: return {"ok": False, "error": "Please choose your state."}
+    if len(district) < 2: return {"ok": False, "error": "Please enter your district."}
+    if not consent: return {"ok": False, "error": "Please tick the box to allow us to use these details."}
+    db.run("UPDATE users SET name=? WHERE id=?", (name, user_id))
+    upsert_profile(db, user_id, {"state": state, "district": district})
+    record_consent(db, user_id, "identity_basic", True)
+    return {"ok": True}

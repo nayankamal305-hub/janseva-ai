@@ -163,6 +163,21 @@
  </section>
 </main>
 
+<!-- Basic details sheet (v6.2) -->
+<div id="basicSheet" class="modal" hidden>
+ <div class="msheet">
+  <button class="mclose" id="basicClose" aria-label="Close">&times;</button>
+  <h3 id="bTitle">Complete your details</h3>
+  <p class="mut" id="bHelp"></p>
+  <label class="fld"><span id="bNameL">Full name</span><input id="bName" autocomplete="name" maxlength="80"></label>
+  <label class="fld"><span id="bStateL">State / UT</span><select id="bState"></select></label>
+  <label class="fld"><span id="bDistL">District</span><input id="bDist" autocomplete="address-level2" maxlength="60"></label>
+  <label class="chk" style="display:flex;gap:10px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="bConsent" style="margin-top:4px"><span id="bConsentL"></span></label>
+  <button class="btn btn-saffron" id="bSave">Save</button>
+  <p id="bMsg" class="lmsg" role="status"></p>
+ </div>
+</div>
+
 <!-- New application sheet -->
 <div id="newSheet" class="modal" hidden>
  <div class="msheet">
@@ -180,5 +195,5 @@
 <footer class="dfoot">
  <a href="/p/privacy" data-t="foot.privacy">Privacy</a><a href="/p/contact" data-t="foot.contact">Contact</a><a href="/p/disclaimer" data-t="foot.disclaimer">Disclaimer</a>
 </footer>
-<script src="/static/seva-dash.js?v=3"></script>
+<script src="/static/seva-dash.js?v=4"></script>
 </body></html>

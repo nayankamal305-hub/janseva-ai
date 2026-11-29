@@ -1,0 +1,62 @@
+from app.db import guard_test_database_url as _g; _g()
+import os, sys, json, tempfile, unittest, threading, urllib.request, urllib.error
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from http.server import ThreadingHTTPServer
+from app.db import DB
+from app.service import Service
+from app.server import make_handler
+from app import accounts, seva
+
+class V62(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.svc = Service(DB(os.path.join(tempfile.mkdtemp(), "a.db")), env={})
+        cls.srv = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(cls.svc, "SUPER", 600))
+        cls.port = cls.srv.server_address[1]
+        threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
+    @classmethod
+    def tearDownClass(cls): cls.srv.shutdown()
+    def call(self, path, method="GET", body=None, tok=None):
+        req = urllib.request.Request("http://127.0.0.1:%d%s" % (self.port, path), method=method)
+        if tok: req.add_header("Authorization", "Bearer " + tok)
+        data = None
+        if body is not None: data = json.dumps(body).encode(); req.add_header("Content-Type", "application/json")
+        try:
+            r = urllib.request.urlopen(req, data, timeout=10); return r.status, json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            try: return e.code, json.loads(e.read().decode())
+            except Exception: return e.code, {}
+    def test_flow(self):
+        u = self.svc.register("asha@example.com", ""); tok = u["token"]
+        # existing user is NOT locked out: can read profile, sees basic_complete false
+        st, p = self.call("/api/seva/profile", tok=tok); self.assertEqual(st, 200); self.assertFalse(p["basic_complete"])
+        # cannot create an application until details are saved
+        st, r = self.call("/api/seva/applications", "POST", {"category_id": "income-certificate"}, tok)
+        self.assertEqual((st, r["code"]), (422, "profile_incomplete"))
+        # validation: consent, name, state, district required
+        for bad in ({"name": "A", "state": "Bihar", "district": "Patna", "consent": True},
+                    {"name": "Asha", "state": "", "district": "Patna", "consent": True},
+                    {"name": "Asha", "state": "Bihar", "district": "", "consent": True},
+                    {"name": "Asha", "state": "Bihar", "district": "Patna", "consent": False}):
+            self.assertEqual(self.call("/api/seva/basic", "POST", bad, tok)[0], 422)
+        self.assertEqual(self.call("/api/seva/basic", "POST", {"name": "Asha Devi", "state": "Bihar", "district": "Patna", "consent": True}, tok)[0], 200)
+        self.assertTrue(self.call("/api/seva/profile", tok=tok)[1]["basic_complete"])
+        self.assertTrue(self.svc.db.one("SELECT id FROM consent_records WHERE user_id=? AND scope='identity_basic'", (u["id"],)))
+        st, r = self.call("/api/seva/applications", "POST", {"category_id": "income-certificate", "title": "Income cert"}, tok)
+        self.assertEqual(st, 200); ref = r["ref_no"]
+        # appears at once for admin and operator as unclaimed, with masked contact
+        a = self.call("/api/admin/applications?view=unclaimed", tok="SUPER")[1]
+        row = [x for x in a["items"] if x["ref_no"] == ref][0]
+        self.assertIsNone(row["assigned_to"]); self.assertEqual(row["citizen_name"], "Asha Devi"); self.assertEqual(row["state"], "Bihar")
+        self.assertNotIn("asha@example.com", json.dumps(a)); self.assertEqual(row["contact"], "a***@example.com")
+        self.assertGreaterEqual(self.call("/api/admin/overview", tok="SUPER")[1]["new_unclaimed_applications"], 1)
+        optok = accounts.create_admin(self.svc.db, "Op", "seva_operator")
+        q = self.call("/api/op/applications?view=unclaimed", tok=optok)[1]["items"]
+        qr = [x for x in q if x["ref_no"] == ref][0]
+        self.assertNotIn("asha@example.com", json.dumps(q)); self.assertEqual(qr["citizen_state"], "Bihar")
+        # claimed disappears from the unclaimed view
+        self.call("/api/op/applications/%s/claim" % ref, "POST", {}, optok)
+        self.assertNotIn(ref, [x["ref_no"] for x in self.call("/api/admin/applications?view=unclaimed", tok="SUPER")[1]["items"]])
+        # operator cannot read admin list
+        self.assertEqual(self.call("/api/admin/applications", tok=optok)[0], 403)
+if __name__ == "__main__": unittest.main()

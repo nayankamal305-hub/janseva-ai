@@ -26,13 +26,13 @@ function loadTab(name){
  $$("#tabs .tab").forEach(function(b){var on=b.getAttribute("data-tab")===name;b.className="tab btn "+(on?"btn-navy":"btn-ghost")});
  $$(".tabpane").forEach(function(p){p.classList.add("hide")});
  $("tab-"+name).classList.remove("hide");
- ({overview:loadOverview,citizens:loadCitizens,staff:loadStaff,operators:loadOperators,catalog:loadCatalog,translations:loadTranslations,settings:loadSettings,audit:loadAudit})[name]();
+ ({overview:loadOverview,citizens:loadCitizens,staff:loadStaff,operators:loadOperators,applications:loadApplications,catalog:loadCatalog,translations:loadTranslations,settings:loadSettings,audit:loadAudit})[name]();
 }
 
 /* overview */
 async function loadOverview(){
  var o=await api("GET","/api/admin/overview");
- var stats=[["citizens","Citizens"],["applications","Applications"],["pending_applications","Pending"],["documents","Documents"],["complaints","Complaints"],["staff","Staff tokens"],["verified_submissions","Verified submissions"],["schemes","Active schemes"]];
+ var stats=[["citizens","Citizens"],["applications","Applications"],["new_unclaimed_applications","New (unclaimed)"],["pending_applications","Pending"],["documents","Documents"],["complaints","Complaints"],["staff","Staff tokens"],["verified_submissions","Verified submissions"],["schemes","Active schemes"]];
  $("statGrid").innerHTML=stats.map(function(s){return '<div class="stat"><b>'+esc(o[s[0]])+'</b><span>'+s[1]+"</span></div>"}).join("");
  var rows=Object.keys(o.applications_by_status||{}).map(function(k){return "<tr><td>"+esc(k)+"</td><td>"+o.applications_by_status[k]+"</td></tr>"}).join("");
  $("statusTbl").innerHTML="<tr><th>Status</th><th>Count</th></tr>"+(rows||'<tr><td colspan="2">No applications yet</td></tr>');
@@ -196,6 +196,17 @@ async function loadOperators(){
   }catch(e){$("opMsg").textContent=e.message;$("opMsg").className="msg err"}
  }});
 }
+async function loadApplications(){
+ var r=await api("GET","/api/admin/applications?view="+$("apView").value+"&q="+encodeURIComponent($("apQ").value));
+ $("apCount").textContent="Unclaimed applications in total: "+r.unclaimed_total+" · shown: "+r.items.length;
+ $("apList").innerHTML=r.items.map(function(a){
+  return "<div class='opc'><div class='oph'><b>"+esc(a.title||a.category_id)+"</b>"+(a.assigned_to==null?'<span class="pill warn">Unclaimed</span>':'<span class="pill ok">'+esc(a.assigned_name||"claimed")+'</span>')+"</div>"+
+   "<div class='ops'>"+esc(a.ref_no)+" · "+esc(a.status)+"</div>"+
+   "<div class='ops'>"+esc(a.citizen_name||"(no name)")+" · "+esc(a.contact||"")+"</div>"+
+   "<div class='ops'>"+esc([a.district,a.state].filter(Boolean).join(", ")||"state not given")+" · "+esc((a.created_at||"").slice(0,16))+"</div></div>";
+ }).join("")||"<p>No applications yet.</p>";
+}
+$("apView").onchange=loadApplications;$("apQ").oninput=function(){clearTimeout(window.__apt);window.__apt=setTimeout(loadApplications,350)};
 $("asGo").onclick=async function(){var m=$("asMsg");try{var x=await api("POST","/api/op/applications/"+encodeURIComponent($("asRef").value.trim())+"/assign",{operator_id:parseInt($("asOp").value)});m.className="msg ok";m.textContent="Assigned to "+x.name;loadOperators()}catch(e){m.className="msg err";m.textContent=e.message}};
 $("asNo").onclick=async function(){var m=$("asMsg");try{await api("POST","/api/op/applications/"+encodeURIComponent($("asRef").value.trim())+"/assign",{operator_id:null});m.className="msg ok";m.textContent="Unassigned"}catch(e){m.className="msg err";m.textContent=e.message}};
 })();

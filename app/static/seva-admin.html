@@ -47,6 +47,7 @@ h3.sec{margin:18px 0 6px}
    <button class="tab btn btn-navy" data-tab="overview">Overview</button>
    <button class="tab btn btn-ghost" data-tab="citizens">Citizens</button>
    <button class="tab btn btn-ghost" data-tab="staff">Staff</button>
+   <button class="tab btn btn-ghost" data-tab="applications">Applications</button>
    <button class="tab btn btn-ghost" data-tab="operators">Operators</button>
    <button class="tab btn btn-ghost" data-tab="catalog">Catalog</button>
    <button class="tab btn btn-ghost" data-tab="translations">Translations</button>
@@ -66,6 +67,14 @@ h3.sec{margin:18px 0 6px}
    <div class="frm" style="grid-template-columns:1fr auto"><input id="citQ" placeholder="search phone or name"><button class="btn btn-navy" id="citGo">Search</button></div>
    <div class="tblwrap"><table class="tbl" id="citTbl"></table></div>
    <div class="note">Suspending blocks the citizen's login immediately (their token stops working). It does not delete their data. Record a reason - it goes to the audit log.</div>
+  </div>
+
+  <div id="tab-applications" class="tabpane hide">
+   <h3 class="sec">All citizen applications</h3>
+   <div class="note">Every application a citizen starts appears here at once, as <b>Unclaimed</b>, and in the operator queue. Contact details are masked.</div>
+   <div class="frm" style="grid-template-columns:1fr 1fr"><select id="apView"><option value="all">All</option><option value="unclaimed">Unclaimed (new)</option><option value="claimed">Claimed</option></select><input id="apQ" placeholder="search ref, title, name"></div>
+   <div id="apCount" class="note"></div>
+   <div id="apList" class="opgrid"></div>
   </div>
 
   <div id="tab-operators" class="tabpane hide">
@@ -133,5 +142,5 @@ h3.sec{margin:18px 0 6px}
   </div>
  </section>
 </main>
-<script src="/static/seva-admin.js?v=4"></script>
+<script src="/static/seva-admin.js?v=5"></script>
 </body></html>

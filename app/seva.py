@@ -161,8 +161,9 @@ def get_application(db, ref, user_id=None):
     a["submissions"] = db.all("SELECT portal,method,ack_no,verified,ts FROM government_submissions WHERE application_id=?", (a["id"],))
     if user_id is not None:
         # citizen view: show only the helper's display name, never ids or internal actors
-        o = db.one("SELECT name FROM admin_users WHERE id=?", (a.get("assigned_to"),)) if a.get("assigned_to") else None
+        o = db.one("SELECT name,wa_number FROM admin_users WHERE id=?", (a.get("assigned_to"),)) if a.get("assigned_to") else None
         a["handled_by"] = o["name"] if o else ("Seva Setu team" if a.get("assigned_to") == 0 else "")
+        a["handled_by_wa"] = (o.get("wa_number") or "") if o else ""
         a.pop("assigned_to", None); a.pop("assigned_at", None)
         for h in a["history"]: h.pop("actor", None)
     return a

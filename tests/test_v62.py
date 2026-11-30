@@ -59,4 +59,20 @@ class V62(unittest.TestCase):
         self.assertNotIn(ref, [x["ref_no"] for x in self.call("/api/admin/applications?view=unclaimed", tok="SUPER")[1]["items"]])
         # operator cannot read admin list
         self.assertEqual(self.call("/api/admin/applications", tok=optok)[0], 403)
+
+class WA(V62):
+    def test_operator_wa_shown_to_citizen(self):
+        st, r = self.call("/api/admin/staff", "POST", {"name": "Ravi", "role": "seva_operator", "wa_number": "98765 43210"}, "SUPER"); self.assertEqual(st, 200)
+        self.assertEqual(self.call("/api/admin/staff", "POST", {"name": "Bad", "role": "seva_operator", "wa_number": "12"}, "SUPER")[0], 422)
+        oid = [x for x in self.call("/api/admin/staff", tok="SUPER")[1]["items"] if x["name"] == "Ravi"][0]
+        self.assertEqual(oid["wa_number"], "919876543210")
+        u = self.svc.register("wa@example.com", "W"); tok = u["token"]
+        self.call("/api/seva/basic", "POST", {"name": "Wa User", "state": "Bihar", "district": "Patna", "consent": True}, tok)
+        ref = self.call("/api/seva/applications", "POST", {"category_id": "income-certificate"}, tok)[1]["ref_no"]
+        self.assertEqual(self.call("/api/seva/applications/" + ref, tok=tok)[1]["handled_by_wa"], "")
+        self.assertEqual(self.call("/api/op/applications/%s/assign" % ref, "POST", {"operator_id": oid["id"]}, "SUPER")[0], 200)
+        a = self.call("/api/seva/applications/" + ref, tok=tok)[1]
+        self.assertEqual((a["handled_by"], a["handled_by_wa"]), ("Ravi", "919876543210"))
+        self.assertEqual(self.call("/api/admin/staff/%d/wa" % oid["id"], "POST", {"wa_number": ""}, "SUPER")[0], 200)
+        self.assertEqual(self.call("/api/seva/applications/" + ref, tok=tok)[1]["handled_by_wa"], "")
 if __name__ == "__main__": unittest.main()

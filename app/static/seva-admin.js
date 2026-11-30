@@ -92,7 +92,7 @@ async function loadStaff(){
 }
 $("stfGo").onclick=async function(){
  try{
-  var r=await api("POST","/api/admin/staff",{name:$("stfName").value,role:$("stfRole").value});
+  var r=await api("POST","/api/admin/staff",{name:$("stfName").value,role:$("stfRole").value,wa_number:$("stfWa").value});
   $("stfMsg").className="msg ok";
   $("stfMsg").innerHTML="Token for <b>"+esc(r.name)+"</b> ("+esc(r.role)+") - copy it now, it is shown once:<br><code style='word-break:break-all'>"+esc(r.token)+"</code>";
   $("stfName").value="";loadStaffList();
@@ -178,10 +178,12 @@ async function loadOperators(){
   return "<div class='opc'><div class='oph'><b>"+esc(s.name)+"</b> "+(s.active?'<span class="pill ok">active</span>':'<span class="pill warn">revoked</span>')+"</div>"+
    "<div class='ops'>"+esc(s.role)+" / "+esc([s.scope_state,s.scope_city].filter(Boolean).join("/")||"all areas")+"</div>"+
    "<div class='opn'><div><b>"+s.handled+"</b><span>Handled</span></div><div><b>"+s.in_progress+"</b><span>In progress</span></div><div><b>"+s.done+"</b><span>Done</span></div><div><b>"+s.submissions+"</b><span>Submissions</span></div></div>"+
+   "<div class='ops'>WhatsApp shown to citizens: "+esc(s.wa_number?("+"+s.wa_number):"not set")+" <button class='btn btn-ghost sm' data-wa='"+s.id+"'>Set</button></div>"+
    "<div class='ops'>Last activity: "+esc((s.last_activity||"none yet").slice(0,16))+"</div>"+
    "<div class='cta'><button class='btn btn-ghost sm' data-re='"+s.id+"'>Reissue token</button> "+(s.active?"<button class='btn btn-ghost sm' data-rv='"+s.id+"'>Revoke</button>":"")+"</div></div>";
  }).join("")||"<p>No operators yet. Create one in the Staff tab.</p>";
  $("asOp").innerHTML=r.items.filter(function(s){return s.active&&s.role!=="super_admin"}).map(function(s){return "<option value='"+s.id+"'>"+esc(s.name)+"</option>"}).join("");
+ $$("#opTbl [data-wa]").forEach(function(b){b.onclick=async function(){var n=window.prompt("WhatsApp number to show citizens (10 digits or with country code). Leave empty to hide.","");if(n===null)return;try{await api("POST","/api/admin/staff/"+b.getAttribute("data-wa")+"/wa",{wa_number:n});loadOperators()}catch(e){$("opMsg").textContent=e.message;$("opMsg").className="msg err"}}});
  $$("#opTbl [data-rv]").forEach(function(b){b.onclick=async function(){
   if(!window.confirm("Revoke this token? The person loses access immediately."))return;
   var x=await api("POST","/api/admin/staff/"+b.getAttribute("data-rv")+"/disable",{}).catch(function(e){return {error:e.message}});

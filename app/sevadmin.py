@@ -1,3 +1,4 @@
+import re
 """Phase 6 (Seva Setu India): super-admin control centre.
 
 Every function takes an already-authenticated admin row (from accounts.admin_by_token);
@@ -99,14 +100,21 @@ def is_suspended(db, user_id):
 
 # ---- staff (operators and other admin roles)
 def list_staff(db):
-    rows = db.all("SELECT id,name,role,scope_state,scope_city,department,created_at,(token IS NOT NULL) active FROM admin_users ORDER BY id DESC")
+    rows = db.all("SELECT id,name,role,scope_state,scope_city,department,created_at,wa_number,(token IS NOT NULL) active FROM admin_users ORDER BY id DESC")
     return rows
 
 
-def create_staff(db, name, role, admin, scope_state=None, scope_city=None, department=None):
+def clean_wa(x):
+    d = re.sub(r"\D", "", x or "")
+    if len(d) == 10: d = "91" + d
+    return d if 11 <= len(d) <= 15 else ""
+
+def create_staff(db, name, role, admin, scope_state=None, scope_city=None, department=None, wa=None):
     name = (name or "").strip()[:80]
     if not name or role not in EDITABLE_ROLES: return None
+    if wa and not clean_wa(wa): return None
     tok = accounts.create_admin(db, name, role, scope_state, scope_city, department)
+    if wa: db.run("UPDATE admin_users SET wa_number=? WHERE token=?", (clean_wa(wa), tok))
     db.audit(_actor(admin), "staff_created", "%s (%s)" % (name, role))
     return {"name": name, "role": role, "token": tok}
 
@@ -117,7 +125,7 @@ def operator_stats(db):
     """Per-operator counts from application_status_history (actor 'operator:<id>').
     handled = distinct applications this operator changed; done = those now in a final status.
     Changes made before v6.0 by the same actor id are counted too; unattributed ones are not."""
-    ops = db.all("SELECT id,name,role,scope_state,scope_city,department,created_at,(token IS NOT NULL) active FROM admin_users ORDER BY id DESC")
+    ops = db.all("SELECT id,name,role,scope_state,scope_city,department,created_at,wa_number,(token IS NOT NULL) active FROM admin_users ORDER BY id DESC")
     hist = db.all("SELECT h.actor actor, h.application_id aid, h.ts ts, a.status st FROM application_status_history h JOIN applications a ON a.id=h.application_id WHERE h.actor LIKE 'operator:%'")
     subs = db.all("SELECT submitted_by sb, COUNT(*) c FROM government_submissions WHERE submitted_by LIKE 'operator:%' GROUP BY submitted_by")
     sub_by = {r["sb"]: r["c"] for r in subs}
@@ -148,6 +156,14 @@ def reissue_staff(db, staff_id, admin):
     db.run("UPDATE admin_users SET token=? WHERE id=?", (tok, staff_id))
     db.audit(_actor(admin), "staff_token_reissued", "%s (%s)" % (row["name"], row["role"]))
     return {"id": staff_id, "name": row["name"], "role": row["role"], "token": tok}
+
+
+def set_staff_wa(db, staff_id, wa, admin):
+    if not db.one("SELECT id FROM admin_users WHERE id=?", (staff_id,)): return None
+    n = clean_wa(wa) if wa else ""
+    if wa and not n: return None
+    db.run("UPDATE admin_users SET wa_number=? WHERE id=?", (n or None, staff_id))
+    db.audit(_actor(admin), "staff_wa_set", str(staff_id)); return {"id": staff_id, "wa_number": n}
 
 
 def disable_staff(db, staff_id, admin):

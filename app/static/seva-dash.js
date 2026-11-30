@@ -234,7 +234,7 @@ async function openApp(ref){
  const vaultOpts=DOCS.map(x=>'<option value="'+x.id+'">'+esc(x.filename)+'</option>').join('');
  d.innerHTML='<button class="btn btn-ghost" id="backL">&larr; '+(LANG=='hi'?'सूची':'Back')+'</button>'+
   '<div class="card"><h3>'+esc(a.title||catName(a.category_id))+'</h3>'+
-  '<div class="honest" style="margin:6px 0">'+(a.handled_by?(LANG=='hi'?'सहायक: ':'Being handled by: ')+'<b>'+esc(a.handled_by)+'</b>':(LANG=='hi'?'अभी कोई सहायक नहीं चुना गया':'Not picked up by a helper yet'))+'</div>'+
+  '<div class="honest" style="margin:6px 0">'+(a.handled_by?(LANG=='hi'?'सहायक: ':'Being handled by: ')+'<b>'+esc(a.handled_by)+'</b>'+(a.handled_by_wa?' · <a href="https://wa.me/'+esc(a.handled_by_wa)+'?text='+encodeURIComponent((LANG=='hi'?'नमस्ते, आवेदन ':'Hello, about application ')+a.ref_no)+'" target="_blank" rel="noopener">WhatsApp +'+esc(a.handled_by_wa)+'</a>':''):(LANG=='hi'?'अभी कोई सहायक नहीं चुना गया':'Not picked up by a helper yet'))+'</div>'+
   '<div class="ref" style="font-family:ui-monospace,monospace;color:var(--mut);font-size:13px">'+esc(a.ref_no)+' · '+esc(catName(a.category_id))+'</div>'+
   '<div style="margin:10px 0">'+sbadge(a.status)+'</div><div class="honest">'+honestNote(a)+'</div>'+subs+
   '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><a class="btn btn-green" target="_blank" rel="noopener" href="https://wa.me/917033167496?text='+encodeURIComponent((LANG=='hi'?'नमस्ते, मेरे आवेदन ':'Hello, about my application ')+a.ref_no+' ('+slbl(a.status)+')')+'">'+(LANG=='hi'?'इस आवेदन पर WhatsApp से पूछें':'Ask about this on WhatsApp')+'</a>'+

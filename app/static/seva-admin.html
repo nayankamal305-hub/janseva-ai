@@ -91,7 +91,7 @@ h3.sec{margin:18px 0 6px}
 
   <div id="tab-staff" class="tabpane hide">
    <h3 class="sec">Create staff token</h3>
-   <div class="frm" style="grid-template-columns:1fr 1fr auto"><input id="stfName" placeholder="display name"><select id="stfRole"></select><button class="btn btn-navy" id="stfGo">Create</button></div>
+   <div class="frm" style="grid-template-columns:1fr"><input id="stfName" placeholder="display name"><input id="stfWa" placeholder="WhatsApp no. shown to citizens (optional)" inputmode="tel"><select id="stfRole"></select><button class="btn btn-navy" id="stfGo">Create</button></div>
    <div id="stfMsg" class="msg"></div>
    <div class="note">The new token is shown ONCE. Send it to the person over a private channel. Disabling removes the token; it cannot be recovered, create a new one instead. A stored super-admin token can only be disabled with the env super token, and you cannot disable your own token.</div>
    <div class="tblwrap"><table class="tbl" id="stfTbl"></table></div>
@@ -142,5 +142,5 @@ h3.sec{margin:18px 0 6px}
   </div>
  </section>
 </main>
-<script src="/static/seva-admin.js?v=5"></script>
+<script src="/static/seva-admin.js?v=6"></script>
 </body></html>

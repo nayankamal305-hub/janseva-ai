@@ -226,7 +226,8 @@ function bindRows(root){root.querySelectorAll('.appitem').forEach(el=>el.onclick
 async function openApp(ref){
  let a;try{a=await api('GET','/api/seva/applications/'+encodeURIComponent(ref))}catch(e){return}
  $('appList').classList.add('hide');const d=$('appDetail');d.classList.remove('hide');
- const hist=(a.history||[]).map(h=>'<div class="ev"><div class="st">'+slbl(h.status)+'</div><div class="ts">'+esc(h.ts||'')+(h.note?' · '+esc(h.note):'')+'</div></div>').join('');
+ const evs=(a.history||[]).map(h=>({ts:h.ts||'',k:'s',h:h})).concat((a.messages||[]).map(m=>({ts:m.ts||'',k:'m',m:m}))).sort((x,y)=>x.ts<y.ts?-1:x.ts>y.ts?1:0);
+ const hist=evs.map(e=>e.k=='m'?'<div class="ev msgev"><div class="st">&#9993; '+(LANG=='hi'?'सहायक का संदेश':'Message from your helper')+'</div><div class="msgb">'+esc(e.m.body)+'</div><div class="ts">'+esc(e.m.sender_name||'')+' · '+esc(e.ts)+'</div></div>':'<div class="ev"><div class="st">'+slbl(e.h.status)+'</div><div class="ts">'+esc(e.ts)+(e.h.note?' · '+esc(e.h.note):'')+'</div></div>').join('');
  const subs=(a.submissions||[]).map(s=>'<div class="subnote'+(s.verified?'':' unv')+'">'+
   (s.verified?(LANG=='hi'?'✓ Verified submission':'✓ Verified submission'):(LANG=='hi'?'Unverified (manual note)':'Unverified (manual note)'))+
   ' · '+esc(s.portal||'')+(s.ack_no?' · Ack: '+esc(s.ack_no):'')+(s.ts?' · '+esc(s.ts):'')+'</div>').join('');

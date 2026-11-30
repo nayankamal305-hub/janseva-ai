@@ -67,6 +67,9 @@ async function openApp(ref){
   '<div class="ref" style="font-family:ui-monospace,monospace;color:var(--mut);font-size:13px">'+esc(a.ref_no)+' · '+esc(a.category_id)+'</div>'+
   '<div style="margin:10px 0">'+sbadge(a.status)+'</div>'+
   '<div style="margin:8px 0"><button class="btn btn-ghost" id="cpMsg">Copy status message for the citizen</button> <span id="cpOk" class="lmsg"></span></div>'+
+  '<h3 style="margin-top:14px">Messages to the citizen</h3>'+
+  '<div id="msgList">'+((a.messages||[]).map(m=>'<div class="ev"><div class="st">'+esc(m.body)+'</div><div class="ts">'+esc(m.sender_name||'')+' · '+esc(m.ts||'')+'</div></div>').join('')||'<div class="mut" style="font-size:13px">No messages yet.</div>')+'</div>'+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><textarea id="msgBody" maxlength="600" rows="3" placeholder="Message to the citizen (shown on their dashboard for this application)" style="flex:1;min-width:220px;padding:9px;border:1.5px solid var(--line);border-radius:10px;font:inherit"></textarea><button class="btn btn-saffron" id="msgGo">Send message</button></div><p id="msgMsg" class="lmsg" role="status"></p>'+
   '<div class="honest" id="asgn">'+(a.assigned_to==null?'Unclaimed. <button class="btn btn-saffron" id="clGo">Claim this application</button>':(a.assigned_to===ME.id?'Claimed by you. <button class="btn btn-ghost" id="rlGo">Release</button>':'Claimed by '+esc(a.assigned_name||'another operator')+'. You cannot change it unless it is released.'))+' <span id="asMsg" class="lmsg"></span></div>'+
   '<div class="honest">Citizen: '+esc(c.name||'')+' '+esc(c.phone||'')+(c.district?' · '+esc(c.district):'')+(c.state?', '+esc(c.state):'')+(c.preferred_lang?' · lang '+esc(c.preferred_lang):'')+'</div>'+
   '<div style="margin:8px 0">Document access: '+consentState+' <button class="btn btn-ghost" id="reqDocs">Request document access</button></div>'+
@@ -89,6 +92,7 @@ async function openApp(ref){
   '<h3 style="margin-top:14px">Timeline</h3><div class="tl">'+hist+'</div></div>';
  $('backQ').onclick=loadQueue;
  $('cpMsg').onclick=async()=>{const m='Seva Setu: your application '+a.ref_no+' ('+(a.title||a.category_id)+') is now: '+slbl(a.status)+'. This is our assistance status, not a government notice.';try{await navigator.clipboard.writeText(m);$('cpOk').textContent='Copied. Paste it in WhatsApp or SMS yourself.'}catch(e){$('cpOk').textContent=m}};
+ $('msgGo').onclick=async()=>{try{await api('POST','/api/op/applications/'+encodeURIComponent(ref)+'/message',{body:$('msgBody').value});openApp(ref)}catch(e){$('msgMsg').textContent=(e&&e.error)||'Failed'}};
  if($('clGo'))$('clGo').onclick=async()=>{try{await api('POST','/api/op/applications/'+encodeURIComponent(ref)+'/claim',{});openApp(ref)}catch(e){$('asMsg').textContent=(e&&e.error)||'Could not claim'}};
  if($('rlGo'))$('rlGo').onclick=async()=>{try{await api('POST','/api/op/applications/'+encodeURIComponent(ref)+'/release',{});openApp(ref)}catch(e){$('asMsg').textContent=(e&&e.error)||'Failed'}};
  $('reqDocs').onclick=async()=>{try{await api('POST','/api/op/applications/'+encodeURIComponent(ref)+'/request-docs',{});$('docMsg').textContent='Consent request sent to the citizen.'}catch(e){$('docMsg').textContent=(e&&e.error)||'Failed'}};

@@ -105,6 +105,7 @@ def detail(db, ref):
     docs = db.all("""SELECT ad.document_id, ad.label, ad.status, d.filename, d.kind, d.mime, d.size
                      FROM application_documents ad JOIN seva_documents d ON d.id=ad.document_id
                      WHERE ad.application_id=? AND d.deleted=0""", (a["id"],))
+    a["messages"] = messages_for(db, a["id"])
     return {"application": a, "citizen": {"name": u["name"] if u else "", "phone": _mask(u["phone"] if u else ""),
             "state": p.get("state"), "district": p.get("district"), "preferred_lang": p.get("preferred_lang")},
             "documents": docs, "consent": cons, "statuses": seva.STATUSES}
@@ -134,6 +135,23 @@ def record_submission(db, ref, portal, method, ack_no, receipt_url, verified, ad
                               "operator:%s" % admin["id"], receipt_url=(receipt_url or "").strip()[:300], verified=v)
     _notify(db, a["user_id"], a["id"], "submission_recorded", "%s: submission on %s%s" % (ref, portal, " (verified ack)" if v else ""))
     return {"ok": True, "id": sid, "verified": v}
+
+def send_message(db, ref, body, admin):
+    a = db.one("SELECT * FROM applications WHERE ref_no=?", (ref,))
+    if not a: return {"ok": False, "error": "not found"}
+    body = (body or "").strip()[:600]
+    if len(body) < 2: return {"ok": False, "error": "Write a message first."}
+    if a.get("assigned_to") is not None and a["assigned_to"] != admin["id"] and admin.get("role") != "super_admin":
+        return {"ok": False, "error": "claimed by another operator"}
+    if a.get("assigned_to") is None: claim(db, ref, admin)
+    nm = admin.get("name") or "Helper"
+    mid = db.run("INSERT INTO application_messages(application_id,sender_admin_id,sender_name,body,ts) VALUES(?,?,?,?,?)", (a["id"], admin["id"], nm, body, now()))
+    _notify(db, a["user_id"], a["id"], "operator_message", "%s: new message from %s" % (ref, nm))
+    db.audit("operator:%s" % admin["id"], "message_sent", ref)
+    return {"ok": True, "id": mid}
+
+def messages_for(db, app_id):
+    return db.all("SELECT id,sender_name,body,ts FROM application_messages WHERE application_id=? ORDER BY id", (app_id,))
 
 def request_docs(db, ref, admin):
     a = db.one("SELECT * FROM applications WHERE ref_no=?", (ref,))

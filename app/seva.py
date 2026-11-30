@@ -159,6 +159,7 @@ def get_application(db, ref, user_id=None):
     a["history"] = db.all("SELECT status,note,actor,ts FROM application_status_history WHERE application_id=? ORDER BY id", (a["id"],))
     a["documents"] = db.all("SELECT document_id,label,status FROM application_documents WHERE application_id=?", (a["id"],))
     a["submissions"] = db.all("SELECT portal,method,ack_no,verified,ts FROM government_submissions WHERE application_id=?", (a["id"],))
+    a["messages"] = db.all("SELECT id,sender_name,body,ts FROM application_messages WHERE application_id=? ORDER BY id", (a["id"],))
     if user_id is not None:
         # citizen view: show only the helper's display name, never ids or internal actors
         o = db.one("SELECT name,wa_number FROM admin_users WHERE id=?", (a.get("assigned_to"),)) if a.get("assigned_to") else None

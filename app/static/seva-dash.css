@@ -75,3 +75,4 @@ h2{font-size:22px;color:var(--navy);margin:18px 0 10px}
 .lmode{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
 .lmode .chip{font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 .lmode .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.msgev .msgb{background:#eef2ff;border-radius:12px;padding:10px 12px;margin:6px 0;white-space:pre-wrap;word-break:break-word}html.dark .msgev .msgb{background:#1d2850}

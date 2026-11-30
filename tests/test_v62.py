@@ -75,4 +75,25 @@ class WA(V62):
         self.assertEqual((a["handled_by"], a["handled_by_wa"]), ("Ravi", "919876543210"))
         self.assertEqual(self.call("/api/admin/staff/%d/wa" % oid["id"], "POST", {"wa_number": ""}, "SUPER")[0], 200)
         self.assertEqual(self.call("/api/seva/applications/" + ref, tok=tok)[1]["handled_by_wa"], "")
+
+class Msg(V62):
+    def test_operator_message_to_citizen(self):
+        u = self.svc.register("msg@example.com", "M"); tok = u["token"]
+        self.call("/api/seva/basic", "POST", {"name": "Msg User", "state": "Bihar", "district": "Patna", "consent": True}, tok)
+        ref = self.call("/api/seva/applications", "POST", {"category_id": "income-certificate"}, tok)[1]["ref_no"]
+        o1 = accounts.create_admin(self.svc.db, "OpA", "seva_operator"); o2 = accounts.create_admin(self.svc.db, "OpB", "seva_operator")
+        base = "/api/op/applications/%s/message" % ref
+        self.assertEqual(self.call(base, "POST", {"body": " "}, o1)[0], 422)
+        self.assertEqual(self.call(base, "POST", {"body": "Please bring your ration card photo."}, o1)[0], 200)
+        self.assertEqual(self.call(base, "POST", {"body": "hello"}, o2)[0], 422)       # claimed by OpA
+        self.assertEqual(self.call(base, "POST", {"body": "x"}, tok)[0], 403)           # citizen cannot use operator route
+        a = self.call("/api/seva/applications/" + ref, tok=tok)[1]
+        self.assertEqual([m["body"] for m in a["messages"]], ["Please bring your ration card photo."])
+        self.assertEqual(a["messages"][0]["sender_name"], "OpA"); self.assertNotIn("sender_admin_id", json.dumps(a))
+        n = self.call("/api/seva/notifications", tok=tok)[1]["items"]
+        self.assertTrue(any(x["kind"] == "operator_message" for x in n))
+        # another citizen cannot read it
+        u2 = self.svc.register("other@example.com", "O")
+        self.assertEqual(self.call("/api/seva/applications/" + ref, tok=u2["token"])[0], 404)
+        self.assertEqual(len(self.call("/api/op/applications/" + ref, tok=o1)[1]["application"]["messages"]), 1)
 if __name__ == "__main__": unittest.main()

@@ -22,7 +22,7 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "myscheme-full.json")
 API_KEY = "tYTy5eEhlu9rFjyxuCr7ra7ACp4dv1RH8gWuHTDc"  # public key from the site's own JS bundle
-SEARCH = "https://api.myscheme.gov.in/search/v6/schemes?lang=en&q=%5B%5D&keyword=&sort=schemename-asc&from=%d&size=100"
+SEARCH = "https://api.myscheme.gov.in/search/v6/schemes?lang=en&q=%%5B%%5D&keyword=&sort=schemename-asc&from=%d&size=100"
 BULK = "https://api.myscheme.gov.in/schemes/v6/public/schemes"
 DETAIL = "https://www.myscheme.gov.in/api/apisetu/schemes?slug=%s&lang=en"
 DOCS = "https://www.myscheme.gov.in/api/apisetu/schemes/%s/documents?lang=en"

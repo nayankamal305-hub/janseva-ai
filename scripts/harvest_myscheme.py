@@ -155,17 +155,29 @@ def main():
         return 1 if not os.path.exists(OUT) else 0
     hi = hindi_names([it["slug"] for it in items])
     out, fails = [], []
+    budget = float(os.environ.get("HARVEST_BUDGET_MIN", "45")) * 60
+    started = time.time()
     for i, it in enumerate(items):
+        if time.time() - started > budget:
+            print("time budget reached at %d/%d; merging with existing file" % (i, len(items)), flush=True)
+            break
         try:
             out.append(detail(it, hi))
         except Exception as e:
             fails.append("%s: %s" % (it["slug"], type(e).__name__))
         if i % 100 == 99:
-            print("detail %d/%d, fails %d" % (i + 1, len(items), len(fails)))
+            print("detail %d/%d, fails %d" % (i + 1, len(items), len(fails)), flush=True)
         time.sleep(0.12)
     if not out:
         print("no scheme details fetched; keeping existing file. fails:", fails[:10])
         return 1 if not os.path.exists(OUT) else 0
+    if len(out) < len(items) and os.path.exists(OUT):
+        try:
+            old = json.load(open(OUT, encoding="utf-8")).get("schemes") or []
+            have = {r["slug"] for r in out}
+            out += [r for r in old if r.get("slug") and r["slug"] not in have]
+        except Exception as e:
+            print("could not merge old file:", type(e).__name__)
     payload = {
         "fetched_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "pipeline": "github-actions",

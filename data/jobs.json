@@ -1,7 +1,22 @@
 {
- "fetched_at": "2026-12-07T23:41:21+00:00",
+ "fetched_at": "2026-12-08T10:28:55+00:00",
  "pipeline": "github-actions",
  "items": [
+  {
+   "uid": "d617bef886331915",
+   "title": "Office Assistant, Attendant and More – 5 Posts",
+   "org": "Central Bank of India",
+   "state": "",
+   "kind": "Recruitment",
+   "last_date": "2026-12-15",
+   "issued": "2026-12-08",
+   "link": "https://www.freejobalert.com/articles/cbi-suaps-recruitment-2026-office-assistant-attendant-3084786",
+   "source": "FreeJobAlert (freejobalert.com)",
+   "source_url": "https://www.freejobalert.com/latest-notifications/",
+   "levels": "",
+   "summary": "Central Bank of India · Recruitment · All India · last date 2026-12-15 | Eligibility: , present employment details and two references. Faculty applicants also give relevant experience, and retired officials give retirement details. It ends with a declaration and the applicant's signature.; The notice states that there is no application fee prescribed.; Documents Required; Passport si",
+   "docs": "Passport size photograph pasted on the form and signed across (the form has two photograph spaces)."
+  },
   {
    "uid": "a15d37304a3e896a",
    "title": "Deputy Manager, Assistant Vice President and More – 138 Posts",
@@ -19,7 +34,7 @@
   },
   {
    "uid": "15b64ca538d7586d",
-   "title": "AI Engineer, Company Secretariat Officer and More – 105 Posts",
+   "title": "Manager AI Engineer, Company Secretariat Officer – 105 Posts",
    "org": "BOB",
    "state": "",
    "kind": "Recruitment",
@@ -303,21 +318,6 @@
    "docs": ", photograph, signature, left thumb impression and handwritten declaration as instructed."
   },
   {
-   "uid": "d617bef886331915",
-   "title": "Office Assistant, Attendant and More – 5 Posts",
-   "org": "Central Bank of India",
-   "state": "",
-   "kind": "Recruitment",
-   "last_date": "2026-12-15",
-   "issued": "2026-11-26",
-   "link": "https://www.freejobalert.com/articles/cbi-suaps-recruitment-2026-office-assistant-attendant-3084786",
-   "source": "FreeJobAlert (freejobalert.com)",
-   "source_url": "https://www.freejobalert.com/latest-notifications/",
-   "levels": "",
-   "summary": "Central Bank of India · Recruitment · All India · last date 2026-12-15 | Eligibility: , present employment details and two references. Faculty applicants also give relevant experience, and retired officials give retirement details. It ends with a declaration and the applicant's signature.; The notice states that there is no application fee prescribed.; Documents Required; Passport si",
-   "docs": "Passport size photograph pasted on the form and signed across (the form has two photograph spaces)."
-  },
-  {
    "uid": "5ed28bc036b4330e",
    "title": "Cooperative Intern – 1 Posts",
    "org": "DDSCBL",
@@ -489,13 +489,28 @@
    "state": "",
    "kind": "Recruitment",
    "last_date": "2026-12-22",
-   "issued": "2026-12-05",
+   "issued": "2026-12-08",
    "link": "https://www.freejobalert.com/articles/ssc-grade-c-stenographer-ldce-recruitment-2026-3081916",
    "source": "FreeJobAlert (freejobalert.com)",
    "source_url": "https://www.freejobalert.com/latest-notifications/",
    "levels": "",
    "summary": "SSC · Recruitment · All India · last date 2026-12-22 | Eligibility: 2026; The SSC Grade C Stenographer LDCE 2026 is restricted to eligible departmental candidates serving in the participating services and cadres. The required length of approved service and other conditions vary by cadre.; Service / Cadre; Eligibility Requirements; Central Secretariat Stenographers S",
    "docs": "for SSC Stenographer LDCE 2026"
+  },
+  {
+   "uid": "6af0f1896fe9cdbe",
+   "title": "Insurance Medical Officer Grade-II – 871 Posts",
+   "org": "ESIC",
+   "state": "",
+   "kind": "Recruitment",
+   "last_date": "2027-02-01",
+   "issued": "2026-12-08",
+   "link": "https://www.freejobalert.com/articles/esic-insurance-medical-officer-grade-ii-recruitment-2027-3088625",
+   "source": "FreeJobAlert (freejobalert.com)",
+   "source_url": "https://www.freejobalert.com/latest-notifications/",
+   "levels": "Graduate",
+   "summary": "ESIC · Recruitment · All India · last date 2027-02-01 | Eligibility: Qualification; A recognised MBBS degree included in the First or Second Schedule or Part-II of the Third Schedule (other than licentiate qualifications) to the Indian Medical Council Act, 1956; Completion of compulsory rotating internship; if not completed, it must be completed before appointment; A",
+   "docs": ""
   },
   {
    "uid": "dc5c52c9001f1086",
@@ -886,21 +901,6 @@
    "levels": "",
    "summary": "BRIC-CDFD · Recruitment · All India · last date 2027-01-18 | Eligibility: , examination schedules, and application deadlines. Meera focuses on writing clear, engaging, and well-organized articles that help readers quickly find relevant recruitment information. Her work emphasizes careful research and accessible explanations to support candidates throughout their job appli",
    "docs": ""
-  },
-  {
-   "uid": "a21599ad170d844a",
-   "title": "Technical Assistant (Accounts) and Technical Assistant – 15 Posts",
-   "org": "NPC",
-   "state": "",
-   "kind": "Recruitment",
-   "last_date": "2026-12-28",
-   "issued": "2026-11-28",
-   "link": "https://www.freejobalert.com/articles/npc-recruitment-2026-technical-assistant-3085558",
-   "source": "FreeJobAlert (freejobalert.com)",
-   "source_url": "https://www.freejobalert.com/latest-notifications/",
-   "levels": "Graduate",
-   "summary": "NPC · Recruitment · All India · last date 2026-12-28 | Eligibility: and Experience; Eligibility; Technical Assistant (Accounts); Technical Assistant; Essential Qualification; Degree in Commerce; Degree in Arts, Science, Commerce or Management; Essential Experience",
-   "docs": "for NPC Recruitment 2026"
   }
  ],
  "errors": [

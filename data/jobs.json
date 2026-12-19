@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-19T01:05:09+00:00",
+ "fetched_at": "2026-12-19T06:50:12+00:00",
  "pipeline": "github-actions",
  "items": [
   {
@@ -573,6 +573,21 @@
    "docs": "for SSC Stenographer LDCE 2026"
   },
   {
+   "uid": "81b299ef53a54bf6",
+   "title": "Director, Secretary & More – 7 Posts",
+   "org": "APEDA",
+   "state": "",
+   "kind": "Recruitment",
+   "last_date": "2027-01-18",
+   "issued": "2026-12-19",
+   "link": "https://www.freejobalert.com/articles/apeda-recruitment-2026-apply-offline-for-7-director-secretary-more-posts-3071845",
+   "source": "FreeJobAlert (freejobalert.com)",
+   "source_url": "https://www.freejobalert.com/latest-notifications/",
+   "levels": "",
+   "summary": "APEDA · Recruitment · All India · last date 2027-01-18 | Eligibility: s and experience.; Deputy General Manager; 3 (Pay Level - 11) (Rs. 67700 - 208700); Officers of the Central Government or State Government/ Union Territory Administration or Public Sector Undertakings or Universities or Recognised Research Institutions or Semi Government or Autonomous Bodies or Stat",
+   "docs": ""
+  },
+  {
    "uid": "7ace34cf17a90d24",
    "title": "Research Assistant, Data Analyst and More – 4 Posts",
    "org": "IIPA",
@@ -886,21 +901,6 @@
    "levels": "Postgraduate",
    "summary": "PDUNIPPD · Recruitment · All India · last date 2026-12-22 | Eligibility: s and experience as on the last date of receipt of application. The notice does not print an age limit.; Post; Essential Qualification; Desirable; Clinical Psychologist/Rehabilitation Psychologist; M.Phil./MA in Clinical Psychology/Rehabilitation Psychology/Psychology or equivalent qualification rec",
    "docs": ""
-  },
-  {
-   "uid": "dc5c52c9001f1086",
-   "title": "Scientific Officer",
-   "org": "BARC",
-   "state": "",
-   "kind": "Recruitment",
-   "last_date": "2027-01-12",
-   "issued": "2026-12-10",
-   "link": "https://www.freejobalert.com/articles/barc-oces-dgfs-recruitment-2027-3088340",
-   "source": "FreeJobAlert (freejobalert.com)",
-   "source_url": "https://www.freejobalert.com/latest-notifications/",
-   "levels": "Graduate",
-   "summary": "BARC · Recruitment · All India · last date 2027-01-12 | Eligibility: is specifically excluded in the official notification.; You do not meet the prescribed academic marks or applicable age requirements.; You obtained your qualifying or pre-qualifying degree through correspondence, distance learning, research or part-time education.; You possess a hybrid degree combin",
-   "docs": "for BARC OCES DGFS Recruitment 2027"
   }
  ],
  "errors": [

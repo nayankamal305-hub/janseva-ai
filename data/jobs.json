@@ -1,7 +1,22 @@
 {
- "fetched_at": "2026-12-21T19:43:43+00:00",
+ "fetched_at": "2026-12-22T02:00:37+00:00",
  "pipeline": "github-actions",
  "items": [
+  {
+   "uid": "b6827123711d44c9",
+   "title": "MD & CEO – 1 Posts",
+   "org": "BOB",
+   "state": "",
+   "kind": "Recruitment",
+   "last_date": "2027-01-11",
+   "issued": "2026-12-22",
+   "link": "https://www.freejobalert.com/articles/bob-md-ceo-recruitment-2026-3092783",
+   "source": "FreeJobAlert (freejobalert.com)",
+   "source_url": "https://www.freejobalert.com/latest-notifications/",
+   "levels": "Postgraduate",
+   "summary": "BOB · Recruitment · All India · last date 2027-01-11 | Eligibility: , experience and detailed roles for the MD & CEO post are given in the separate \"Details of the position\" document linked from the vacancy table of the advertisement. The advertisement itself sets these conditions; Eligibility is counted as on 01-12-2026 (cut-off date).; Educational qualifications m",
+   "docs": ""
+  },
   {
    "uid": "f059d062a17d7f6b",
    "title": "Internal Ombudsman (IO), designated as Chief Customer Service Officer (CCSO) – 1 Posts",
@@ -886,21 +901,6 @@
    "levels": "",
    "summary": "ISI · Recruitment · All India · last date 2027-01-21 | Eligibility: , and of the category certificate if applicable.; Put everything in an envelope superscribed \"Application for the engagement of Apprentices\" with the Post Code.; Send it to one of: ISI Kolkata, ISI Delhi, ISI Bangalore, ISI Tezpur or ISI Chennai. The notice does not print their postal addresses.; Ap",
    "docs": ""
-  },
-  {
-   "uid": "e41e8172c2535922",
-   "title": "Assistant Professor (Alcohol Technology), Junior Scientific Officer (Agriculture Chemistry) – 1 Posts",
-   "org": "NSI Kanpur",
-   "state": "",
-   "kind": "Recruitment",
-   "last_date": "2027-01-26",
-   "issued": "2026-12-12",
-   "link": "https://www.freejobalert.com/articles/nsi-kanpur-assistant-professor-recruitment-2026-3090000",
-   "source": "FreeJobAlert (freejobalert.com)",
-   "source_url": "https://www.freejobalert.com/latest-notifications/",
-   "levels": "",
-   "summary": "NSI Kanpur · Recruitment · All India · last date 2027-01-26 | Eligibility: and experience requirements; Central Government; State Governments; Union Territory Administrations; Public Sector Undertakings; Universities; Recognised Research Institutes; Autonomous Bodies",
-   "docs": "for NSI Assistant Professor Recruitment 2026"
   }
  ],
  "errors": [

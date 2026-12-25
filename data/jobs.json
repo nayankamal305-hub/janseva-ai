@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-25T17:19:45+00:00",
+ "fetched_at": "2026-12-25T22:05:52+00:00",
  "pipeline": "github-actions",
  "items": [
   {
@@ -420,21 +420,6 @@
    "source_url": "https://www.freejobalert.com/latest-notifications/",
    "levels": "Graduate",
    "summary": "SBI · Recruitment · All India · last date 2026-12-31 | Eligibility: (as on 30.11.2026); B.E / BTech (Computer Science / Computer Science & Engineering / Information Technology / Information Security / Cybersecurity / Electronics / Electronics & Communications / Software Engineering or equivalent degree in above disciplines from a university / Institution / Board rec",
-   "docs": ""
-  },
-  {
-   "uid": "a0bfaeb353c47516",
-   "title": "Cyber Security Expert – 7 Posts",
-   "org": "IPPB",
-   "state": "",
-   "kind": "Recruitment",
-   "last_date": "2026-12-25",
-   "issued": "2026-12-09",
-   "link": "https://www.freejobalert.com/articles/ippb-cyber-security-expert-recruitment-2026-3087984",
-   "source": "FreeJobAlert (freejobalert.com)",
-   "source_url": "https://www.freejobalert.com/latest-notifications/",
-   "levels": "Graduate,Postgraduate",
-   "summary": "IPPB · Recruitment · All India · last date 2026-12-25 | Eligibility: (Mandatory); B.Sc. or M.Sc. in Electronics/Physics/Applied Electronics/Computer Science/Information Technology, or; B.Tech./B.E. or M.E./M.Tech. in Electronics/Information Technology/Computer Science, or; Master of Computer Applications; The qualification must be obtained in Full-time and Regular mo",
    "docs": ""
   },
   {
@@ -901,6 +886,21 @@
    "levels": "Graduate",
    "summary": "BARC · Recruitment · All India · last date 2027-01-12 | Eligibility: is specifically excluded in the official notification.; You do not meet the prescribed academic marks or applicable age requirements.; You obtained your qualifying or pre-qualifying degree through correspondence, distance learning, research or part-time education.; You possess a hybrid degree combin",
    "docs": "for BARC OCES DGFS Recruitment 2027"
+  },
+  {
+   "uid": "4a0e5097f10b133c",
+   "title": "Anganwadi Helper – 1 Posts",
+   "org": "ICDS Sankoo",
+   "state": "",
+   "kind": "Recruitment",
+   "last_date": "2026-12-28",
+   "issued": "2026-12-19",
+   "link": "https://www.freejobalert.com/articles/icds-sankoo-anganwadi-helper-recruitment-2026-3092290",
+   "source": "FreeJobAlert (freejobalert.com)",
+   "source_url": "https://www.freejobalert.com/latest-notifications/",
+   "levels": "10th",
+   "summary": "ICDS Sankoo · Recruitment · All India · last date 2026-12-28 | Eligibility: 10th standard pass. In rural areas, in absence of 10th pass, candidates with 8th standard pass are considered.; The notice does not state any age relaxation; candidates should check the official notification for the full eligibility conditions of the post.; Selection Process; Selection for the ICDS ",
+   "docs": ""
   }
  ],
  "errors": [

@@ -1,7 +1,22 @@
 {
- "fetched_at": "2026-12-26T09:36:19+00:00",
+ "fetched_at": "2026-12-26T16:07:22+00:00",
  "pipeline": "github-actions",
  "items": [
+  {
+   "uid": "664de79aa457af85",
+   "title": "Junior Assistant – 16 Posts",
+   "org": "LIC HFL",
+   "state": "",
+   "kind": "Recruitment",
+   "last_date": "2027-01-10",
+   "issued": "2026-12-26",
+   "link": "https://www.freejobalert.com/articles/lic-hfl-junior-assistant-recruitment-2026-3094354",
+   "source": "FreeJobAlert (freejobalert.com)",
+   "source_url": "https://www.freejobalert.com/latest-notifications/",
+   "levels": "Graduate",
+   "summary": "LIC HFL · Recruitment · All India · last date 2027-01-10 | Eligibility: (as on 01.12.2026); Graduate (minimum aggregate 55% marks) in any discipline from a university recognized by the Govt. of India or any equivalent qualification recognized as such by the central Government; Computer Literacy; Operating and working knowledge in computer systems; Work Experience; Prefe",
+   "docs": ""
+  },
   {
    "uid": "596a3f90d1cee577",
    "title": "Deputy Chief Financial Officer (Dy. CFO), Deputy Chief Risk Officer (Dy. CRO) – 2 Posts",
@@ -886,21 +901,6 @@
    "levels": "",
    "summary": "NHM DNH · Recruitment · All India · last date 2027-01-02 | Eligibility: Attested photocopies of experience certificates; Attested copy of valid proof of date of birth; How to Apply for NHM DNH Recruitment 2027 Offline; Fill the application form printed on pages 2-3 of the notice.; Attach one set of attested photocopies of educational qualifications and experience.; Forw",
    "docs": ""
-  },
-  {
-   "uid": "0853fdcc3838e095",
-   "title": "Graduate Apprentice & Technician Apprentice – 544 Posts",
-   "org": "NLC",
-   "state": "",
-   "kind": "Recruitment",
-   "last_date": "2027-01-06",
-   "issued": "2026-12-21",
-   "link": "https://www.freejobalert.com/articles/nlc-apprentice-recruitment-2026-3092383",
-   "source": "FreeJobAlert (freejobalert.com)",
-   "source_url": "https://www.freejobalert.com/latest-notifications/",
-   "levels": "Diploma,Graduate",
-   "summary": "NLC · Recruitment · All India · last date 2027-01-06 | Eligibility: Candidates must possess a regular full-time Bachelor's Degree in Engineering or Technology in the relevant discipline from a recognised university or institution.; NLC Technician Apprentice Educational Qualification; Candidates must possess a regular full-time Diploma in Engineering or Technology in",
-   "docs": "for NLC Apprentice Recruitment 2026"
   }
  ],
  "errors": [

@@ -1,7 +1,22 @@
 {
- "fetched_at": "2026-12-29T12:11:23+00:00",
+ "fetched_at": "2026-12-29T20:19:46+00:00",
  "pipeline": "github-actions",
  "items": [
+  {
+   "uid": "f84405271acd7d2f",
+   "title": "Young Professional-I – 1 Posts",
+   "org": "ICAR-SBI",
+   "state": "",
+   "kind": "Recruitment",
+   "last_date": "2027-01-04",
+   "issued": "2026-12-29",
+   "link": "https://www.freejobalert.com/articles/icar-sbi-young-professional-i-recruitment-2026-3095005",
+   "source": "FreeJobAlert (freejobalert.com)",
+   "source_url": "https://www.freejobalert.com/latest-notifications/",
+   "levels": "",
+   "summary": "ICAR-SBI · Recruitment · All India · last date 2027-01-04 | Eligibility: can attend the interview on 04 January 2027. Candidates should report at 9:00 AM. Further details are available at sbi.icar.gov.in.; Jump to; Important Links; Dates; Eligibility; Salary; Selection; How to Apply",
+   "docs": ""
+  },
   {
    "uid": "27b3aa9174cc5085",
    "title": "Marketing Officer – 6 Posts",
@@ -886,21 +901,6 @@
    "levels": "",
    "summary": "BioSEE · Recruitment · All India · last date 2027-01-15 | Eligibility: Previous Papers; Exam Pattern; Selection Process; Written Marks; Interview Results; Free Practice ▾; Free Mock Test; Daily Quiz",
    "docs": ""
-  },
-  {
-   "uid": "3587ed4a9f61e149",
-   "title": "Trainee Engineer-I – 25 Posts",
-   "org": "BEL",
-   "state": "",
-   "kind": "Recruitment",
-   "last_date": "2027-01-06",
-   "issued": "2026-12-23",
-   "link": "https://www.freejobalert.com/articles/bel-trainee-engineer-i-recruitment-2026-3093378",
-   "source": "FreeJobAlert (freejobalert.com)",
-   "source_url": "https://www.freejobalert.com/latest-notifications/",
-   "levels": "Graduate",
-   "summary": "BEL · Recruitment · All India · last date 2027-01-06 | Eligibility: B.E/B.Tech/B.Sc Engineering (4-year course) degree certificate. Where CGPA or credits apply, the conversion formula to percentage issued by the university must be attached; otherwise the candidature will be cancelled.; All semester marks sheets or the final consolidated marks sheet.; Caste/Community",
-   "docs": "SSLC/SSC/ISC/10th Standard marks card (as proof of date of birth)."
   }
  ],
  "errors": [

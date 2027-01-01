@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-31T20:05:40+00:00",
+ "fetched_at": "2027-01-01T01:31:58+00:00",
  "pipeline": "github-actions",
  "items": [
   {
@@ -498,6 +498,21 @@
    "docs": "Matriculation/10th certificate or mark sheet showing date of birth."
   },
   {
+   "uid": "5edcf22ff89957f6",
+   "title": "Group C Posts (CET Phase-II) – 1 Posts",
+   "org": "HSSC",
+   "state": "",
+   "kind": "Recruitment",
+   "last_date": "2027-01-23",
+   "issued": "2027-01-01",
+   "link": "https://www.freejobalert.com/articles/hssc-group-c-posts-cet-phase-ii-recruitment-2027-3095731",
+   "source": "FreeJobAlert (freejobalert.com)",
+   "source_url": "https://www.freejobalert.com/latest-notifications/",
+   "levels": "Graduate",
+   "summary": "HSSC · Recruitment · All India · last date 2027-01-23 | Eligibility: , and the certificate must come from the competent authority of the Haryana Government body (format at Annexure-I).; Where experience is an essential qualification, experience from private organisations/institutions may be considered if the service rules so provide (format at Annexure-II).; The cert",
+   "docs": ""
+  },
+  {
    "uid": "ee26936619460e1d",
    "title": "Stenographers Grade C – 320 Posts",
    "org": "SSC",
@@ -886,21 +901,6 @@
    "levels": "Diploma",
    "summary": "NMDC · Recruitment · All India · last date 2027-01-25 | Eligibility: s, competency certificates and relevant experience, wherever applicable, as on 25 January 2027.; Educational Qualification; Post Name; Required Qualification; Junior Engineer (Mining); 3-year Diploma in Mining Engineering and Foreman's Certificate of Competency (Restricted).; Junior Engineer (Electr",
    "docs": "for Online Application"
-  },
-  {
-   "uid": "2faa5959f026528d",
-   "title": "Maintenance Assistant – 200 Posts",
-   "org": "NMDC",
-   "state": "",
-   "kind": "Recruitment",
-   "last_date": "2027-01-25",
-   "issued": "2026-12-24",
-   "link": "https://www.freejobalert.com/articles/nmdc-maintenance-assistant-recruitment-2026-3093947",
-   "source": "FreeJobAlert (freejobalert.com)",
-   "source_url": "https://www.freejobalert.com/latest-notifications/",
-   "levels": "ITI,Graduate",
-   "summary": "NMDC · Recruitment · All India · last date 2027-01-25 | Eligibility: and other applicable eligibility conditions must be satisfied by 25 January 2027.; Educational Qualification; Post / Trade; Required Qualification; Maintenance Assistant (Electrical); ITI in Electrical Trade; Maintenance Assistant (Mechanical) - Motor / Diesel Mechanic; ITI in Motor Mechanic or Dies",
-   "docs": "for NMDC Maintenance Assistant Recruitment 2026"
   }
  ],
  "errors": [
